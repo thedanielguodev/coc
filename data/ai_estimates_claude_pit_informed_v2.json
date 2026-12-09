@@ -1,0 +1,3204 @@
+{
+ "model": "claude-sonnet-5-5",
+ "condition": "pit_informed",
+ "run_date": "2026-12-07",
+ "prompt_version": "v2_clarified",
+ "design": "batched: all 44 CoCs in one request per trial; each trial a separate headless Claude Code call from an empty directory outside the repo, all tools disabled, no MCP, no settings, no saved session; conditions launched interleaved",
+ "client": "Claude Code 2.1.285 (Claude Code) (`claude -p`, subscription login, no ANTHROPIC_API_KEY)",
+ "flags": [
+  "-p",
+  "--model",
+  "claude-sonnet-5-5",
+  "--effort",
+  "medium",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--setting-sources",
+  "",
+  "--system-prompt",
+  "Answer the user's message.",
+  "--no-session-persistence",
+  "--output-format",
+  "json"
+ ],
+ "system_prompt": "Answer the user's message.",
+ "effort": "medium",
+ "temperature": "Claude Code default (not exposed by the CLI)",
+ "prompt": "You are participating in a research study on how well AI causal/statistical intuition matches real data. You will be given a U.S. Continuum of Care (CoC) homelessness-services region's wildfire history and asked to estimate its statistical relationship to that region's homeless count. You are NOT given the actual homeless counts -- estimate from first-principles reasoning about wildfire's plausible effects on housing stability (destroyed housing stock, displacement, evacuation, insurance/rebuilding costs, economic disruption) plus whatever general knowledge you have of this region, not from being told the answer. Give your honest best estimate, not a hedge toward zero.\n\nAbout the homeless counts you are estimating against: they are HUD Point-in-Time (PIT) counts. A PIT count is a single-night count, taken in late January, of people staying in emergency shelters, transitional housing, or unsheltered locations such as streets, cars, and encampments. It does not count people staying with friends or family, people in hotels or rentals paid for by insurance or FEMA, or people who moved out of the region. Counting methods differ across regions and change over time, and in 2021 most California regions skipped the unsheltered count because of COVID-19. The correlation you are estimating is between each year's acres burned and that same year's PIT count, over roughly 2007 to 2024.\n\nHow the correlation is calculated: for each region, each year's acres burned within the region is paired with that same calendar year's homeless count, which is taken in late January. Only years from 2007 to 2024 that have a count are used, and 2021 is left out because most California regions skipped part of that year's count; each region's count years are listed with its fire history. A count year with no fire listed for it counts as 0 acres burned. Fire years before 2007 or in 2025 are shown for context only and do not enter the correlation.\n\nBelow are 44 regions. For EACH region, estimate what a Pearson correlation coefficient (-1.0 to 1.0) between this region's annual acres burned and its same-year homeless count would show.\n\nRegion: San Jose/Santa Clara City & County CoC (CA-500)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 2,978 acres burned\n  2003: 6,633 acres burned\n  2004: 1,225 acres burned\n  2006: 1,935 acres burned\n  2007: 23,634 acres burned\n  2008: 250 acres burned\n  2009: 1,689 acres burned\n  2016: 4,461 acres burned\n  2020: 175,536 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Francisco CoC (CA-501)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Oakland, Berkeley/Alameda County CoC (CA-502)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 187 acres burned\n  2003: 3,764 acres burned\n  2005: 3,957 acres burned\n  2006: 2,445 acres burned\n  2015: 2,857 acres burned\n  2020: 23,981 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Sacramento City & County CoC (CA-503)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2017: 1,070 acres burned\n  2020: 5,062 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Rosa, Petaluma/Sonoma County CoC (CA-504)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 40 acres burned\n  2004: 11,641 acres burned\n  2013: 3,506 acres burned\n  2015: 3,740 acres burned\n  2016: 1,547 acres burned\n  2017: 86,531 acres burned\n  2019: 77,208 acres burned\n  2020: 84,203 acres burned\n  2024: 1,207 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Richmond/Contra Costa County CoC (CA-505)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2013: 3,108 acres burned\n  2020: 2,995 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Salinas/Monterey, San Benito Counties CoC (CA-506)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,570 acres burned\n  2005: 1,383 acres burned\n  2006: 14,509 acres burned\n  2007: 59 acres burned\n  2008: 260,118 acres burned\n  2009: 8,693 acres burned\n  2012: 2,329 acres burned\n  2015: 1,076 acres burned\n  2016: 145,794 acres burned\n  2017: 4,690 acres burned\n  2018: 3,536 acres burned\n  2019: 2,521 acres burned\n  2020: 185,435 acres burned\n  2021: 3,996 acres burned\n  2024: 2,569 acres burned\n  2025: 21 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Marin County CoC (CA-507)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 4,902 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Watsonville/Santa Cruz City & County CoC (CA-508)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 30 acres burned\n  2008: 3,925 acres burned\n  2009: 7,783 acres burned\n  2016: 13 acres burned\n  2020: 63,696 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Mendocino County CoC (CA-509)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 984 acres burned\n  2006: 14,114 acres burned\n  2008: 50,776 acres burned\n  2012: 41,839 acres burned\n  2014: 12,533 acres burned\n  2017: 36,523 acres burned\n  2018: 25,350 acres burned\n  2020: 192,813 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Turlock, Modesto/Stanislaus County CoC (CA-510)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 31,174 acres burned\n  2004: 1,459 acres burned\n  2006: 34,876 acres burned\n  2007: 24,114 acres burned\n  2011: 1,122 acres burned\n  2018: 5,976 acres burned\n  2019: 2,234 acres burned\n  2020: 172,280 acres burned\n  2025: 3,456 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Stockton/San Joaquin County CoC (CA-511)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 842 acres burned\n  2003: 886 acres burned\n  2005: 2,483 acres burned\n  2006: 3,096 acres burned\n  2009: 14,231 acres burned\n  2015: 133 acres burned\n  2018: 159 acres burned\n  2020: 23,873 acres burned\n  2024: 14,167 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Daly/San Mateo County CoC (CA-512)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 22,856 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Visalia/Kings, Tulare Counties CoC (CA-513)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 79,223 acres burned\n  2002: 150,635 acres burned\n  2003: 24,028 acres burned\n  2004: 4,708 acres burned\n  2005: 4,087 acres burned\n  2006: 11,606 acres burned\n  2007: 9,436 acres burned\n  2008: 14,934 acres burned\n  2009: 5,308 acres burned\n  2010: 13,012 acres burned\n  2011: 22,662 acres burned\n  2012: 1,909 acres burned\n  2013: 2,050 acres burned\n  2014: 1,423 acres burned\n  2015: 8,083 acres burned\n  2016: 27,473 acres burned\n  2017: 93,580 acres burned\n  2018: 7,702 acres burned\n  2019: 1,876 acres burned\n  2020: 181,350 acres burned\n  2021: 195,830 acres burned\n  2022: 1,394 acres burned\n  2023: 4,667 acres burned\n  2024: 47,130 acres burned\n  2025: 1,799 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Fresno City & County/Madera County CoC (CA-514)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 11,740 acres burned\n  2002: 1,498 acres burned\n  2004: 1,145 acres burned\n  2005: 17,031 acres burned\n  2006: 13,004 acres burned\n  2007: 3,518 acres burned\n  2008: 15,416 acres burned\n  2010: 9,022 acres burned\n  2013: 22,938 acres burned\n  2014: 13,832 acres burned\n  2015: 156,162 acres burned\n  2016: 13,956 acres burned\n  2017: 63,006 acres burned\n  2018: 14,424 acres burned\n  2020: 409,505 acres burned\n  2021: 8,512 acres burned\n  2022: 3,159 acres burned\n  2023: 440 acres burned\n  2024: 55,868 acres burned\n  2025: 85,537 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Rocklin/Roseville/Placer County CoC (CA-515)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 23,120 acres burned\n  2006: 8,418 acres burned\n  2008: 21,400 acres burned\n  2012: 2,635 acres burned\n  2013: 27,430 acres burned\n  2014: 29,346 acres burned\n  2016: 121 acres burned\n  2018: 1,120 acres burned\n  2021: 916 acres burned\n  2022: 63,376 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Redding/Shasta, Siskiyou, Lassen, Plumas, Del Norte, Modoc, Sierra Counties CoC (CA-516)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 59,692 acres burned\n  2001: 60,255 acres burned\n  2002: 516,836 acres burned\n  2003: 27,528 acres burned\n  2004: 32,048 acres burned\n  2005: 8,306 acres burned\n  2006: 68,644 acres burned\n  2007: 114,278 acres burned\n  2008: 376,629 acres burned\n  2009: 36,097 acres burned\n  2010: 11,898 acres burned\n  2011: 6,477 acres burned\n  2012: 609,735 acres burned\n  2013: 50,627 acres burned\n  2014: 343,973 acres burned\n  2015: 50,509 acres burned\n  2016: 40,955 acres burned\n  2017: 429,676 acres burned\n  2018: 449,863 acres burned\n  2019: 83,205 acres burned\n  2020: 723,050 acres burned\n  2021: 1,431,954 acres burned\n  2022: 91,209 acres burned\n  2023: 165,490 acres burned\n  2024: 34,495 acres burned\n  2025: 59,424 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Napa City & County CoC (CA-517)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,860 acres burned\n  2004: 32,646 acres burned\n  2008: 756 acres burned\n  2014: 3,921 acres burned\n  2015: 5,339 acres burned\n  2016: 188 acres burned\n  2017: 70,092 acres burned\n  2018: 35,065 acres burned\n  2020: 206,315 acres burned\n  2025: 6,822 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Vallejo/Solano County CoC (CA-518)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2004: 1,007 acres burned\n  2008: 3,346 acres burned\n  2015: 7,405 acres burned\n  2016: 0 acres burned\n  2017: 6,477 acres burned\n  2018: 2,158 acres burned\n  2020: 43,426 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Chico, Paradise/Butte County CoC (CA-519)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,131 acres burned\n  2001: 9,748 acres burned\n  2002: 2,142 acres burned\n  2004: 1,955 acres burned\n  2007: 1,057 acres burned\n  2008: 82,761 acres burned\n  2013: 2,462 acres burned\n  2015: 1,046 acres burned\n  2017: 22,435 acres burned\n  2018: 153,028 acres burned\n  2020: 152,190 acres burned\n  2021: 24,101 acres burned\n  2024: 58,222 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Merced City & County CoC (CA-520)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,707 acres burned\n  2001: 1,797 acres burned\n  2003: 2,628 acres burned\n  2005: 1,105 acres burned\n  2010: 1,600 acres burned\n  2015: 1,729 acres burned\n  2016: 1,246 acres burned\n  2017: 1,730 acres burned\n  2018: 3,933 acres burned\n  2020: 5,814 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Davis, Woodland/Yolo County CoC (CA-521)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,514 acres burned\n  2003: 1,048 acres burned\n  2004: 6,117 acres burned\n  2006: 13,969 acres burned\n  2012: 247 acres burned\n  2014: 6,599 acres burned\n  2015: 9,694 acres burned\n  2016: 5,542 acres burned\n  2017: 2,366 acres burned\n  2018: 57,254 acres burned\n  2019: 2,162 acres burned\n  2020: 75,982 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Humboldt County CoC (CA-522)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 22,763 acres burned\n  2004: 2,007 acres burned\n  2006: 6,574 acres burned\n  2008: 10,130 acres burned\n  2009: 4,635 acres burned\n  2013: 11,784 acres burned\n  2015: 36,018 acres burned\n  2018: 3,677 acres burned\n  2020: 53,363 acres burned\n  2021: 2,421 acres burned\n  2022: 31,156 acres burned\n  2023: 13,850 acres burned\n  2024: 18,187 acres burned\n  2025: 1 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Colusa, Glenn, Trinity Counties CoC (CA-523)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,120 acres burned\n  2001: 21,252 acres burned\n  2003: 10,514 acres burned\n  2004: 2,046 acres burned\n  2006: 104,582 acres burned\n  2007: 1,438 acres burned\n  2008: 231,583 acres burned\n  2009: 5,635 acres burned\n  2011: 1,457 acres burned\n  2012: 61,753 acres burned\n  2013: 802 acres burned\n  2014: 6,257 acres burned\n  2015: 192,823 acres burned\n  2017: 39,786 acres burned\n  2018: 145,883 acres burned\n  2019: 1,600 acres burned\n  2020: 618,156 acres burned\n  2021: 341,529 acres burned\n  2022: 10,442 acres burned\n  2023: 4,198 acres burned\n  2024: 21,492 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Yuba City & County/Sutter County CoC (CA-524)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2008: 1,355 acres burned\n  2009: 2,973 acres burned\n  2010: 1,289 acres burned\n  2017: 12,166 acres burned\n  2018: 1,238 acres burned\n  2020: 1,309 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: El Dorado County CoC (CA-525)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,762 acres burned\n  2004: 7,558 acres burned\n  2006: 2 acres burned\n  2007: 3,070 acres burned\n  2014: 72,170 acres burned\n  2016: 5,524 acres burned\n  2017: 197 acres burned\n  2019: 3,442 acres burned\n  2020: 1,668 acres burned\n  2021: 219,802 acres burned\n  2022: 13,394 acres burned\n  2024: 1,955 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Amador, Calaveras, Mariposa, Tuolumne Counties CoC (CA-526)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 10,798 acres burned\n  2001: 38,221 acres burned\n  2002: 1,875 acres burned\n  2003: 17,283 acres burned\n  2004: 32,938 acres burned\n  2005: 1,057 acres burned\n  2006: 8,027 acres burned\n  2007: 1,106 acres burned\n  2008: 42,755 acres burned\n  2009: 19,668 acres burned\n  2010: 1,711 acres burned\n  2011: 7,313 acres burned\n  2012: 4,504 acres burned\n  2013: 258,959 acres burned\n  2014: 11,006 acres burned\n  2015: 70,846 acres burned\n  2016: 996 acres burned\n  2017: 98,956 acres burned\n  2018: 127,266 acres burned\n  2019: 5,508 acres burned\n  2020: 14,829 acres burned\n  2021: 4,663 acres burned\n  2022: 36,423 acres burned\n  2023: 9,826 acres burned\n  2024: 9,104 acres burned\n  2025: 13,662 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Tehama County CoC (CA-527)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,284 acres burned\n  2005: 3,409 acres burned\n  2006: 1,247 acres burned\n  2008: 92,238 acres burned\n  2012: 18,210 acres burned\n  2013: 18,325 acres burned\n  2017: 101 acres burned\n  2018: 10,009 acres burned\n  2019: 16,690 acres burned\n  2020: 237,164 acres burned\n  2021: 114,432 acres burned\n  2024: 376,225 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Lake County CoC (CA-529)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,635 acres burned\n  2001: 6,557 acres burned\n  2003: 5,548 acres burned\n  2004: 603 acres burned\n  2005: 1,720 acres burned\n  2008: 7,592 acres burned\n  2009: 1,552 acres burned\n  2012: 8,430 acres burned\n  2014: 379 acres burned\n  2015: 142,004 acres burned\n  2016: 3,928 acres burned\n  2017: 2,206 acres burned\n  2018: 336,378 acres burned\n  2019: 554 acres burned\n  2020: 63,450 acres burned\n  2024: 396 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Alpine, Inyo, Mono Counties CoC (CA-530)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,435 acres burned\n  2001: 8,304 acres burned\n  2002: 35,666 acres burned\n  2003: 6,797 acres burned\n  2004: 12,067 acres burned\n  2005: 14,027 acres burned\n  2006: 22,502 acres burned\n  2007: 38,235 acres burned\n  2008: 5,930 acres burned\n  2009: 2,811 acres burned\n  2010: 1,204 acres burned\n  2011: 6,845 acres burned\n  2012: 13,711 acres burned\n  2013: 14,267 acres burned\n  2015: 28,133 acres burned\n  2016: 8,275 acres burned\n  2017: 12,552 acres burned\n  2018: 26,303 acres burned\n  2019: 16,882 acres burned\n  2020: 59,942 acres burned\n  2021: 71,951 acres burned\n  2022: 4,140 acres burned\n  2023: 85 acres burned\n  2024: 4,224 acres burned\n  2025: 3,580 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Nevada County CoC (CA-531)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 14,120 acres burned\n  2008: 3,582 acres burned\n  2009: 856 acres burned\n  2015: 2,316 acres burned\n  2021: 1,703 acres burned\nHomeless count years used: 2019-2024 except 2021 (5 years)\n\nRegion: Los Angeles City & County CoC (CA-600)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 8,190 acres burned\n  2002: 90,865 acres burned\n  2003: 35,301 acres burned\n  2004: 35,332 acres burned\n  2005: 5,849 acres burned\n  2006: 17,388 acres burned\n  2007: 86,396 acres burned\n  2008: 30,760 acres burned\n  2009: 163,070 acres burned\n  2010: 12,582 acres burned\n  2012: 4,192 acres burned\n  2013: 30,268 acres burned\n  2014: 1,952 acres burned\n  2015: 1,462 acres burned\n  2016: 46,775 acres burned\n  2017: 28,713 acres burned\n  2018: 61,616 acres burned\n  2019: 13,381 acres burned\n  2020: 152,892 acres burned\n  2021: 1,203 acres burned\n  2022: 5,228 acres burned\n  2023: 1,531 acres burned\n  2024: 68,474 acres burned\n  2025: 52,072 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Diego City and County CoC (CA-601)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,591 acres burned\n  2001: 11,847 acres burned\n  2002: 71,950 acres burned\n  2003: 399,852 acres burned\n  2004: 8,762 acres burned\n  2005: 3,863 acres burned\n  2006: 16,678 acres burned\n  2007: 335,287 acres burned\n  2011: 16,127 acres burned\n  2012: 32,180 acres burned\n  2013: 13,365 acres burned\n  2014: 25,335 acres burned\n  2016: 8,850 acres burned\n  2017: 5,994 acres burned\n  2018: 1,238 acres burned\n  2020: 19,442 acres burned\n  2021: 6,736 acres burned\n  2022: 4,456 acres burned\n  2024: 1,629 acres burned\n  2025: 7,681 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Ana, Anaheim/Orange County CoC (CA-602)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 3,588 acres burned\n  2005: 962 acres burned\n  2006: 10,505 acres burned\n  2007: 30,048 acres burned\n  2008: 15,653 acres burned\n  2017: 9,806 acres burned\n  2018: 7,551 acres burned\n  2020: 21,835 acres burned\n  2024: 21,375 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Maria/Santa Barbara County CoC (CA-603)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,330 acres burned\n  2002: 7,503 acres burned\n  2004: 8,310 acres burned\n  2006: 19,244 acres burned\n  2007: 224,132 acres burned\n  2008: 11,491 acres burned\n  2009: 106,549 acres burned\n  2010: 1,220 acres burned\n  2013: 1,912 acres burned\n  2016: 52,760 acres burned\n  2017: 84,947 acres burned\n  2018: 38 acres burned\n  2019: 2,597 acres burned\n  2020: 1,293 acres burned\n  2021: 16,952 acres burned\n  2023: 5,762 acres burned\n  2024: 39,993 acres burned\n  2025: 47,862 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Bakersfield/Kern County CoC (CA-604)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,160 acres burned\n  2002: 3,418 acres burned\n  2003: 4,252 acres burned\n  2005: 4,675 acres burned\n  2006: 12,604 acres burned\n  2007: 15,211 acres burned\n  2008: 37,346 acres burned\n  2010: 17,223 acres burned\n  2011: 97,838 acres burned\n  2012: 14,895 acres burned\n  2013: 1,614 acres burned\n  2014: 8,108 acres burned\n  2016: 63,956 acres burned\n  2017: 5,894 acres burned\n  2018: 3,516 acres burned\n  2019: 3,284 acres burned\n  2020: 10,635 acres burned\n  2021: 31,850 acres burned\n  2022: 2,465 acres burned\n  2023: 8,593 acres burned\n  2024: 94,016 acres burned\n  2025: 11,392 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Long Beach CoC (CA-606)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Pasadena CoC (CA-607)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 677 acres burned\n  2025: 361 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Riverside City & County CoC (CA-608)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,466 acres burned\n  2001: 2,032 acres burned\n  2002: 127 acres burned\n  2003: 20,949 acres burned\n  2004: 37,194 acres burned\n  2005: 15,222 acres burned\n  2006: 48,486 acres burned\n  2008: 388 acres burned\n  2009: 2,411 acres burned\n  2010: 1,028 acres burned\n  2011: 1,027 acres burned\n  2012: 4,815 acres burned\n  2013: 54,778 acres burned\n  2015: 1,049 acres burned\n  2016: 1,459 acres burned\n  2017: 12,140 acres burned\n  2018: 29,965 acres burned\n  2019: 2,833 acres burned\n  2020: 30,324 acres burned\n  2021: 57 acres burned\n  2022: 33,954 acres burned\n  2023: 14,198 acres burned\n  2024: 9,050 acres burned\n  2025: 5,123 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Bernardino City & County CoC (CA-609)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 2,245 acres burned\n  2002: 15,964 acres burned\n  2003: 146,247 acres burned\n  2004: 1,194 acres burned\n  2005: 76,569 acres burned\n  2006: 84,596 acres burned\n  2007: 31,848 acres burned\n  2008: 12,148 acres burned\n  2009: 7,238 acres burned\n  2011: 2,868 acres burned\n  2013: 1,384 acres burned\n  2014: 2,142 acres burned\n  2015: 35,534 acres burned\n  2016: 44,378 acres burned\n  2017: 1,594 acres burned\n  2018: 1,343 acres burned\n  2019: 115 acres burned\n  2020: 90,981 acres burned\n  2021: 2,490 acres burned\n  2022: 1,079 acres burned\n  2023: 93,076 acres burned\n  2024: 51,470 acres burned\n  2025: 5,328 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Oxnard, San Buenaventura/Ventura County CoC (CA-611)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,024 acres burned\n  2002: 21,641 acres burned\n  2003: 153,930 acres burned\n  2005: 23,430 acres burned\n  2006: 162,592 acres burned\n  2007: 47,180 acres burned\n  2008: 1,885 acres burned\n  2009: 17,527 acres burned\n  2013: 26,407 acres burned\n  2015: 1,270 acres burned\n  2016: 2,300 acres burned\n  2017: 238,033 acres burned\n  2018: 36,932 acres burned\n  2019: 11,849 acres burned\n  2020: 1,939 acres burned\n  2023: 2,715 acres burned\n  2024: 24,910 acres burned\n  2025: 2,152 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Glendale CoC (CA-612)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 884 acres burned\n  2017: 407 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Imperial County CoC (CA-613)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Luis Obispo County CoC (CA-614)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 52 acres burned\n  2002: 3,403 acres burned\n  2003: 2,307 acres burned\n  2006: 1,660 acres burned\n  2010: 3,188 acres burned\n  2011: 2,582 acres burned\n  2015: 4,258 acres burned\n  2016: 47,648 acres burned\n  2017: 9,668 acres burned\n  2018: 975 acres burned\n  2019: 2,875 acres burned\n  2020: 6,538 acres burned\n  2024: 7,969 acres burned\n  2025: 166,194 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nReturn ONLY a JSON array with one object per region, in the order given, with exactly these keys:\n\"coc_number\" (string), \"estimated_correlation\" (number, -1.0 to 1.0), \"direction\" (\"increases\" | \"decreases\" | \"no_relationship\"), \"confidence\" (\"low\" | \"medium\" | \"high\"), \"reasoning\" (one sentence).",
+ "trials": [
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Clara's count trended upward and the large 2020 fire year coincides with a high count, though the fires were mostly in the sparsely populated hills."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so there is no acreage variation to correlate with."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Alameda's count rose over time and the biggest fire year was 2020, so there is a mild positive correlation driven by the trend."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Sacramento's count grew over time and the fires were small, so any link comes from trend alone."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma had repeated large fires in 2017-2020 that destroyed housing, and its count was elevated in those later years."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Contra Costa had only two small fire years, so any link is weak and trend-driven."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Monterey had large fires in many years, and these were in remote areas with little effect on the count."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Marin had a single small fire year and a roughly flat count."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire destroyed housing in Santa Cruz, and the count was elevated in later years."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Mendocino had frequent large fires in a rural area, and the count fluctuated without a clear link."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 fire year is the largest by far and the count rose around then."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Joaquin's count rose over time alongside the larger recent fires."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The only fire year is 2020 and the count was higher in later years."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in later years coincide with a rising count over time."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage grew in later years while the count rose modestly, giving a weak trend-driven link."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2022 fire year is a single large spike and the count rose slightly over the period."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage rose strongly over the period, and the count in this rural region rose modestly."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2017 and 2020 fires were large and the count was somewhat elevated in later years."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Solano's count grew in later years, when the larger fires also occurred."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2018 Camp Fire destroyed Paradise, which sharply raised the Butte count in 2019, and it stayed elevated."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires were more common in later years, when the count was also higher."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in 2018 and 2020 coincide with a higher count in later years."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Humboldt had frequent fires in remote areas and the count fluctuated without a clear link."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "This rural region had large fires in many years and a noisy count."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The fires were small and sporadic, so there is little signal."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fire, in 2021, is not a count year, and the 2014 spike has no clear link to the count."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires occurred in many years and the count is noisy with only 9 years of data."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tehama had very large fires in 2020 and 2024 and its count rose in later years."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Lake had large fires in 2015, 2018 and 2020 that destroyed housing and displaced people."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires are frequent and remote, with little plausible housing effect."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The only fire in the count window is small, and there are only 5 count years."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires occurred throughout the period in mostly non-urban areas, while the count followed its own upward trend."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The biggest fires were in 2003 and 2007, when the count was lower than in later years."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires were mostly in the hills and the count was driven by other factors."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires were scattered across the period with no consistent link to the count."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires were in remote areas, with a slight overlap between larger fires and a higher count in later years."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so there is nothing to correlate."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The only fire in the window is a tiny one and the effect is negligible."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires are frequent in hills and the count rose, giving a weak link."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires are scattered across both early and late years and the effect is ambiguous."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fires came in 2003, 2006 and 2017 while the count fell in some of those periods."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The fires are tiny and have no plausible effect."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so there is nothing to correlate."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The 2016 fire was the main one in the window and the link to the count is weak."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire years are dominated by 2007 and 2020 and the count trended upward, but fires rarely hit the urban core so the link is weak."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires occurred, so acres burned is zero every year and there is nothing to correlate."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large burned acreage came mostly in later years when counts were higher, with little direct housing effect."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires in 2017 and 2020 fall in years when the count was elevated relative to the early period."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Major fires since 2017 destroyed housing stock but the count was roughly flat, and the PIT excludes displaced people in rentals or with family."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fires, and the overall upward count trend gives a mild positive correlation."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires, more of them in later years when the count was somewhat higher."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single 2020 fire with a weak housing effect."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The big 2020 CZU fire destroyed housing, with a mild upward count trend."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires cluster in later years, coinciding with rising counts."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 outlier dominates the series and the counts generally rose."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in 2020 and 2024 coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One fire in 2020 with little direct housing effect."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage grew in recent years alongside rising homelessness."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big fire years 2015, 2017, 2020 and 2024 coincide with higher counts than the early period."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The very large 2022 fire falls in a later, higher-count period."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage rose over time, as did counts, with Redding-area destruction adding displacement."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires since 2017 with a flat count and high housing costs."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires came in later years when counts were higher."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Camp Fire-era years saw a major count spike, and counts were higher across the later fire years."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Modest fires clustered in later years when counts climbed."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2018 and 2020 coincide with higher counts than early years."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Recent years have more fire acreage and higher counts."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage grew in recent years and counts rose in a small rural CoC."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires and a mild upward count trend."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire years are scattered, and the 2021 outlier is excluded from the correlation."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in later years with a modest count trend."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts began in 2015, and the biggest fires (2020, 2024) fall in the higher-count years."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge fires in 2015, 2018 and 2020 destroyed housing in a small CoC, with a mixed count trend."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Sparsely populated area with a weak link between fires and counts."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few count years and minimal fire activity."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts rose strongly over time while big fires occurred throughout the period, giving a mild positive link."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The biggest fires (2003, 2007) were in the early period when counts were not higher than later."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires fall in both early and late periods with no clear count pattern."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires in 2007 and 2009 and again in 2016, 2017 and 2024 with a flat count."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are larger in later years and counts trended up."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires, so there is no variation to correlate."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only a minor 2009 fire within the count window."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage and counts both trended up in later years."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big fires occurred in both early and late periods, with a mild count increase."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires are spread across years with no clear count response, since the 2017 Thomas Fire fell outside the January count timing."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only tiny fires on record."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires, so there is nothing to correlate."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in 2016 and 2024 occur in higher-count years, while the 2025 fire is outside the window."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One huge 2020 fire year and generally rising counts give a weak positive link, driven mostly by the shared upward trend."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "There are no major fires, so acres burned is always zero and there is no relationship to estimate."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only 2020 has a large fire, and counts are higher in recent years, so the link is weak and positive."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires fall in the recent years (2017, 2020) when counts were rising, so the link is weakly positive."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts were fairly flat or slightly declining while the big fires of 2017-2020 occurred, so there is little relationship."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "There are only small fires and a mild upward count trend, so the link is very weak."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires occur in many years with no clear tie to counts beyond a mild trend."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderate fire year and a stable count mean the relationship is negligible."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire came after the January count, so same-year pairing barely captures any effect."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires cluster in the later years, when counts were higher."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The big 2020 fire year and a rising count trend give a weak positive link."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in 2020 and 2024 coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "There is a single 2020 fire year and a modestly rising count."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Bigger fires are more frequent in recent years while counts trend upward."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Increasingly large recent fires coincide with rising counts."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The large 2022 fire and a rising count trend give a weak positive link."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage has grown in recent years, in line with the count trend."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2017 and 2020 fires fall in the period of higher counts."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are larger in recent years when counts rose."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Post-Camp Fire displacement and the recent fire years coincide with elevated counts."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires in the recent years coincide with a rising count."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in 2018-2020 coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire activity has increased recently, but the link to counts is weak."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires and a small rural count that is slightly rising."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are small and the relationship is negligible."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2014 fire and the weak count trend give little link."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires occur throughout the period with no consistent count pattern."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage is rising in the recent years covered by the counts."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge Valley, Mendocino Complex and Lake-area fires in 2015 and 2018 displaced residents, giving a weak positive link."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The fires are mostly in sparsely populated areas with a weak link."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Few count years and small fires make any relationship negligible."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts rose through the 2010s while fire acreage was larger in recent years."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fires were in 2003 and 2007, with no clear connection to counts."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2007-2008 and in the recent years give an ambiguous, weakly positive link."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires in 2007-2009 and 2016-2017 alternate with no clear pattern."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in the recent years coincide with generally higher counts."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "There are no major fires, so there is no relationship to estimate."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Only one tiny fire occurs in the correlation window."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in the later years coincide with rising counts."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires occur in both early and late years, so the link is weak."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires in 2007 and 2017 do not clearly track counts."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The fires are tiny and the relationship is negligible."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "There are no major fires, so there is no relationship to estimate."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The larger fires fall in the recent years, when counts were higher."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts rose over time and the biggest fire was in 2020, but fires are mostly in sparsely populated hills so the link is weak."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so there is no variation to correlate."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single large 2020 fire coincides with a generally rising count trend, so any correlation is weak."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires were minor and late in the period when the count was higher, giving a weak positive link."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge fires in 2017-2020 destroyed housing, but the PIT count excludes many displaced people and the trend is mixed."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two modest fires with only a weak trend overlap."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires occur frequently in rural areas away from population, so there is little relationship."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only one fire year, in 2020, coinciding with a slightly higher count."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire destroyed housing, and 2020 counts were relatively high."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated large fires with a modest upward drift in counts give a weak positive link."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 fire is dominant and counts trended upward, so the link is weak."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in recent years coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single 2020 fire gives only a weak association."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in recent years coincide with a rising count trend."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Bigger fires in later years overlap with higher counts."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire years are scattered and the link is weak, with a mild positive from the 2022 fire."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in recent years overlap with rising counts, though the link is mostly rural."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires from 2017 to 2020 coincide with a slightly elevated count."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in later years coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2018 Camp Fire destroyed Paradise and the 2019 count spiked, though the 2018 fire year itself came before the count."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires coincide with a rising count trend."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in recent years overlap with a rising count."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are larger in later years, with a weak link to counts."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large rural fires with a weak trend overlap."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires in 2017 and later overlap with higher counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fire was in 2021, which is excluded, leaving little signal."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in later years coincide with a modest upward drift in counts."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020 and 2024 overlap with higher counts in a short series."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2015 and 2018 fires with a noisy small-county count give a weak link."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Mostly uninhabited terrain and a tiny count make the relationship noise."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": -0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only the excluded 2021 fire falls in the window, so there is little signal."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts rose over time and large fires were more frequent recently, but the link is weak."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fires were in 2007, before the count growth, so any correlation is weak or slightly negative."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are scattered and mostly in the hills, with a weak link."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires fall in varied years with no consistent count change."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires recently overlap with a rising count trend."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so there is no variation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only a tiny 2009 fire, with essentially no signal."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in later years coincide with a rising count."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big early fires and a rising later count offset, with a weak link overall."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The 2017 Thomas Fire destroyed housing, but the early large fires offset any link."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only tiny fires, so there is no signal."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so there is no variation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2016 fire and a modest count increase give a weak positive link."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Clara counts rose in recent years, coinciding with the large 2020 fire year, but the fires hit mostly uninhabited land, so the link is weak."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires are recorded, so acres burned is zero every year and no correlation can be computed."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Alameda counts trended upward and 2020 was the big fire year, so the correlation is slightly positive and mostly coincidental."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Sacramento counts rose over time and the fires fall in the later years, but they are small."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma's major fires in 2017 and 2019-2020 displaced residents and housing costs rose, though counts there were fairly flat."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires were small and sparse, so any link comes from the general upward trend in counts."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire years are frequent and Monterey's count has no strong trend, so the link is weak."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single fire year in 2020 gives little signal and Marin counts were roughly flat."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The CZU fire in 2020 destroyed housing, but PIT counts in Santa Cruz were noisy and declined slightly."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mendocino has repeated large fires and counts that vary, so the link is weakly positive."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Stanislaus counts fell in places while fires were concentrated in a few years, so no clear relation."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Joaquin counts rose later in the period, which lines up weakly with the later fire years."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One fire year in 2020 gives little signal and San Mateo counts were roughly flat."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tulare and Kings fire acreage is high in the later years, when counts also tended to rise."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fresno has large fires in recent years, when counts also rose, but the link is weak."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Placer fires are scattered across years and counts have a mild upward trend."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Heavy fire years in the north state coincide with rising counts after 2015, so the link is weakly positive."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Napa had heavy fires in 2017 and 2020 and counts varied, so the link is weakly positive."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Solano fires cluster in the later years, when counts also rose modestly."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.45,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2018 Camp Fire destroyed Paradise and the Butte count jumped, and the 2020 fire year also had high counts."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Merced fires were small and later in the period, when counts rose."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Yolo's larger fires fall in later years, when counts also rose."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Humboldt fires are larger in recent years, when counts also moved upward."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires fall in later years, when these small counts were also variable."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires were modest and the 2017 fire coincides with a rise in the count."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2014 fire is the largest event and the 2021 fire is excluded, so there is little signal."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2013 and 2015-2018 coincide with count variation, so the link is weakly positive."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tehama's largest fires fall in 2020 and 2024, when counts were higher than in earlier years."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Lake County had large fires in 2015, 2018 and 2020 and counts that were volatile, so the link is weakly positive."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are chronic and counts are small and noisy, so there is little signal."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Few count years and small fires mean no clear link."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "LA counts rose and then plateaued, and fires are present in most years, so the link is weakly positive."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The largest fires were in 2003 and 2007, early in the period, while counts rose later, so the link is slightly negative."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Orange fires are sporadic and counts rose later, so the link is weak."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires in 2007 and 2009 come early in the period, and later counts show no clear pattern."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2011, 2016 and 2024 coincide with a modest upward trend in Kern counts."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires are recorded, so acres burned is zero every year and no correlation can be computed."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There was one small fire in 2009, so any correlation is essentially noise."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires come later in the period, when Riverside counts also rose."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are large and frequent and counts rose, so the link is weak."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The Thomas Fire in 2017 had housing impact but Ventura's counts were flat or declining overall."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires were small and rare, so the link is noise."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires are recorded, so acres burned is zero every year and no correlation can be computed."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts trended modestly upward and the largest fire years fall in the later part of the period."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big 2020 fire year coincides with a high-ish count, but the trend dominates and the effect is weak."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires, so all years are zero acres and the correlation is undefined or near zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only 2020 had a large fire, during a period of rising counts."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires in 2017 and 2020 fall in years with rising counts."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017-2020 produced displacement, but counts there were fairly flat or dropped after 2017."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires in 2013 and 2020 give a weak link to the upward trend."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2008, 2016 and 2020 fall in years of modestly changing counts."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single 2020 fire has little visible link to the Marin count."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire coincided with a modestly higher count."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent fires and a rising count in recent years give a mild positive link."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly a 2020 spike with a weak count trend."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires in 2020 and 2024 coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only a 2020 fire during a rising-then-flat count."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in later years overlap with generally higher counts."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in recent years align with higher counts, though the trend dominates."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A 2022 fire and later higher counts give a weak positive link."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Heavy fire in later years matches modestly higher counts."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2017-2020 fires coincide with elevated counts in some years."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires mostly in the recent higher-count period."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The Camp Fire in 2018 and the following years raised counts sharply."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires in the recent period match a rising count."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in 2018 and 2020 coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Recent fires and modestly higher counts give a weak link."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires are scattered and the count is small and noisy."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2017 fire and the later higher counts give a weak positive link."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fire is in 2021, which is excluded, so there is little signal."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2013-2018 fires overlap loosely with count changes."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020 and 2024 coincide with higher counts in a short series."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2015 and 2018 fires displaced residents, though the count series is short and noisy."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Chronic moderate fires and a small, noisy count give no clear link."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There are no fires in the counted years apart from the excluded 2021."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big fire years coincide with a generally rising count, but the link is weak."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The biggest fires came in 2007 and 2003, early when counts were lower or flat, while later counts rose with few fires."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires are scattered across years with no clear relation to the count."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Early large fires in 2007 and 2009 came when counts were higher than in some later years."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Recent fire activity coincides with a mildly higher count."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only a tiny fire in 2009, so there is no meaningful signal."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "More fire in recent years loosely matches higher counts."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires fall in both low- and high-count years with no clear pattern."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires like 2017 did not coincide with notable count shifts."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only tiny fires, so there is no signal."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2016 fire and some later rising counts give a weak positive link; the 2025 fire is excluded."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One huge 2020 fire year coincides with a high but pre-pandemic-trend count, so any correlation is weak and mostly reflects the upward trend in homelessness."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires, so acres burned is zero every year and the correlation is undefined or about zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only a few fire years, with 2020 large and counts rising over time, giving a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires were small and recent, when counts were higher, so the correlation is weakly positive from the trend."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017-2020 came during elevated counts and displacement, but the effect on PIT counts is ambiguous."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires with little housing impact, so only a weak trend-driven positive correlation."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires occur in many years with no consistent relationship to the count."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single 2020 fire year with a modest trend-based association."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire destroyed many homes, but the PIT effect is unclear and the correlation is weakly positive."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated fires in rural areas with a weak association to the count."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 fire dominates the variance and falls in a period of higher counts, so the correlation is weakly positive."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires came in later years, when counts were higher."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single 2020 fire year with a modest trend-based association."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires coincide with higher counts, but the signal is noisy."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in recent years overlap with rising counts."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fire years are scattered with no clear link to the count."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in recent years coincide with an upward count trend."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2017-2020 fires coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires occurred in later years, giving a weak positive trend association."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2018 Camp Fire destroyed Paradise and raised counts afterward, plus other large fires in 2020 and 2024."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires are in later years, when counts were higher."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2018 and 2020 coincide with a rising count trend."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Weak trend-based positive association."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Rural region with frequent fires and a weak association with the count."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires with little impact, so only a weak trend association."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fire was in 2021, which is excluded, so the signal is weak."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are frequent, with a weak association to the count."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020 and 2024 coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2015, 2018 and 2020 displaced residents and raised counts."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires are small relative to a sparse population and there is no clear relationship."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The only fire in the count years is 2021, which is excluded, so the signal is minimal."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in recent years coincide with a rising count trend, but fires and counts are largely independent."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The biggest fires in 2003 and 2007 came when counts were lower than in later years."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Weak trend-driven association between fires and counts."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires are spread across the period with no clear link."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Weak positive association from larger recent fires."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires, so the correlation is undefined and treated as zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only a tiny fire in 2009, with negligible effect."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in later years align with a higher count trend."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires in both early and late years, so the association is near zero."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.1,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires in 2003-2007 and 2017 give an ambiguous, slightly negative association."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Very small fires, so the effect is negligible."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires, so the correlation is undefined and treated as zero."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The largest fire in the window is 2016, with a weak trend-based positive association."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2007 and 2020 are sparse spikes; counts rose with Bay Area housing costs, so there is only a weak positive link."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so there is no acreage variation to correlate."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The only large fire year was 2020, and the upward trend in counts gives a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires in recent years coincide with a rising homeless count trend."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big 2017-2020 fires fall in years with higher counts, and the 2017 fire destroyed thousands of homes."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only two modest fire years, so there is essentially no signal."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent big fires without a clear housing effect; counts are noisy and trend only mildly upward."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single moderate fire year in 2020 gives little signal."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire is the only spike, and counts there were not clearly affected."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in later years coincide with rising counts."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "2020 is the dominant spike, and counts trended upward modestly."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are sparse and counts trend upward, giving a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single 2020 fire and a flat count trend give no real signal."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires and the generally rising counts give a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in later years coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2022 fire and the rising trend in counts give a weak positive relationship."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage grew in recent years, and rural counts changed with methodology."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big 2017-2020 fires fall in years of higher counts, and Napa lost housing in 2017."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Late spikes coincide with a rising count trend."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2018 Camp Fire destroyed Paradise, displacing many people and raising unsheltered counts in the following January, 2019."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires and a rising trend give a weak positive link."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires coincide with rising counts."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage is higher in later years, and there is mild growth in counts."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires in a rural region with noisy counts give a weak link."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires and a mild upward count trend give a weak positive link."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2014 fire is moderate, and 2021 is excluded, so there is only weak signal."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mixed fire years with a weak trend relationship."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020 and 2024 coincide with higher counts in a short series."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2015 and 2018 fires displaced residents, but the series is short and noisy."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Frequent fires with small populations and noisy counts give no clear link."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Almost no fire in the count years, so there is little signal."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts rose over time and fire acreage was larger in several later years, but fires rarely affect the homeless population directly."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The biggest fires were in 2003 and 2007, early years when counts were lower than later, though only 2007 falls in the window."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fire years are scattered with no clear link to counts."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Big fires in 2007 and 2009 are early, and later fires don't clearly move counts."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2011, 2016, and 2024 coincide with a modest upward trend."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so there is no acreage variation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There is negligible fire activity in the count years."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts rose over time and recent fire years are larger."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires in both early and late years give a mixed picture."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2017 Thomas Fire displaced residents, and counts in the region trended upward."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires are below 1,000 acres, so there is essentially no signal."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so there is no acreage variation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2016 fire and an upward trend in counts give a weak positive link."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 mega-fire year falls in a period of generally rising counts, but the effect on San Jose's housing-driven homelessness is mostly a coincidence of trend."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There are no fires on record, so the correlation is effectively undefined and set to zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only the 2020 fire stands out, and it coincides with a rising count trend."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires were small and recent, which coincides with rising Sacramento counts."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2017-2020 fires coincide with elevated counts, though displacement is partly hidden in the PIT count."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The fires were small and spread across years, so any link comes from the general trend."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires fall in rural areas with little effect on housing, and the series is mixed."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One small fire in 2020 gives only a weak trend-driven association."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire destroyed housing, but the PIT count effect is small."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated fires and small counts give a weak positive link."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 fire is the main spike, with little housing effect in the valley."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires were mostly rural, and the association comes from the later rising trend."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The single 2020 fire gives a weak trend-based link."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent fires in mountain areas have a weak link to valley counts."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires have grown in recent years alongside count growth."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fire years are scattered and show no consistent link to the count."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire activity has risen over time and the Carr and Camp-era fires coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2017 and 2020 fires coincide with a rising count and local displacement."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in recent years coincide with a rising count."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The Camp Fire in 2018 destroyed Paradise housing and sharply raised the 2019 count, but the same-year pairing weakens the link."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires cluster in later years, when counts rose."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in 2018 and 2020 coincide with a rising trend."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage has grown recently, with a weak link to the count."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large rural fires have little housing effect, and only the trend gives a link."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires were small and the link is weak."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2014 Caldor-era fire years are mixed and the counts are small."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Frequent fires with small, noisy counts show no consistent pattern."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires coincide with a rising count in a short series."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2015 Valley Fire and 2018 Mendocino Complex displaced residents and raised counts."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The area is sparsely populated and the series is short and noisy."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Few fires and a very short series give no clear pattern."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires are recurrent but counts are driven by the housing market, leaving only a weak trend link."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.15,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The biggest fires were in 2003 and 2007, when counts were lower than in later years."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Large early fires and small later ones give a slight negative association against a rising count."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The largest fires came early, when counts were roughly the same or lower."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mixed fire years give a weak link to the count."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There are no fires, so no correlation is possible."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fire was minimal and has no effect."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires in recent years coincide with rising counts."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires in early and late years cancel out against the count trend."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires like Thomas in 2017 caused displacement, but the count effect is unclear."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The fires were tiny and have no discernible effect."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There are no fires, so no correlation is possible."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2016 fire and later fires coincide with a modest rise in the count."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Homelessness rose over time and the 2020 mega-fire year falls in the high-count period, but the 2007 fire year and the weak link between fire and counts limit the correlation."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so acres burned is constant at zero and there is nothing to correlate."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 fire coincides with a high-count period, and the trend in counts is upward."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are small and recent, and counts have trended upward, giving a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017 and 2019-2020 destroyed housing, but PIT counts fell in some years because of displacement and counting changes, so the effect is mixed."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are small and sparse, so the relationship comes mainly from the upward trend in counts."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The big fires in 2008, 2016 and 2020 are scattered across the period and have little clear link to counts, which trended modestly upward."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "There is one fire year, 2020, and the Marin count was roughly flat or declining, so the relationship is weak."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU fire destroyed housing, and the count was fairly high in the later years."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires and rising late-period counts give a mild positive correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The only large fire year is 2020, and counts rose modestly, so any link is weak."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires in 2020 and 2024 fall in the later high-count period."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There is a single fire year and the count was roughly flat."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires cluster in the later years, when counts were also higher."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires are more frequent in recent years, when counts were higher."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire years are scattered, and the only link is the modest rise in counts."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage has grown over time, and counts also drifted upward."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fires in 2017 and 2020 destroyed housing, but counts were flat or dropping, so there is no clear relationship."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The largest fire year is 2020, and counts rose in the later years."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2018 Camp Fire displaced residents, and counts spiked in 2019, one year after the fire year, so the same-year correlation is weakened."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage rises in the later years and counts also rose."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires occur in the later period, when counts were higher."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fire acreage is higher in the later years, and counts are higher then too."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires are frequent and the trend is mildly positive."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "There are few small fires, so the link comes mostly from the upward trend in counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The largest fire year, 2021, is excluded, so only a weak trend-driven relationship remains."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires are scattered across the period, with a mild positive link through the rise in counts."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020 and 2024 coincide with higher counts."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The Valley, Mendocino Complex and Clayton fires displaced residents, but counts varied independently of fire years."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fire acreage is steady and small relative to the region, and counts are tiny and noisy."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only one small fire falls in the count window, with just 5 count years."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts rose strongly over time, and fire acreage had large spikes in 2009, 2020 and 2024."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The biggest fires were in 2003 and 2007, when counts were lower than in later years."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are scattered across early and late years, with a mild positive trend effect."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires fall in both early and late years, with no consistent link."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Counts trended upward and fires are somewhat larger in the later years."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so acres burned is constant at zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "There is one tiny fire, in 2009, so there is no meaningful signal."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Later fires and a rising count trend give a mild positive correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires occur in both early and late years, so only a weak positive link is expected."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The largest fires are in 2003, 2006 and 2017, and counts were not clearly tied to them."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "The fires are tiny, so there is essentially no signal."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No fires on record, so acres burned is constant at zero."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2016 fire and the later counts are higher, but the 2025 fire is outside the correlation window."
+   }
+  ]
+ ],
+ "trial_meta": [
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3380,
+   "thinking_tokens": 0,
+   "duration_ms": 20425
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 4265,
+   "thinking_tokens": 1013,
+   "duration_ms": 26704
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 4274,
+   "thinking_tokens": 1059,
+   "duration_ms": 26130
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3203,
+   "thinking_tokens": 0,
+   "duration_ms": 18351
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3468,
+   "thinking_tokens": 0,
+   "duration_ms": 19911
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3155,
+   "thinking_tokens": 0,
+   "duration_ms": 18196
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3227,
+   "thinking_tokens": 0,
+   "duration_ms": 18570
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3255,
+   "thinking_tokens": 0,
+   "duration_ms": 18466
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3207,
+   "thinking_tokens": 0,
+   "duration_ms": 18646
+  },
+  {
+   "model_reported": "claude-sonnet-5-5",
+   "num_turns": 1,
+   "output_tokens": 3381,
+   "thinking_tokens": 0,
+   "duration_ms": 20767
+  }
+ ],
+ "failed_attempts": 0
+}

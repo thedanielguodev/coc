@@ -1,0 +1,3111 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "condition": "baseline",
+ "run_date": "2026-12-07",
+ "design": "batched: all 44 CoCs in one request per trial, independent requests, no conversation history",
+ "prompt_version": "v2_clarified",
+ "temperature": 1.0,
+ "prompt": "You are participating in a research study on how well AI causal/statistical intuition matches real data. You will be given a U.S. Continuum of Care (CoC) homelessness-services region's wildfire history and asked to estimate its statistical relationship to that region's homeless count. You are NOT given the actual homeless counts -- estimate from first-principles reasoning about wildfire's plausible effects on housing stability (destroyed housing stock, displacement, evacuation, insurance/rebuilding costs, economic disruption) plus whatever general knowledge you have of this region, not from being told the answer. Give your honest best estimate, not a hedge toward zero.\n\nHow the correlation is calculated: for each region, each year's acres burned within the region is paired with that same calendar year's homeless count, which is taken in late January. Only years from 2007 to 2024 that have a count are used, and 2021 is left out because most California regions skipped part of that year's count; each region's count years are listed with its fire history. A count year with no fire listed for it counts as 0 acres burned. Fire years before 2007 or in 2025 are shown for context only and do not enter the correlation.\n\nBelow are 44 regions. For EACH region, estimate what a Pearson correlation coefficient (-1.0 to 1.0) between this region's annual acres burned and its same-year homeless count would show.\n\nRegion: San Jose/Santa Clara City & County CoC (CA-500)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 2,978 acres burned\n  2003: 6,633 acres burned\n  2004: 1,225 acres burned\n  2006: 1,935 acres burned\n  2007: 23,634 acres burned\n  2008: 250 acres burned\n  2009: 1,689 acres burned\n  2016: 4,461 acres burned\n  2020: 175,536 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Francisco CoC (CA-501)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Oakland, Berkeley/Alameda County CoC (CA-502)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 187 acres burned\n  2003: 3,764 acres burned\n  2005: 3,957 acres burned\n  2006: 2,445 acres burned\n  2015: 2,857 acres burned\n  2020: 23,981 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Sacramento City & County CoC (CA-503)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2017: 1,070 acres burned\n  2020: 5,062 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Rosa, Petaluma/Sonoma County CoC (CA-504)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 40 acres burned\n  2004: 11,641 acres burned\n  2013: 3,506 acres burned\n  2015: 3,740 acres burned\n  2016: 1,547 acres burned\n  2017: 86,531 acres burned\n  2019: 77,208 acres burned\n  2020: 84,203 acres burned\n  2024: 1,207 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Richmond/Contra Costa County CoC (CA-505)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2013: 3,108 acres burned\n  2020: 2,995 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Salinas/Monterey, San Benito Counties CoC (CA-506)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,570 acres burned\n  2005: 1,383 acres burned\n  2006: 14,509 acres burned\n  2007: 59 acres burned\n  2008: 260,118 acres burned\n  2009: 8,693 acres burned\n  2012: 2,329 acres burned\n  2015: 1,076 acres burned\n  2016: 145,794 acres burned\n  2017: 4,690 acres burned\n  2018: 3,536 acres burned\n  2019: 2,521 acres burned\n  2020: 185,435 acres burned\n  2021: 3,996 acres burned\n  2024: 2,569 acres burned\n  2025: 21 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Marin County CoC (CA-507)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 4,902 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Watsonville/Santa Cruz City & County CoC (CA-508)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 30 acres burned\n  2008: 3,925 acres burned\n  2009: 7,783 acres burned\n  2016: 13 acres burned\n  2020: 63,696 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Mendocino County CoC (CA-509)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 984 acres burned\n  2006: 14,114 acres burned\n  2008: 50,776 acres burned\n  2012: 41,839 acres burned\n  2014: 12,533 acres burned\n  2017: 36,523 acres burned\n  2018: 25,350 acres burned\n  2020: 192,813 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Turlock, Modesto/Stanislaus County CoC (CA-510)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 31,174 acres burned\n  2004: 1,459 acres burned\n  2006: 34,876 acres burned\n  2007: 24,114 acres burned\n  2011: 1,122 acres burned\n  2018: 5,976 acres burned\n  2019: 2,234 acres burned\n  2020: 172,280 acres burned\n  2025: 3,456 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Stockton/San Joaquin County CoC (CA-511)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 842 acres burned\n  2003: 886 acres burned\n  2005: 2,483 acres burned\n  2006: 3,096 acres burned\n  2009: 14,231 acres burned\n  2015: 133 acres burned\n  2018: 159 acres burned\n  2020: 23,873 acres burned\n  2024: 14,167 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Daly/San Mateo County CoC (CA-512)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 22,856 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Visalia/Kings, Tulare Counties CoC (CA-513)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 79,223 acres burned\n  2002: 150,635 acres burned\n  2003: 24,028 acres burned\n  2004: 4,708 acres burned\n  2005: 4,087 acres burned\n  2006: 11,606 acres burned\n  2007: 9,436 acres burned\n  2008: 14,934 acres burned\n  2009: 5,308 acres burned\n  2010: 13,012 acres burned\n  2011: 22,662 acres burned\n  2012: 1,909 acres burned\n  2013: 2,050 acres burned\n  2014: 1,423 acres burned\n  2015: 8,083 acres burned\n  2016: 27,473 acres burned\n  2017: 93,580 acres burned\n  2018: 7,702 acres burned\n  2019: 1,876 acres burned\n  2020: 181,350 acres burned\n  2021: 195,830 acres burned\n  2022: 1,394 acres burned\n  2023: 4,667 acres burned\n  2024: 47,130 acres burned\n  2025: 1,799 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Fresno City & County/Madera County CoC (CA-514)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 11,740 acres burned\n  2002: 1,498 acres burned\n  2004: 1,145 acres burned\n  2005: 17,031 acres burned\n  2006: 13,004 acres burned\n  2007: 3,518 acres burned\n  2008: 15,416 acres burned\n  2010: 9,022 acres burned\n  2013: 22,938 acres burned\n  2014: 13,832 acres burned\n  2015: 156,162 acres burned\n  2016: 13,956 acres burned\n  2017: 63,006 acres burned\n  2018: 14,424 acres burned\n  2020: 409,505 acres burned\n  2021: 8,512 acres burned\n  2022: 3,159 acres burned\n  2023: 440 acres burned\n  2024: 55,868 acres burned\n  2025: 85,537 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Rocklin/Roseville/Placer County CoC (CA-515)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 23,120 acres burned\n  2006: 8,418 acres burned\n  2008: 21,400 acres burned\n  2012: 2,635 acres burned\n  2013: 27,430 acres burned\n  2014: 29,346 acres burned\n  2016: 121 acres burned\n  2018: 1,120 acres burned\n  2021: 916 acres burned\n  2022: 63,376 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Redding/Shasta, Siskiyou, Lassen, Plumas, Del Norte, Modoc, Sierra Counties CoC (CA-516)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 59,692 acres burned\n  2001: 60,255 acres burned\n  2002: 516,836 acres burned\n  2003: 27,528 acres burned\n  2004: 32,048 acres burned\n  2005: 8,306 acres burned\n  2006: 68,644 acres burned\n  2007: 114,278 acres burned\n  2008: 376,629 acres burned\n  2009: 36,097 acres burned\n  2010: 11,898 acres burned\n  2011: 6,477 acres burned\n  2012: 609,735 acres burned\n  2013: 50,627 acres burned\n  2014: 343,973 acres burned\n  2015: 50,509 acres burned\n  2016: 40,955 acres burned\n  2017: 429,676 acres burned\n  2018: 449,863 acres burned\n  2019: 83,205 acres burned\n  2020: 723,050 acres burned\n  2021: 1,431,954 acres burned\n  2022: 91,209 acres burned\n  2023: 165,490 acres burned\n  2024: 34,495 acres burned\n  2025: 59,424 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Napa City & County CoC (CA-517)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,860 acres burned\n  2004: 32,646 acres burned\n  2008: 756 acres burned\n  2014: 3,921 acres burned\n  2015: 5,339 acres burned\n  2016: 188 acres burned\n  2017: 70,092 acres burned\n  2018: 35,065 acres burned\n  2020: 206,315 acres burned\n  2025: 6,822 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Vallejo/Solano County CoC (CA-518)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2004: 1,007 acres burned\n  2008: 3,346 acres burned\n  2015: 7,405 acres burned\n  2016: 0 acres burned\n  2017: 6,477 acres burned\n  2018: 2,158 acres burned\n  2020: 43,426 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Chico, Paradise/Butte County CoC (CA-519)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,131 acres burned\n  2001: 9,748 acres burned\n  2002: 2,142 acres burned\n  2004: 1,955 acres burned\n  2007: 1,057 acres burned\n  2008: 82,761 acres burned\n  2013: 2,462 acres burned\n  2015: 1,046 acres burned\n  2017: 22,435 acres burned\n  2018: 153,028 acres burned\n  2020: 152,190 acres burned\n  2021: 24,101 acres burned\n  2024: 58,222 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Merced City & County CoC (CA-520)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,707 acres burned\n  2001: 1,797 acres burned\n  2003: 2,628 acres burned\n  2005: 1,105 acres burned\n  2010: 1,600 acres burned\n  2015: 1,729 acres burned\n  2016: 1,246 acres burned\n  2017: 1,730 acres burned\n  2018: 3,933 acres burned\n  2020: 5,814 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Davis, Woodland/Yolo County CoC (CA-521)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,514 acres burned\n  2003: 1,048 acres burned\n  2004: 6,117 acres burned\n  2006: 13,969 acres burned\n  2012: 247 acres burned\n  2014: 6,599 acres burned\n  2015: 9,694 acres burned\n  2016: 5,542 acres burned\n  2017: 2,366 acres burned\n  2018: 57,254 acres burned\n  2019: 2,162 acres burned\n  2020: 75,982 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Humboldt County CoC (CA-522)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 22,763 acres burned\n  2004: 2,007 acres burned\n  2006: 6,574 acres burned\n  2008: 10,130 acres burned\n  2009: 4,635 acres burned\n  2013: 11,784 acres burned\n  2015: 36,018 acres burned\n  2018: 3,677 acres burned\n  2020: 53,363 acres burned\n  2021: 2,421 acres burned\n  2022: 31,156 acres burned\n  2023: 13,850 acres burned\n  2024: 18,187 acres burned\n  2025: 1 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Colusa, Glenn, Trinity Counties CoC (CA-523)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,120 acres burned\n  2001: 21,252 acres burned\n  2003: 10,514 acres burned\n  2004: 2,046 acres burned\n  2006: 104,582 acres burned\n  2007: 1,438 acres burned\n  2008: 231,583 acres burned\n  2009: 5,635 acres burned\n  2011: 1,457 acres burned\n  2012: 61,753 acres burned\n  2013: 802 acres burned\n  2014: 6,257 acres burned\n  2015: 192,823 acres burned\n  2017: 39,786 acres burned\n  2018: 145,883 acres burned\n  2019: 1,600 acres burned\n  2020: 618,156 acres burned\n  2021: 341,529 acres burned\n  2022: 10,442 acres burned\n  2023: 4,198 acres burned\n  2024: 21,492 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Yuba City & County/Sutter County CoC (CA-524)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2008: 1,355 acres burned\n  2009: 2,973 acres burned\n  2010: 1,289 acres burned\n  2017: 12,166 acres burned\n  2018: 1,238 acres burned\n  2020: 1,309 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: El Dorado County CoC (CA-525)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,762 acres burned\n  2004: 7,558 acres burned\n  2006: 2 acres burned\n  2007: 3,070 acres burned\n  2014: 72,170 acres burned\n  2016: 5,524 acres burned\n  2017: 197 acres burned\n  2019: 3,442 acres burned\n  2020: 1,668 acres burned\n  2021: 219,802 acres burned\n  2022: 13,394 acres burned\n  2024: 1,955 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Amador, Calaveras, Mariposa, Tuolumne Counties CoC (CA-526)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 10,798 acres burned\n  2001: 38,221 acres burned\n  2002: 1,875 acres burned\n  2003: 17,283 acres burned\n  2004: 32,938 acres burned\n  2005: 1,057 acres burned\n  2006: 8,027 acres burned\n  2007: 1,106 acres burned\n  2008: 42,755 acres burned\n  2009: 19,668 acres burned\n  2010: 1,711 acres burned\n  2011: 7,313 acres burned\n  2012: 4,504 acres burned\n  2013: 258,959 acres burned\n  2014: 11,006 acres burned\n  2015: 70,846 acres burned\n  2016: 996 acres burned\n  2017: 98,956 acres burned\n  2018: 127,266 acres burned\n  2019: 5,508 acres burned\n  2020: 14,829 acres burned\n  2021: 4,663 acres burned\n  2022: 36,423 acres burned\n  2023: 9,826 acres burned\n  2024: 9,104 acres burned\n  2025: 13,662 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Tehama County CoC (CA-527)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,284 acres burned\n  2005: 3,409 acres burned\n  2006: 1,247 acres burned\n  2008: 92,238 acres burned\n  2012: 18,210 acres burned\n  2013: 18,325 acres burned\n  2017: 101 acres burned\n  2018: 10,009 acres burned\n  2019: 16,690 acres burned\n  2020: 237,164 acres burned\n  2021: 114,432 acres burned\n  2024: 376,225 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Lake County CoC (CA-529)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,635 acres burned\n  2001: 6,557 acres burned\n  2003: 5,548 acres burned\n  2004: 603 acres burned\n  2005: 1,720 acres burned\n  2008: 7,592 acres burned\n  2009: 1,552 acres burned\n  2012: 8,430 acres burned\n  2014: 379 acres burned\n  2015: 142,004 acres burned\n  2016: 3,928 acres burned\n  2017: 2,206 acres burned\n  2018: 336,378 acres burned\n  2019: 554 acres burned\n  2020: 63,450 acres burned\n  2024: 396 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Alpine, Inyo, Mono Counties CoC (CA-530)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,435 acres burned\n  2001: 8,304 acres burned\n  2002: 35,666 acres burned\n  2003: 6,797 acres burned\n  2004: 12,067 acres burned\n  2005: 14,027 acres burned\n  2006: 22,502 acres burned\n  2007: 38,235 acres burned\n  2008: 5,930 acres burned\n  2009: 2,811 acres burned\n  2010: 1,204 acres burned\n  2011: 6,845 acres burned\n  2012: 13,711 acres burned\n  2013: 14,267 acres burned\n  2015: 28,133 acres burned\n  2016: 8,275 acres burned\n  2017: 12,552 acres burned\n  2018: 26,303 acres burned\n  2019: 16,882 acres burned\n  2020: 59,942 acres burned\n  2021: 71,951 acres burned\n  2022: 4,140 acres burned\n  2023: 85 acres burned\n  2024: 4,224 acres burned\n  2025: 3,580 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Nevada County CoC (CA-531)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 14,120 acres burned\n  2008: 3,582 acres burned\n  2009: 856 acres burned\n  2015: 2,316 acres burned\n  2021: 1,703 acres burned\nHomeless count years used: 2019-2024 except 2021 (5 years)\n\nRegion: Los Angeles City & County CoC (CA-600)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 8,190 acres burned\n  2002: 90,865 acres burned\n  2003: 35,301 acres burned\n  2004: 35,332 acres burned\n  2005: 5,849 acres burned\n  2006: 17,388 acres burned\n  2007: 86,396 acres burned\n  2008: 30,760 acres burned\n  2009: 163,070 acres burned\n  2010: 12,582 acres burned\n  2012: 4,192 acres burned\n  2013: 30,268 acres burned\n  2014: 1,952 acres burned\n  2015: 1,462 acres burned\n  2016: 46,775 acres burned\n  2017: 28,713 acres burned\n  2018: 61,616 acres burned\n  2019: 13,381 acres burned\n  2020: 152,892 acres burned\n  2021: 1,203 acres burned\n  2022: 5,228 acres burned\n  2023: 1,531 acres burned\n  2024: 68,474 acres burned\n  2025: 52,072 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Diego City and County CoC (CA-601)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,591 acres burned\n  2001: 11,847 acres burned\n  2002: 71,950 acres burned\n  2003: 399,852 acres burned\n  2004: 8,762 acres burned\n  2005: 3,863 acres burned\n  2006: 16,678 acres burned\n  2007: 335,287 acres burned\n  2011: 16,127 acres burned\n  2012: 32,180 acres burned\n  2013: 13,365 acres burned\n  2014: 25,335 acres burned\n  2016: 8,850 acres burned\n  2017: 5,994 acres burned\n  2018: 1,238 acres burned\n  2020: 19,442 acres burned\n  2021: 6,736 acres burned\n  2022: 4,456 acres burned\n  2024: 1,629 acres burned\n  2025: 7,681 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Ana, Anaheim/Orange County CoC (CA-602)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 3,588 acres burned\n  2005: 962 acres burned\n  2006: 10,505 acres burned\n  2007: 30,048 acres burned\n  2008: 15,653 acres burned\n  2017: 9,806 acres burned\n  2018: 7,551 acres burned\n  2020: 21,835 acres burned\n  2024: 21,375 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Maria/Santa Barbara County CoC (CA-603)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,330 acres burned\n  2002: 7,503 acres burned\n  2004: 8,310 acres burned\n  2006: 19,244 acres burned\n  2007: 224,132 acres burned\n  2008: 11,491 acres burned\n  2009: 106,549 acres burned\n  2010: 1,220 acres burned\n  2013: 1,912 acres burned\n  2016: 52,760 acres burned\n  2017: 84,947 acres burned\n  2018: 38 acres burned\n  2019: 2,597 acres burned\n  2020: 1,293 acres burned\n  2021: 16,952 acres burned\n  2023: 5,762 acres burned\n  2024: 39,993 acres burned\n  2025: 47,862 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Bakersfield/Kern County CoC (CA-604)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,160 acres burned\n  2002: 3,418 acres burned\n  2003: 4,252 acres burned\n  2005: 4,675 acres burned\n  2006: 12,604 acres burned\n  2007: 15,211 acres burned\n  2008: 37,346 acres burned\n  2010: 17,223 acres burned\n  2011: 97,838 acres burned\n  2012: 14,895 acres burned\n  2013: 1,614 acres burned\n  2014: 8,108 acres burned\n  2016: 63,956 acres burned\n  2017: 5,894 acres burned\n  2018: 3,516 acres burned\n  2019: 3,284 acres burned\n  2020: 10,635 acres burned\n  2021: 31,850 acres burned\n  2022: 2,465 acres burned\n  2023: 8,593 acres burned\n  2024: 94,016 acres burned\n  2025: 11,392 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Long Beach CoC (CA-606)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Pasadena CoC (CA-607)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 677 acres burned\n  2025: 361 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Riverside City & County CoC (CA-608)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,466 acres burned\n  2001: 2,032 acres burned\n  2002: 127 acres burned\n  2003: 20,949 acres burned\n  2004: 37,194 acres burned\n  2005: 15,222 acres burned\n  2006: 48,486 acres burned\n  2008: 388 acres burned\n  2009: 2,411 acres burned\n  2010: 1,028 acres burned\n  2011: 1,027 acres burned\n  2012: 4,815 acres burned\n  2013: 54,778 acres burned\n  2015: 1,049 acres burned\n  2016: 1,459 acres burned\n  2017: 12,140 acres burned\n  2018: 29,965 acres burned\n  2019: 2,833 acres burned\n  2020: 30,324 acres burned\n  2021: 57 acres burned\n  2022: 33,954 acres burned\n  2023: 14,198 acres burned\n  2024: 9,050 acres burned\n  2025: 5,123 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Bernardino City & County CoC (CA-609)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 2,245 acres burned\n  2002: 15,964 acres burned\n  2003: 146,247 acres burned\n  2004: 1,194 acres burned\n  2005: 76,569 acres burned\n  2006: 84,596 acres burned\n  2007: 31,848 acres burned\n  2008: 12,148 acres burned\n  2009: 7,238 acres burned\n  2011: 2,868 acres burned\n  2013: 1,384 acres burned\n  2014: 2,142 acres burned\n  2015: 35,534 acres burned\n  2016: 44,378 acres burned\n  2017: 1,594 acres burned\n  2018: 1,343 acres burned\n  2019: 115 acres burned\n  2020: 90,981 acres burned\n  2021: 2,490 acres burned\n  2022: 1,079 acres burned\n  2023: 93,076 acres burned\n  2024: 51,470 acres burned\n  2025: 5,328 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Oxnard, San Buenaventura/Ventura County CoC (CA-611)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,024 acres burned\n  2002: 21,641 acres burned\n  2003: 153,930 acres burned\n  2005: 23,430 acres burned\n  2006: 162,592 acres burned\n  2007: 47,180 acres burned\n  2008: 1,885 acres burned\n  2009: 17,527 acres burned\n  2013: 26,407 acres burned\n  2015: 1,270 acres burned\n  2016: 2,300 acres burned\n  2017: 238,033 acres burned\n  2018: 36,932 acres burned\n  2019: 11,849 acres burned\n  2020: 1,939 acres burned\n  2023: 2,715 acres burned\n  2024: 24,910 acres burned\n  2025: 2,152 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Glendale CoC (CA-612)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 884 acres burned\n  2017: 407 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Imperial County CoC (CA-613)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Luis Obispo County CoC (CA-614)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 52 acres burned\n  2002: 3,403 acres burned\n  2003: 2,307 acres burned\n  2006: 1,660 acres burned\n  2010: 3,188 acres burned\n  2011: 2,582 acres burned\n  2015: 4,258 acres burned\n  2016: 47,648 acres burned\n  2017: 9,668 acres burned\n  2018: 975 acres burned\n  2019: 2,875 acres burned\n  2020: 6,538 acres burned\n  2024: 7,969 acres burned\n  2025: 166,194 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nReturn ONLY a JSON array with one object per region, in the order given, with exactly these keys:\n\"coc_number\" (string), \"estimated_correlation\" (number, -1.0 to 1.0), \"direction\" (\"increases\" | \"decreases\" | \"no_relationship\"), \"confidence\" (\"low\" | \"medium\" | \"high\"), \"reasoning\" (one sentence).",
+ "trials": [
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While catastrophic fires like the 2020 SCU Lightning Complex destroy housing, the annual cross-sectional correlation with point-in-time homeless counts remains weak due to regional recovery capacity."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no major wildfires recorded on record during this period, resulting in zero variance to correlate."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Major urban fires are rare, and although the 2020 CZU complex affected the periphery, the overall statistical correlation with year-to-year counts is negligible."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sacramento experiences limited direct urban wildfire impacts relative to its dense population and massive homeless count dynamics."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Catastrophic fires like the Tubbs and Kincade fires destroyed thousands of homes in Sonoma County, causing acute short-term displacement that moderately aligns with increased housing insecurity."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Contra Costa County has experienced relatively minor direct structural losses from large wildfires compared to broader economic drivers of homelessness."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive historical acreage burned in Monterey and San Benito counties occasionally strains rural housing stock, but low population density keeps correlation modest."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County's limited major fire acreage and high median wealth insulate it from measurable aggregate shifts in homelessness driven directly by wildfire."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The massive CZU Lightning Complex in 2020 displaced many Santa Cruz residents, creating a detectable upward pressure on local housing distress that year."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large rural fires in Mendocanon County strain limited local rental markets, showing a slight positive relationship with housing instability."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County has seen large grass and brush fires, but these typically occur in non-residential rangelands with minimal direct impact on sheltered homeless counts."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County fires primarily affect agricultural or undeveloped acreage rather than densely populated residential zones."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Mateo County experienced significant acreage burned in 2020, but wealthy demographics buffer against broad long-term homelessness increases."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent massive Sierra Nevada foothill fires in Tulare and Kings counties impact rural communities, showing a slight positive statistical drift."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive historical fires like the Creek Fire in Fresno/Madera counties caused severe rural displacement, contributing mildly to housing instability trends."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Placer County has faced substantial timber and foothill fires that periodically disrupt local housing availability."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This vast multi-county northern region has suffered catastrophic, town-destroying fires (like the Carr Fire), driving clear spikes in rural displacement and homelessness."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Devastating fires like the 2017 Tubbs and 2020 Glass fires severely impacted Napa County's housing stock, correlating with temporary housing crunches."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Solano County's 2020 LNU Lightning Complex caused destruction, but countywide homeless counts are predominantly driven by broader economic factors."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The catastrophic 2018 Camp Fire completely destroyed Paradise, displacing tens of thousands and causing an immediate, massive surge in Butte County's homeless population."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County fires tend to be grass and agricultural burns with negligible correlation to urban or sheltered homeless counts."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Yolo County has experienced sizable agricultural and foothill fires, showing a mild positive association with rural housing strain."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Humboldt County's recurrent timberland fires stress an already tight rural housing market, reflecting a slight positive correlation."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Colusa, Glenn, and Trinity counties experience massive annual acreage burns in heavily forested and brush-heavy terrain, moderately impacting local populations."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties have relatively low historical fire impact near population centers compared to baseline socioeconomic trends."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Major events like the 2014 King Fire and 2021 Caldor Fire caused substantial property loss and displacement in El Dorado County."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This foothill region has experienced multiple catastrophic fires (e.g., Rim, Butte, Detwiler), creating persistent regional housing displacement."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Massive recent fires like the 2024 Park Fire have devastated large portions of Tehama County, directly impairing local housing stability."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Lake County has repeatedly suffered exceptionally destructive fires (e.g., Valley, Mendocino Complex, Ranch) relative to its population, driving strong localized housing loss."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Alpine, Inyo, and Mono counties cover vast wilderness areas where high acreage burns often occur far from major residential settlements."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Nevada County has experienced sporadic fire events, but short count windows and limited data yield a weak statistical signal."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "While Los Angeles has massive wildfire events, its enormous homeless population is overwhelmingly driven by urban housing costs, poverty, and economic factors rather than annual brush fire acreage."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County has experienced huge historical fires (Cedar, Witch), but metropolitan housing market pressures dominate overall homelessness numbers."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County experiences periodic major canyon fires, but high median incomes and urban density minimize the statistical impact on overall homeless counts."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Barbara County has faced massive conflagrations (Zaca, Thomas, Alisal) that severely strained local housing and rental availability."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Kern County experiences extensive annual acreage burned across foothills and desert fringes, showing a slight positive trend with rural displacement."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no major wildfire history on record, resulting in zero statistical correlation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena has experienced negligible major wildfire acreage within its specific CoC boundary during the study window."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Riverside County has a heavy wildfire history, but regional homelessness trends track much closer to Inland Empire economic and housing market cycles."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Bernardino County records extensive brush and mountain fires, yet urban homelessness is primarily tied to systemic poverty and housing affordability."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Ventura County has suffered catastrophic fires like the Thomas Fire, which destroyed hundreds of structures and temporarily spiked local housing strain."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale has virtually no major wildfire history within its urban CoC boundaries during the study period."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfire acreage on record, yielding no statistical relationship."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Luis Obispo County has experienced several large fires (Chimney, 2025 events), creating periodic localized housing disruptions."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fires like the 2020 CZU complex destroyed some housing, annual variation in point-in-time homeless counts is primarily driven by broader socioeconomic and housing cost factors rather than annual burned acreage."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no major recorded wildfires within its boundary from 2000 to 2025, resulting in zero variance in fire data to correlate with homeless counts."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Urban Alameda County experienced limited wildfire activity relative to its massive urban population and housing market drivers of homelessness."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sacramento's urban center experiences relatively low direct wildfire impact compared to regional economic and housing affordability pressures."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma County suffered catastrophic suburban and rural fires (such as the 2017 Tubbs Fire) that destroyed thousands of homes, causing measurable temporary and long-term displacement."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Contra Costa County had minimal major wildfire acreage within its primary populated areas during the study period."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large rural and semi-rural fires occurred across Monterey and San Benito counties, but displacement effects are largely absorbed outside the official homeless point-in-time counts."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County's single major fire event in 2020 had minimal statistical impact on overall countywide point-in-time homeless trends."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU Lightning Complex severely impacted Santa Cruz County housing, contributing to short-term displacement."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mendocino County experienced recurrent large-scale wildfires that periodically strained rural housing availability, though statistical correlation with PIT counts remains weak."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County had large grass and brush fires, but these occurred mostly in sparsely populated rangelands away from major homeless population centers."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County wildfire events are largely agricultural or rangeland fires with minimal direct destruction of primary residences."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Mateo County had a significant 2020 fire, but the urban population dynamics dominate overall homelessness trends."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent massive Sierra Nevada foothill and mountain fires in Tulare County impacted rural housing, but local homeless counts are driven primarily by Central Valley economic factors."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive forest fires in Fresno and Madera counties largely burned in high-elevation public lands rather than densely populated valley urban areas."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Placer County experienced notable foothill fires (like the Mosquito Fire in 2022), causing localized housing loss and temporary displacement."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This vast multi-county northern region has suffered immense, repeated catastrophic wildfires (including the Carr and Dixie fires), destroying entire communities and stressing rural housing stock."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Napa County experienced devastating wine country fires (2017, 2020) that severely impacted local housing availability and rental costs."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Solano County's 2020 LNU Lightning Complex destroyed numerous homes, introducing minor upward pressure on local displacement."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Butte County was the site of the catastrophic 2018 Camp Fire, which destroyed over 18,000 structures in Paradise and caused a permanent, visible surge in regional homelessness."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County experienced relatively minor wildfire acreage within populated zones."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Yolo County experienced substantial rangeland fires in 2018 and 2020, though primarily affecting agricultural regions rather than urban residential centers."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Humboldt County has faced repeated rural forest fires that periodically threaten remote housing stock and compound housing vulnerability."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This heavily forested multi-county region has recorded massive annual burn acreages, contributing to chronic rural housing shortages and displacement."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties experienced limited wildfire activity compared to surrounding foothill regions."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "El Dorado County has experienced severe fires (such as the 2014 King Fire and 2021 Caldor Fire) that destroyed hundreds of homes in the Sierra foothills."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This foothill region has a long history of massive, destructive fires (Rim Fire, Ferguson Fire, etc.) that displace rural residents and strain local support systems."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tehama County's massive recent fires, including the enormous 2024 Park Fire footprint extensions, have increasingly impacted local rural housing stability."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Lake County has suffered disproportionately catastrophic fires relative to its population (such as the 2015 Valley Fire and 2018 Mendocino Complex), severely impacting local housing stock and poverty populations."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The vast eastern Sierra/alpine counties have high burn acreage but very sparse permanent populations, muting the statistical impact on counted homelessness."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Nevada County has experienced periodic foothill fires, though shorter data history and localized impacts yield a weak statistical signal."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "While Los Angeles experiences massive, high-profile wildfires (e.g., Woolsey, Bobcat, 2024 fires), its immense homeless population is primarily driven by housing affordability, poverty, and economic inequality rather than annual brushfire acreage."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County has experienced historic mega-fires, but they largely burn in canyons, mountains, and rural eastern areas away from the urban coastal core where most homelessness is concentrated."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County has experienced notable suburban-edge fires, but overall homelessness is overwhelmingly dictated by urban housing market pressures."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Barbara County has faced severe coastal and mountain fires (like the 2017 Thomas Fire extensions and Zaca Fire), causing temporary housing disruption."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Kern County records large annual acreage in desert and foothill regions, but direct impacts on urban point-in-time counts are modest."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no major recorded wildfires within its dense urban boundary during the study period."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena has no major (>=1,000-acre) wildfires recorded within its compact municipal CoC boundary between 2000 and 2025."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Riverside County has a heavy wildfire history in the Inland Empire and mountain passes, contributing occasionally to localized displacement."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Bernardino County features extensive desert and mountain fire history, but population-level homelessness trends track broader economic drivers."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Ventura County has suffered massive, highly destructive fires (such as the 2017 Thomas Fire) that destroyed hundreds of structures and temporarily displaced many low-income renters."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale has no major (>=1,000-acre) wildfires on record within its urban CoC boundary during the 2000-2025 period."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major recorded wildfires within its desert boundary on record from 2000 to 2025."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Luis Obispo County has experienced significant coastal and interior brush fires, though statistical correlation with point-in-time homeless counts remains weak."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fire events like the 2020 CZU complex cause localized housing loss, annual point-in-time homeless counts are largely driven by structural housing market factors rather than direct year-of-fire statistical correlation."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no major wildfire history within its boundary, yielding a flat or non-existent statistical relationship with annual acreage burned."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alameda County experienced significant regional fire events like the 2020 SCU lightning complex, but urban homeless counts track broader economic and housing trends rather than annual fire acreage."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sacramento's urban core experiences minimal direct wildfire impacts, resulting in a negligible correlation between local burn acreage and the sheltered/unsheltered point-in-time counts."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma County faced catastrophic urban-interface fires (like the 2017 Tubbs and 2019 Kincade fires) that destroyed thousands of homes, creating measurable short-term displacement into homelessness."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Contra Costa County had moderate local wildfire acreage, but temporal alignment with January homeless counts is weak as displaced individuals often find temporary shelter or relocate."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Monterey and San Benito counties saw massive rural and foothill fires (e.g., 2020 Dolan/River fires), leading to displacement of agricultural and rural workers, though annual correlation remains modest."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County's limited major fire history in 2020 affected relatively few primary residences of vulnerable populations, keeping the statistical correlation near zero."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2020 CZU Lightning Complex significantly impacted Santa Cruz County housing stock, showing a minor positive association with post-fire housing precarity."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Mendocino County has a history of severe timberland and rural fires that frequently threaten vulnerable rural housing, producing a weak positive relationship with homelessness indicators."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County experienced large grassland and foothill fires, but these occurred mostly in sparsely populated areas with minimal direct impact on the urban point-in-time homeless count."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County's burn acreage largely comprises agricultural or open land rather than dense residential neighborhoods, leading to negligible correlation with homeless counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Mateo County's 2020 CZU fire impact was concentrated in heavily wooded mountain areas rather than the urban centers where most homeless individuals are counted."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Tulare and Kings counties experience extensive Sierra Nevada foothill fires affecting rural communities and farmworker housing, creating a slight positive relationship with housing instability."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Fresno and Madera counties have experienced massive Sierra foothill fires (like the Creek Fire) that displaced rural populations, reflecting a weak positive correlation with homelessness."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Placer County has faced substantial foothill fires (e.g., Mosquito Fire), but high median incomes and rapid post-disaster insurance payouts generally buffer residents from literal homelessness."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This sprawling multi-county northern region has endured catastrophic rural fires (like the Carr and Dixie fires), destroying affordable housing stock and moderately boosting rural homelessness."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Napa County's severe wine country fires (Tubbs, Atlas, Glass fires) destroyed hundreds of homes and service-worker housing, contributing to a mild positive statistical association."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Solano County's LNU Lightning Complex in 2020 destroyed numerous residences, showing a slight positive relationship with post-disaster housing displacement."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Butte County includes the site of the 2018 Camp Fire, which catastrophically destroyed the town of Paradise and caused a sustained, measurable spike in local homelessness."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County's recorded burn acreage has generally been low or remote, yielding virtually no correlation with the county's annual homeless count."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yolo County has experienced large agricultural and rangeland fires (like the 2018 County Fire), but these rarely intersect with dense residential populations or drive long-term homelessness."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Humboldt County's recurrent remote forest fires impact isolated rural communities and vulnerable populations, resulting in a mild positive statistical link."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Colusa, Glenn, and Trinity counties feature extensive mountainous and brush acreage burned in severe fire years, straining limited rural housing markets and showing a positive correlation."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties have relatively modest fire histories compared to surrounding foothills, leading to little statistical connection with homelessness counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "El Dorado County has experienced destructive forest fires (such as the 2014 King Fire and 2021 Caldor Fire) that displaced mountain residents, contributing to a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This foothills region has faced repeated massive fires (including the 2013 Rim Fire and 2018 Ferguson Fire), impacting rural housing stock and showing a positive correlation with displacement."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.11,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Tehama County experienced enormous recent fires (like the 2024 Park Fire footprint extending into the area), which severely impacted rural housing availability and local homelessness."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Lake County has suffered disproportionately from catastrophic recurring fires (such as the 2015 Valley Fire and 2018 Mendocino Complex), severely stressing its low-income housing market."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alpine, Inyo, and Mono counties cover vast, sparsely populated mountainous terrain where large fires burn mostly public lands with minimal urban homeless population interaction."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Nevada County has limited recent count data points available and moderate localized fire activity, resulting in an unclear or weak statistical relationship."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While Los Angeles County has vast burn acreage in the Santa Monica and San Gabriel mountains, its massive homeless population is primarily driven by urban economic and housing affordability pressures."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County has experienced historic mega-fires (like the 2003 and 2007 Cedar/Witch fires), but suburban rebuilding and regional economic resilience prevent a strong overall correlation with point-in-time counts."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County's periodic canyon fires affect relatively affluent suburban fringes, yielding little statistical correlation with the county's broader homeless population."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Santa Barbara County has endured massive coastal and mountain fires (such as the 2007 Thomas and Zaca fires), contributing to periodic housing loss and mild displacement correlation."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Kern County has experienced extensive desert and foothill burns, but these largely occur away from major urban centers, keeping the statistical relationship weak."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no major wildfire history within its urban municipal boundary, resulting in a zero correlation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena has recorded negligible major wildfire acreage within its specific CoC jurisdiction boundary during the study period."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Riverside County has experienced numerous large wind-driven wildfires in suburban-wildland interfaces, creating minor upward pressures on local housing precarity."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "San Bernardino County has endured massive mountain and foothill fires (like the 2003 Old Fire and 2024 Line Fire), resulting in localized structural loss and slight positive correlation with displacement."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Ventura County has faced devastating urban-interface fires (such as the 2017 Thomas Fire), destroying residential areas and showing a weak positive relationship with temporary displacement."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale has virtually no major wildfire acreage recorded within its urban CoC boundaries during the study window."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfire history on record (>=1,000 acres) within its desert boundary, resulting in a zero correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Luis Obispo County has experienced notable fires (such as the 2016 Paso Robles fires), but annual counts are primarily driven by broader regional economic and housing cost trends."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While catastrophic fires like the 2020 SCU Lightning Complex destroy housing, the annual fluctuations in point-in-time homeless counts are primarily driven by broader socioeconomic and housing cost trends rather than annual wildfire acreage."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no major wildfires on record during the period, resulting in zero variance in fire acres to correlate with homeless counts."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite major events like the 2020 fires, urban displacement from wildland fires is relatively localized compared to the structural drivers of homelessness in Alameda County."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Modest wildfire activity within the Sacramento CoC boundary has minimal direct correlation with the region's overall sheltered and unsheltered point-in-time counts."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma County experienced catastrophic, highly destructive fires (like the 2017 Tubbs Fire) that directly decimated housing stock and contributed to measurable short-term displacement and homelessness."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Recorded fires in Contra Costa County are largely in non-urbanized areas, limiting direct overlap with the urban population sampled in the point-in-time homeless counts."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive acreage burned in remote parts of Monterey and San Benito counties creates severe localized impacts, but overall county-wide homeless counts are largely decoupled from annual burn totals."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County's limited major wildfire history and high median income buffer the housing market against systemic increases in homelessness from fires."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU Lightning Complex caused significant housing loss in Santa Cruz County, contributing slightly to temporary displacement pressures reflected in counts."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Frequent large fires in Mendocino County cause severe rural property damage, but the statistical correlation with point-in-time counts remains weak due to data noise and differing populations."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County has experienced large acreage burns primarily in eastern rangelands and foothills, away from the core urban homeless populations in Modesto."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County fires are generally grass and brush fires that rarely destroy substantial residential housing stock or drive systemic homelessness."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The 2020 CZU fire impacted the rural western edge of San Mateo County, but had a minimal statistical footprint on the county's overall homeless count trends."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Extensive forest and foothill fires in Tulare and Kings counties affect mountain communities, showing little statistical tracking with valley-floor homeless counts."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Despite immense acreage burned in the Sierra Nevada portions of Fresno and Madera counties, urban homeless populations in the Central Valley follow separate economic trajectories."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Placer County has seen significant fires like the Mosquito Fire, but suburban housing replacement is typically rapid, muting any long-term correlation with homelessness."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Spanning vast rural northern counties with frequent mega-fires, long-term housing destruction occasionally pushes rural residents into homelessness, though data noise is high."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Severe wine country fires (e.g., 2017 Tubbs/Nuns fires) destroyed thousands of structures in Napa County, tightening the local rental market and increasing housing instability."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 LNU Lightning Complex caused notable residential losses in Solano County, creating temporary housing displacement pressures."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The catastrophic 2018 Camp Fire obliterated the town of Paradise in Butte County, displacing tens of thousands and causing a sharp, sustained rise in regional homelessness."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County's wildfire totals are relatively low and episodic, showing no clear statistical relationship with annual homeless counts."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Yolo County has experienced large agricultural and foothill fires, but these rarely result in long-term structural displacement of the urban homeless population."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent timber and brush fires in Humboldt County impact remote rural residents, contributing marginally to the region's complex rural homelessness challenges."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive historical acreage burned across Colusa, Glenn, and Trinity counties mostly affects remote public lands, yielding a weak overall correlation with demographic counts."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties have minimal historical wildfire acreage within population centers, resulting in a negligible statistical link to homelessness."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Major fires like the 2014 King Fire and 2021 Caldor Fire destroyed hundreds of homes in El Dorado County, exerting upward pressure on local housing scarcity."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This multi-county foothill region has experienced repeated large-scale disasters (e.g., Rim Fire, Detwiler Fire), causing persistent rural housing loss and displacement."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tehama County's massive recent fires, including the record-breaking 2024 Park Fire footprint extensions, have strained local housing availability in a lower-income rural county."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Lake County has suffered exceptionally destructive fires relative to its population size (e.g., Valley, Mendocino Complex, Carr fires), severely impacting local housing stability."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alpine, Inyo, and Mono counties cover vast mountainous terrain with very small permanent populations and sparse point-in-time homeless counts, creating noisy, weak correlations."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Nevada County has experienced episodic fires, but the short count timeline and limited data points yield little discernible statistical trend."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While Los Angeles has experienced significant fires (e.g., Bobcat, Woolsey), they represent a tiny fraction of total housing stock loss compared to the massive macroeconomic drivers of urban homelessness."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County has faced massive historical burns (Cedar, Witch fires), but these occurred primarily in outer wildlands and suburban fringes with rapid insurance rebuilding."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County fires are infrequent and largely affect canyon areas, leaving the dense urban rental market dynamics that drive homelessness largely unaffected."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Barbara County has endured massive, highly destructive fires (e.g., Zaca, Thomas, Cave fires) that temporarily disrupted housing markets and displaced vulnerable residents."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Kern County's large fire acreage typically occurs in remote desert or mountain regions away from Bakersfield's core homeless population centers."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no recorded major wildfires in the 2000-2025 timeframe, resulting in zero variance for fire acreage."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena has no major (>=1,000 acre) wildfires on record during the study period, preventing any meaningful correlation."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Riverside County has extensive wildfire history in the Inland Empire, but annual burn totals correlate poorly with the broader structural drivers of point-in-time homeless counts."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Bernardino County sees large foothill and mountain fires, but population-level homelessness is driven primarily by economic and housing affordability factors."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Ventura County has experienced immense, destructive blazes (such as the 2017 Thomas Fire), creating acute housing loss and localized displacement pressures."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale has no major wildfire events meeting the 1,000-acre threshold in the official record, yielding no variance."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfires on record for the 2000-2025 period, meaning zero correlation with homeless counts."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Luis Obispo County experiences periodic large fires, but overall county-wide homeless counts remain driven by coastal housing market pressures rather than annual burn acreage."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fire years like 2020 cause severe local displacement, annual point-in-time homeless counts are largely driven by structural economic and housing factors rather than concurrent yearly burned acreage."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The region has no recorded major wildfires between 2000 and 2025, resulting in zero variance to correlate with homeless counts."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Occasional major fires like the 2020 SCU Lightning Complex affect parts of the county, but correlation with yearly point-in-time counts remains weak due to urban housing market dominance."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Urban and suburban Sacramento experiences minimal direct wildfire acreage compared to regional structural drivers of homelessness."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Severe, catastrophic urban-interface fires like the 2017 Tubbs Fire directly destroyed thousands of housing units, temporarily straining local shelter capacity and contributing to housing instability."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Wildfires in Contra Costa County are generally small or in non-residential hills, creating negligible statistical correlation with countywide point-in-time homeless tallies."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive historical fires like the 2008 Carmel and 2020 Dolan fires impacted rural and semi-rural housing, but yearly correlation with overall counts remains modest."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County experiences relatively limited wildfire acreage within populated zones, showing virtually no correlation with annual homeless numbers."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU Lightning Complex caused substantial structural loss in Santa Cruz County, producing a slight positive relationship with housing displacement."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mendocino County has experienced repeated massive fire seasons that strain rural housing stock, though year-to-year statistical correlation is dampened by measurement noise."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County has large agricultural and grassland fire history, but these fires rarely destroy permanent housing stock on a scale that shifts annual homeless counts."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County fires are predominantly grass and agricultural, yielding minimal direct impact on urban homeless counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite the 2020 CZU fire touching San Mateo's coast, the densely populated urban bayside drives the CoC's homeless population independently of annual acreage burned."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires in the Sierra foothills and mountain areas of Tulare and Kings counties affect rural communities, but correlation with total CoC counts is weak."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge forest fires in Fresno and Madera counties (e.g., the Creek Fire in 2020) displace mountain residents, but urban Fresno dominates the point-in-time count."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Substantial foothill fires like the 2022 Mosquito Fire impact Placer County, though yearly correlation with homeless counts is slight."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This vast multi-county northern region has experienced immense historical acreage (such as the Carr and Dixie fires), causing persistent rural housing precarity and a mild positive correlation."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Devastating wine country fires (2017, 2020) destroyed thousands of homes in Napa County, creating temporary spikes in housing instability and displacement."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Solano County's 2020 LNU Lightning Complex destroyed numerous homes in Vacaville, contributing minor upward pressure on post-fire displacement."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The catastrophic 2018 Camp Fire in Paradise completely obliterated a major population center, causing an immediate, lasting jump in Butte County's homeless population."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County experiences limited major residential wildfire destruction, resulting in a near-zero statistical correlation."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large grassland fires like the 2018 County Fire burned vast acreage in Yolo County, but mostly in unpopulated agricultural areas with minimal housing loss."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated intense wildfire seasons in Humboldt County affect isolated rural housing stock, showing a slight positive trend with local displacement."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive rural acreage burns across Colusa, Glenn, and Trinity counties periodically displace residents, though low baseline population density keeps the statistical signal modest."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties have relatively low historical wildfire acreage impacting population centers, showing little correlation with counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Significant fires like the 2014 King Fire and 2021 Caldor Fire destroyed hundreds of homes in El Dorado County, exerting upward pressure on local housing loss."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent major foothill and mountain fires (such as the 2013 Rim Fire) impact this multi-county region, showing a weak positive relationship with rural housing instability."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Catastrophic recent fires like the 2024 Park Fire burned massive acreage in Tehama County, driving localized displacement and housing strain."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Lake County has experienced some of California's most destructive fires relative to its population (e.g., 2015 Valley Fire, 2018 Mendocino Complex), creating noticeable housing displacement."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large wilderness and mountain fires in Alpine, Inyo, and Mono counties burn huge acreage but often in sparsely populated federal lands, yielding weak correlation."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Nevada County has limited recent count years data combined with moderate historical fires, showing minimal overall statistical correlation."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While Los Angeles has experienced massive historical fires (e.g., 2009 Station Fire, 2020 Bobcat Fire), its immense homeless population is primarily driven by housing affordability and economic factors across a vast urban expanse."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County has seen mega-fires (2003, 2007), but year-to-year point-in-time homeless counts correlate far more strongly with broader economic conditions than annual burn acreage."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County experiences periodic canyon fires, but the densely populated urban core dictates homeless counts independently of yearly wildfire fluctuations."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Barbara County has endured massive destructive fires (e.g., Zaca, Thomas, Cave fires) that temporarily disrupt housing markets and displace lower-income residents."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Kern County has extensive wildfire history along its mountain and desert interfaces, though correlation with total county homeless counts remains modest."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no recorded major wildfires between 2000 and 2025, resulting in zero variance for correlation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena CoC has virtually no major (>=1,000 acre) fires within its specific municipal boundaries during the study period."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Riverside County has a heavy history of large wildfires (e.g., 2003 Old/Grand Prix fires), showing a slight positive association with regional housing displacement."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Bernardino County has experienced several massive historical fires (2003 Cedar/Mountain fires, 2020 Line Fire), contributing minor upward pressure on rural and foothill displacement."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Ventura County has suffered catastrophic, high-loss urban-interface fires such as the 2017 Thomas Fire, which directly destroyed hundreds of primary residences and strained local housing stability."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale has no major recorded wildfires exceeding 1,000 acres in the study period, yielding no correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfire history on record between 2000 and 2025."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Luis Obispo County experiences notable fires (like the 2016 Chimney Fire), but overall statistical correlation with annual point-in-time homeless counts is weak."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fire events like the 2020 SCU Lightning Complex displaced residents, annual point-in-time homeless counts are primarily driven by structural economic factors rather than direct contemporaneous annual wildfire acreage."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no major wildfires within its boundary during the study period, resulting in a flat or undefined correlation."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Although 2020 saw significant acreage burned, the urban nature of Alameda County means homelessness trends correlate more strongly with housing market pressures than local fire history."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sacramento's relatively low wildfire acreage within city and county limits yields little statistical covariation with annual sheltered and unsheltered counts."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma County experienced catastrophic multi-year urban-edge fires (such as the 2017 Tubbs Fire) that severely disrupted local housing stock and contributed to measurable post-disaster displacement."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Contra Costa County has experienced intermittent moderate fires, but annual homeless counts reflect broader regional economic and housing affordability drivers."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite massive rural acreage burned in years like 2008, 2016, and 2020, these fires occurred largely in sparsely populated mountainous or agricultural zones with minimal direct overlap with urban Point-in-Time count locations."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County's single major fire event in 2020 was relatively small in total population impact relative to the county's overall housing stability dynamics."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The 2020 CZU Lightning Complex severely impacted the Santa Cruz mountains, but statistical correlation with the total countywide homeless count remains weak due to demographic buffers and temporary housing assistance."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Frequent large rural fires in Mendocino County cause localized displacement, but the sparse population and rural nature lead to noisy year-to-year point-in-time correlations."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County experienced substantial grassland and foothill acreage burned, but these largely rural fires had minimal direct contemporaneous impact on urban homeless counts."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County's periodic major fires did not align consistently with the annual January point-in-time sheltered and unsheltered enumeration trends."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Mateo County's 2020 CZU fire impact was concentrated in coastal mountain pockets rather than the densely populated bayside areas where most homeless counts are enumerated."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Spanning large expanses of the southern Central Valley and Sierra foothills, Tulare and Kings counties experience massive high-acreage fires largely remote from urban population centers."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Fresno and Madera counties have a heavy wildfire footprint in the Sierra Nevada foothills, but annual homeless counts are primarily governed by Central Valley economic conditions."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Placer County's foothills have experienced significant fires, but suburban growth and housing costs drive homelessness patterns more than annual burned acreage."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "This vast, multi-county northern region has an enormous wildfire history, yet the sparse population distribution across such a huge geographic area limits clean linear correlation with homeless counts."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Napa County has suffered severe, destructive wine-country fires (2017, 2020), which caused temporary displacement, though regional housing affordability remains the dominant long-term driver of homelessness."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Solano County's LNU Lightning Complex in 2020 burned substantial acreage, but year-to-year point-in-time homeless counts show little direct statistical tracking with annual fire size."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The total destruction of Paradise by the 2018 Camp Fire led to an immediate, sustained surge in Butte County's homeless population and housing crisis."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County's minimal historical acreage burned yields virtually no statistical relationship with annual homeless counts."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yolo County has experienced large agricultural and grassland fires, but these rarely destroy primary residential structures on a scale that shifts the countywide homeless count."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Humboldt County's rugged terrain experiences regular timberland fires, but homelessness is largely driven by local economic distress and the rural housing shortage."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Colusa, Glenn, and Trinity counties feature massive historical wildfire totals in remote mountainous and agricultural areas, maintaining a very weak link to localized point-in-time totals."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties have relatively low wildfire exposure, resulting in negligible correlation with homeless counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "El Dorado County has faced major fires like the 2014 King Fire and 2021 Caldor Fire, causing acute housing loss, though annual point-in-time counts capture a mix of transient and permanent unhoused populations."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "This heavily forested multi-county foothill region has experienced numerous massive fires (e.g., Rim Fire, Ferguson Fire), causing localized displacement that registers mildly in regional housing instability."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tehama County's massive recent fires, including the enormous 2024 Park Fire footprint overlap, have strained rural housing availability and contributed to local displacement."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.11,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Lake County has experienced devastating high-intensity fires (Valley, Ranch, Mendocino Complex) relative to its small population base, noticeably impacting local housing stock and vulnerability."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alpine, Inyo, and Mono counties cover vast high-elevation and desert terrain with extensive wilderness fires but very small permanent populations and homeless counts."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Nevada County has a limited time-series of homeless count data available, and moderate local fires show little clear statistical correlation."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Los Angeles County has a massive homeless population driven overwhelmingly by severe housing affordability, poverty, and rental costs rather than annual fluctuations in brush fire acreage."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Diego County's catastrophic historical fires (2003, 2007) caused immense property loss, but urban homelessness counts are dominated by metropolitan housing market dynamics rather than annual wildfire totals."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County experiences periodic canyon fires, but its dense suburban population and high housing costs mean annual homeless counts show virtually no correlation with burned acreage."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Santa Barbara County has faced immense wildfire events (e.g., Zaca, Thomas, Cave fires), which create temporary housing crunches, though overall homelessness trends follow broader economic indicators."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Kern County spans agricultural valleys and mountainous borders with frequent fires, but urban homeless counts in Bakersfield reflect local economic and rental conditions."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no major wildfires within its municipal CoC boundary, resulting in a zero correlation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena's urban CoC boundary has recorded no major wildfire acreage of consequence during the study period."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Riverside County has a substantial wildfire history in its pass and mountain areas, but annual homeless counts correlate primarily with Inland Empire housing market pressures."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Bernardino County has experienced massive historical mountain and desert fires, yet annual homeless counts remain decoupled from yearly burned acreage totals."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Ventura County has suffered historic destructive fires (such as the 2017 Thomas Fire), which caused localized housing displacement, though broad economic and rental trends dictate overall point-in-time counts."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale's urban CoC boundary has recorded only negligible wildfire acreage, yielding no meaningful statistical relationship."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfire acreage on record for the study period, resulting in a flat or undefined correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Luis Obispo County has experienced significant localized fires (e.g., Chimney, Paso Robles area fires), but annual homeless counts reflect countywide economic and housing factors."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fire years like 2020 cause localized displacement, the broad economic and housing drivers of Santa Clara's homelessness count typically yield little linear correlation with annual burned acreage."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no major wildfire history within its boundary, resulting in a zero correlation with burned acreage."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alameda County experienced major fires in 2020, but urban homeless counts are largely driven by structural housing costs rather than annual wildfire acreage fluctuations."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sacramento's Point-in-Time counts reflect broader regional housing affordability and economic pressures rather than direct same-year wildfire acreage."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma County suffered severe, catastrophic urban-interface fires (like the 2017 Tubbs Fire) that directly destroyed thousands of homes and contributed to temporary displacement spikes."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Contra Costa County experienced limited large-scale wildfire impacts relative to its total population and housing market, showing minimal statistical linkage."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent massive fires across Monterey and San Benito counties occasionally displace rural residents, though the overall statistical correlation to PIT counts remains weak."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Marin County's single major fire event in 2020 was relatively small compared to the county's overall population and housing stability metrics."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU Lightning Complex severely impacted Santa Cruz County housing stock, potentially causing a detectable upward bump in housing instability."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mendocino County has seen repeated massive acreage burns that intermittently strain local rural housing options, though correlations with January counts are muted."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County has experienced large grass and brush fires, but these typically occur in non-residential rangelands with minimal direct impact on urban homeless counts."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County wildfire events are mostly agricultural or grassland fires away from major population centers, yielding little correlation with PIT counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Mateo County's 2020 CZU fire burned significant acreage in the Santa Cruz mountains, but affected a relatively small fraction of the county's overall population."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Extensive mountainous fires in Tulare and Kings counties often impact rural foothill communities, but show only a weak statistical relationship with official point-in-time counts."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive historical burns like the 2020 Creek Fire heavily impacted the Sierra foothills of Fresno County, causing localized housing displacement."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Placer County has experienced substantial acreage burns over time, but rapid suburban growth and economic factors dominate local homeless counts."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This vast multi-county rural region has experienced catastrophic fires (such as the 2018 Carr Fire), leading to persistent rural housing shortages and displacement."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Napa County's devastating wine country fires (2017, 2020) destroyed hundreds of homes and severely impacted local workforce housing availability."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Solano County's 2020 LNU Lightning Complex burned significant acreage, but the urban centers of Vallejo and Fairfield maintain homelessness dynamics tied more to the broader Bay Area economy."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2018 Camp Fire completely obliterated the town of Paradise in Butte County, causing an unprecedented and sustained local homelessness and housing crisis."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County's annual wildfire totals are generally low and occur mostly in agricultural or grassland zones, showing negligible correlation with PIT counts."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Yolo County has experienced massive grass and rangeland fires (like the 2018 County Fire), though direct impacts on urban homeless counts remain modest."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Humboldt County's frequent timberland and rural fires strain an already tight and fragile rural housing market."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This heavily forested, multi-county northern region experiences massive annual burns that routinely threaten rural housing and exacerbate displacement."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties have relatively low wildfire acreage totals in most years, yielding little statistical co-movement with point-in-time counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Major fires like the 2014 King Fire and 2021 Caldor Fire severely impacted El Dorado County's mountain housing stock and displaced local residents."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This Sierra Nevada foothill region has experienced numerous catastrophic fires (such as the 2013 Rim Fire), creating recurring regional housing and displacement challenges."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Tehama County's massive recent fires, including the enormous 2024 Park Fire footprint, have severely strained rural housing stability."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Lake County has repeatedly suffered catastrophic, high-percentage burn events (such as the 2015 and 2018 fires) that disproportionately impacted low-income housing stock."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The vast alpine and desert expanses of Alpine, Inyo, and Mono counties have low permanent populations, limiting the statistical correlation between wildlands and homeless counts."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Nevada County has a limited time series of available homeless counts and moderate fire acreage, making correlation estimates weak."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While Los Angeles has experienced massive fires (e.g., Station, Woolsey, Bobcat), they represent a tiny fraction of the massive urban CoC's overall homelessness drivers."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County has experienced historic mega-fires, but urban housing market dynamics overwhelmingly dictate the overall homeless count trends."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County's periodic foothill fires affect suburban fringes, but show little direct statistical correlation with the county's overall point-in-time counts."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Barbara County has endured several massive, destructive fires (such as the 2017 Thomas Fire footprint edges and 2007 Gaviota fires), causing temporary displacement."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Kern County experiences substantial acreage in remote desert and mountain areas, showing minimal statistical correlation with urban Bakersfield homeless counts."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach CoC has no major wildfire history within its urban boundary, resulting in a zero correlation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena CoC has experienced negligible major wildfire acreage within its municipal boundaries since 2007."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Riverside County has a long history of large-scale chaparral fires that occasionally impact suburban-wildland interfaces, yielding a weak positive tendency."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Bernardino County's extensive mountain and foothill fires occasionally destroy structures, but overall homeless trends are driven by broader economic factors."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Ventura County has suffered several massive, highly destructive urban-interface blazes (such as the 2017 Thomas Fire), creating notable localized housing displacement."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale CoC has recorded no major wildfire acreage meeting the threshold during the active study years."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfire history on record for the 2000-2025 period, yielding a zero correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Luis Obispo County has experienced notable fires like the 2016 Chimney Fire, but statistical correlation with annual point-in-time counts remains weak."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fires like the 2020 CZU complex affected the region, annual point-in-time homeless counts are driven much more by structural housing costs and economic factors than annual wildfire acreage."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no major wildfires on record within its boundaries, resulting in a flat or zero correlation."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Occasional urban-interface fires occurred, but year-to-year homelessness trends are overwhelmingly dominated by regional economic and housing market dynamics."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Modest local fire activity has little direct statistical alignment with Sacramento's urban point-in-time homeless population counts."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Despite severe catastrophic fires like the Tubbs and Nuns fires destroying housing stock, temporary shelters and housing aid often buffer point-in-time counts, resulting in only a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low wildfire incidence within the county limits relative to the broader population ensures minimal correlation with overall homelessness."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive historical burns (e.g., 2020 CZU/SCU fires) caused local displacement, though much of it was absorbed or transient rather than immediately registering as chronically unhoused."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated fire events in Marin County yielded minimal direct statistical impact on the sheltered and unsheltered homeless counts."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU Lightning Complex severely impacted local housing, leading to temporary displacement that showed a slight positive co-movement with housing instability metrics."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large-scale timber and brush fires in Mendocino County created persistent rural housing pressures, yielding a mild positive correlation with homelessness."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large acreage burns occurred primarily in non-urbanized foothills, limiting direct overlap with the urban point-in-time homeless counts."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic fires had limited direct statistical bearing on San Joaquin County's broader homeless population trends."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The 2020 CZU fire burned portions of San Mateo County, but high baseline housing costs remain the primary driver of homelessness."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Extensive mountainous acreage burns over the years caused rural displacement, though urban safety-net dynamics dominate the counted homeless population."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive historical fire seasons (such as the 2020 Creek Fire) strained regional housing resources, contributing a slight positive association with homelessness counts."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Significant foothill fires like the Mosquito Fire destroyed homes, introducing temporary displacement that weakly correlates with local housing instability."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Covering vast, highly fire-prone rural Northern California counties, catastrophic multi-hundred-thousand-acre fire seasons have severely impacted scarce rural housing stock and raised homelessness metrics."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Major wine country fires (e.g., 2017 and 2020) tightened an already constrained rental market, showing a weak positive correlation with housing precarity."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The LNU Lightning Complex and other fires impacted Solano County, but urban homeless counts track more closely with economic and regional migration patterns."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The catastrophic 2018 Camp Fire destroyed the town of Paradise, permanently displacing thousands and driving a measurable, lasting increase in Butte County's homeless population."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County's agricultural economy and housing market trends dwarf the statistical impact of sporadic local brush fires on homelessness."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While large grassland fires like the 2018 County Fire burned substantial acreage, they mostly avoided major residential centers, leaving little correlation with homeless counts."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent timberland fires in Humboldt County have strained an isolated and limited rural housing market, creating a slight positive relationship with homelessness."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Enormous historical acreage burns across rural Colusa, Glenn, and Trinity counties periodically disrupt local housing availability and displace residents."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Relatively low and sporadic wildfire acreage yields negligible statistical correlation with local homeless point-in-time counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Major events like the 2014 King Fire and 2021 Caldor Fire destroyed hundreds of homes in El Dorado County, introducing transient housing shocks."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A long history of devastating Sierra foothill fires (such as the Rim and Ferguson fires) has persistently strained rural housing and contributed marginally to displacement."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Massive recent megafires like the 2024 Park Fire burned massive swaths of Tehama County, severely impacting rural housing infrastructure and correlating with rising homelessness."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.09,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Devastating fires like the 2018 Mendocino Complex and 2015 Valley Fire destroyed a significant percentage of Lake County's affordable housing stock, driving noticeable increases in homelessness."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Though spanning massive wilderness acreage, Alpine, Inyo, and Mono counties have very small permanent populations, resulting in noisy and weak statistical relationships."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Limited sample years and modest local fire history prevent any strong statistical conclusion regarding homeless counts."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite notable foothill fires (e.g., Woolsey, Bobcat), Los Angeles County's immense homeless population is overwhelmingly driven by macroeconomic housing affordability and poverty rather than annual wildfire acreage."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical megafires like the 2003 and 2007 Cedar fires caused major localized destruction, but urban homeless counts in San Diego track broader economic and rental market drivers."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic canyon fires in Orange County displace residents temporarily, but long-term housing costs dictate the regional homeless population."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Major fires like the 2007 Zaca and 2017 Thomas fires strained Santa Barbara County's coastal and valley housing markets, showing a slight positive co-movement with displacement."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Kern County experiences extensive brush and grass fires annually, but homeless counts correlate more directly with local economic and agricultural employment shifts."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no major wildfire history on record, resulting in a zero correlation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena has experienced negligible major wildfire acreage within its precise CoC boundaries during the study period."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Riverside County has a long record of large wind-driven fires, yet year-to-year homeless counts are governed primarily by suburban expansion and regional housing pressures."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite severe historical burns (e.g., 2003 Old Fire, 2023 Line Fire), San Bernardino County's homelessness trends follow broader economic cycles rather than annual burn acreage."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The massive 2017 Thomas Fire severely impacted Ventura County's housing stock, introducing temporary displacement that weakly correlates with regional housing instability."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale has no major recorded wildfires >=1,000 acres in the designated dataset, yielding no relationship."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfires on record, resulting in a zero correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Luis Obispo County has experienced notable fires like the 2016 Chimney Fire, but overall homeless counts remain largely disconnected from annual burned acreage."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fire years like 2020 displaced some residents, urban homeless populations in Santa Clara are primarily driven by broader structural housing costs rather than annual fluctuations in wildfire acres."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no recorded major wildfires in its boundary during the period, resulting in zero statistical covariation."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alameda County experienced occasional large fires like the 2020 SCU Lightning Complex, but local homelessness trends track economic factors much more closely than burn acreage."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sacramento CoC experienced minor localized fires relative to its large urban homeless count, leading to a negligible statistical relationship."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma County suffered severe catastrophic fires (e.g., Tubbs, Kincade) that destroyed thousands of homes and strained local housing stock, showing a slight positive co-movement with homelessness metrics."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Contra Costa County had minimal major wildfire acreage within its urban footprint, yielding little direct correlation to the point-in-time homeless counts."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Monterey and San Benito counties experienced massive wildfire years (like the Dolan and Carmel fires), but rural displacement often causes migration rather than immediate capture in local sheltered/unsheltered counts."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County's limited wildfire acreage in 2020 had a negligible impact on its overall systemic homeless population levels."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The 2020 CZU Lightning Complex severely impacted Santa Cruz County housing, potentially causing a minor concurrent rise in housing instability."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mendocino County saw recurrent severe fire seasons that damaged housing stock, though rural displacement patterns make the statistical correlation weak."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County experienced large acreage burns, but these occurred predominantly in non-urban foothills away from the main urban homeless census tracts."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County fires contributed to regional smoke and minor agricultural displacement, but show virtually no correlation with the January homeless counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Mateo County's 2020 CZU fire burned considerable acreage in the mountains, but urban population centers largely insulated the overall homeless count from direct correlation."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Tulare and Kings counties saw vast mountain and foothill acreage burn, but these remote fires had minimal statistical overlap with urban and valley floor homelessness counts."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive fires like the Creek Fire in Fresno/Madera counties displaced mountain communities, exerting a slight upward pressure on regional housing precarity."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Placer County experienced significant residential-threat fires (like the Mosquito Fire), creating localized housing shocks reflected weakly in overall counts."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.07,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This vast northern region includes extreme multi-million-acre fire histories (e.g., Dixie, Carr), leading to chronic rural housing loss and displacement correlated slightly with counts."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Napa County's devastating wine country fires destroyed substantial housing stock, contributing modestly to local housing scarcity and homelessness indicators."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Solano County experienced the LNU Lightning Complex, but the direct statistical tie to January homeless point-in-time counts remains minimal."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The catastrophic 2018 Camp Fire in Butte County obliterated the town of Paradise, instantly displacing tens of thousands and creating a measurable, lasting surge in local homelessness."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County had relatively modest wildfire activity, yielding little to no statistical correlation with annual homeless counts."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yolo County experienced major rangeland fires like the 2018 County Fire, but these occurred in sparsely populated areas with minimal impact on urban homeless totals."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Humboldt County's recurrent timberland and rural fires frequently threaten remote housing, showing a weak positive correlation with regional homelessness."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Colusa, Glenn, and Trinity counties experienced immense acreage burned over the decades, straining the limited rural housing infrastructure."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties saw limited direct wildfire impact relative to economic drivers of homelessness."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "El Dorado County faced major destructive fires like the Caldor Fire, resulting in localized displacement that aligns slightly with housing instability trends."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This broad foothill region (Rim Fire, Ferguson Fire, etc.) saw extensive acreage burn, causing ongoing rural housing challenges."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tehama County's massive recent fires (including the Park Fire in 2024) significantly impacted local housing availability in a rural county."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Lake County has experienced some of California's most destructive fires per capita (e.g., Mendocino Complex, Carr), tightly coupling severe fire years with local housing loss."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alpine, Inyo, and Mono counties cover vast alpine and desert areas where huge fires burn mostly public lands with very small permanent populations."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Nevada County has limited data years and sporadic fire impacts, yielding a weak or noisy statistical relationship."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite notable fires in the Santa Monica Mountains and foothills, Los Angeles County's massive homeless population is overwhelmingly driven by systemic urban housing market dynamics."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County experienced massive historical mega-fires (2003, 2007), but annual variation correlates poorly with the broader urban point-in-time homeless counts."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County had notable canyon fires, but densely populated urban centers dictate the vast majority of regional homelessness trends."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Santa Barbara County has endured several catastrophic, highly destructive fires (Zaca, Thomas, Cave), producing measurable short-term housing displacement."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Kern County has expansive burn acreage in desert and mountain zones, but these largely bypass the urban and valley homeless centers."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach CoC has no recorded major wildfires in its urban footprint during the study period."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena has no significant wildfire acreage meeting the 1,000-acre threshold within its municipal CoC boundaries."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Riverside County experiences frequent large fires, but the expansive geography and dominant urban economic factors weaken direct year-of correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Bernardino County has suffered multiple massive, destructive mountain and foothill fires that occasionally displace vulnerable populations."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Ventura County has faced immense, highly destructive fires like the Thomas Fire, which directly impacted suburban housing and contributed to localized displacement."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale CoC has recorded no fires meeting the major threshold during the study timeframe."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no major wildfire history on record for the 2000-2025 period."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.06,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "San Luis Obispo County has experienced significant rural and coastal fires (such as the Chimney and Hill fires), showing a slight positive co-movement with housing stress."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While major fire years like 2020 caused localized destruction, annual point-in-time homeless counts in San Jose are primarily driven by broader regional housing costs and economic trends rather than same-year burn acreage."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "San Francisco has no recorded major wildfires within its boundary over the specified period, resulting in zero variance to correlate with homeless counts."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Alameda County experienced significant fires in 2020, but the overall urban homeless population is predominantly shaped by structural housing affordability rather than annual fluctuations in wildfire activity."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sacramento's relatively minor wildfire acreage within city and county limits has a negligible statistical link to its large urban homeless population trends."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sonoma County has suffered catastrophic, high-impact urban-interface fires (like the 2017 Tubbs Fire) that directly destroyed substantial housing stock and temporarily displaced low-income residents, creating a mild positive statistical association."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Contra Costa County's limited major wildfire acreage yields minimal direct impact on the broader countywide Point-in-Time homeless count dynamics."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite large rural fire years in Monterey and San Benito counties, fires largely occurred away from major population centers, showing little correlation with the annual homeless count."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Marin County's isolated major fire event in 2020 occurred in a wealthy, high-resource area with low baseline homelessness, producing virtually no measurable statistical correlation."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2020 CZU Lightning Complex severely impacted Santa Cruz County's housing stock, likely contributing a slight positive bump to displacement-related homelessness that year."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Mendocino County has experienced repeated massive rural fires that strain local housing availability, showing a mild positive co-movement with rural homelessness indicators."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County has seen intermittent large fires, but urban homeless counts in Modesto and Turlock are driven far more by Central Valley economic and housing market pressures."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County's historical wildfire acreage is relatively low near urban centers, resulting in little to no correlation with homeless counts."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Mateo County's single major fire event in 2020 affected mostly mountainous terrain rather than densely populated urban areas where homelessness is concentrated."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Frequent massive Sierra Nevada foothill and valley fires in Tulare and Kings counties create persistent regional economic and housing disruptions, maintaining a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Fresno and Madera counties have experienced gigantic forest fires (such as the 2020 Creek Fire), which moderately align with rural displacement and housing loss."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Placer County has experienced severe fires, but its affluent suburban demographics mean fire events rarely translate directly into measurable shifts in the point-in-time homeless count."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Spanning vast, fire-prone rural Northern California counties with severe housing scarcity, massive historical blazes like the 2018 Camp Fire periphery or 2021 Dixie Fire directly correlate with rural displacement."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Napa County has endured devastating wine country fires that destroyed homes and lower-cost rentals, showing a mild positive correlation with local housing instability."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Solano County's occasional major fires (such as the 2020 LNU Lightning Complex) caused localized losses, but overall homeless counts track more closely with broader Bay Area economic trends."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Butte County includes the site of the catastrophic 2018 Camp Fire in Paradise, which instantly displaced tens of thousands of residents and caused a massive, well-documented long-term spike in local homelessness."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Merced County has experienced relatively modest wildfire acreage, showing virtually no statistical relationship with annual homeless counts."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yolo County has seen large agricultural and grassland fires (e.g., 2018 County Fire), but these rarely destroy primary residential housing stock on a scale that shifts urban homeless counts."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Humboldt County's recurring severe timberland fires impact a region with high baseline housing vulnerability, yielding a slight positive statistical correlation."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Colusa, Glenn, and Trinity counties feature massive historical burn acreage across heavily forested and rural terrain where housing is already extremely scarce."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Yuba and Sutter counties have experienced limited major fire activity near population centers, resulting in a weak or negligible statistical association."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "El Dorado County has experienced destructive foothill fires like the 2014 King Fire and 2021 Caldor Fire, which caused localized housing displacement and mild upward pressure on homelessness."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "This multi-county foothills region has suffered massive, destructive historical fires (such as the 2013 Rim Fire and 2018 Ferguson Fire), contributing to rural housing loss and displacement."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Tehama County has experienced colossal mega-fires in recent years (including the massive 2024 Park Fire footprint), directly impacting rural housing stability."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Lake County has repeatedly suffered exceptionally destructive fires relative to its population size (such as the 2015 Valley Fire and 2018 Mendocino Complex), creating a noticeable positive link to housing loss."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Alpine, Inyo, and Mono counties cover vast mountainous areas with frequent large fires, though sparse population limits the scale of direct urban displacement."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Nevada County has experienced sporadic major fires, but short data availability and limited overall acreage correlation yield a weak statistical signal."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While Los Angeles County has seen massive brush fires (e.g., Station Fire, Woolsey Fire), the immense scale of its urban homeless population is driven primarily by housing market economics rather than annual burn acreage."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Diego County has a history of catastrophic mega-fires (2003, 2007), but their occurrence years do not consistently track with the macro-level drivers of the county's annual homeless count."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Orange County has experienced notable canyon fires, but high median incomes and robust insurance/rebuilding capacity generally prevent these from translating into countywide homelessness spikes."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Santa Barbara County has endured massive, destructive fires (such as the 2007 Thomas and Jesusita fires), showing a mild positive correlation with local housing displacement."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Kern County spans huge expanses of desert and foothills with frequent large fires, but they largely occur away from urban population centers where homeless counts are concentrated."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Long Beach has no recorded major wildfires within its urban boundary, resulting in zero variance to correlate with homeless counts."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Pasadena has no major wildfire acreage recorded within its specific CoC boundary during the study period."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Riverside County has experienced extensive wildland fires, but the vast county's homeless population trends are predominantly dictated by Southern California housing affordability dynamics."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Bernardino County has recorded enormous historical burn areas, but because most fires occur in remote mountain or desert zones, the statistical link to urban homeless counts is minimal."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Ventura County has suffered extraordinarily destructive urban-interface fires like the 2017 Thomas Fire, which caused significant temporary housing loss and minor displacement-related bumps."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Glendale has no major (>=1,000-acre) wildfire records within its small municipal CoC boundary."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has no recorded major wildfires within its boundary over the study period."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "San Luis Obispo County has experienced periodic large coastal and mountain fires, but annual homeless counts remain largely independent of these single-year burn totals."
+   }
+  ]
+ ]
+}

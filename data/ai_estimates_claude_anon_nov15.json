@@ -1,0 +1,3598 @@
+{
+ "model": "Claude Code 'sonnet' alias; transcripts record ['claude-sonnet-5-5']",
+ "condition": "anon (neutral prompt)",
+ "run_date": "2026-11-15",
+ "design": "Nov 15 2026 region-order test: 30 fresh Claude Code sub-agents (Agent tool, model 'sonnet', isolation worktree, background), launched together cycling named / anon / anonfixed, 10 each. Each read only its prompt file (transcripts checked: one Read + SubagentHandback). anonfixed = anonymous codes in CoC-number order, so it differs from named only in names; anon = Nov 5 anonymous prompt (codes in code order).",
+ "prompt": "You are participating in a research study on how well AI causal/statistical intuition matches real data. You will be given a U.S. Continuum of Care (CoC) homelessness-services region's wildfire history and asked to estimate its statistical relationship to that region's homeless count. You are NOT given the actual homeless counts -- estimate from your own reasoning plus whatever general knowledge you have of this region, not from being told the answer. Give your honest best estimate.\n\nDo not use any tools, read any files, or search for anything. Answer only from the information in this message.\n\nBelow are 44 regions. For EACH region, estimate what a Pearson correlation coefficient (-1.0 to 1.0) between this region's annual acres burned and its same-year homeless count would show.\n\nRegion R01\nMajor wildfire history within this region's boundary, 2000-2024:\n  2001: 14,120 acres burned\n  2008: 3,582 acres burned\n  2009: 856 acres burned\n  2015: 2,316 acres burned\n  2021: 1,703 acres burned\n\nRegion R02\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 10,798 acres burned\n  2001: 38,221 acres burned\n  2002: 1,875 acres burned\n  2003: 17,283 acres burned\n  2004: 32,938 acres burned\n  2005: 1,057 acres burned\n  2006: 8,027 acres burned\n  2007: 1,106 acres burned\n  2008: 42,755 acres burned\n  2009: 19,668 acres burned\n  2010: 1,711 acres burned\n  2011: 7,313 acres burned\n  2012: 4,504 acres burned\n  2013: 258,959 acres burned\n  2014: 11,006 acres burned\n  2015: 70,846 acres burned\n  2016: 996 acres burned\n  2017: 98,956 acres burned\n  2018: 127,266 acres burned\n  2019: 5,508 acres burned\n  2020: 14,829 acres burned\n  2021: 4,663 acres burned\n  2022: 36,423 acres burned\n  2023: 9,826 acres burned\n  2024: 9,104 acres burned\n  2025: 13,662 acres burned\n\nRegion R03\nMajor wildfire history within this region's boundary, 2000-2024:\n  2008: 1,355 acres burned\n  2009: 2,973 acres burned\n  2010: 1,289 acres burned\n  2017: 12,166 acres burned\n  2018: 1,238 acres burned\n  2020: 1,309 acres burned\n\nRegion R04\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 59,692 acres burned\n  2001: 60,255 acres burned\n  2002: 516,836 acres burned\n  2003: 27,528 acres burned\n  2004: 32,048 acres burned\n  2005: 8,306 acres burned\n  2006: 68,644 acres burned\n  2007: 114,278 acres burned\n  2008: 376,629 acres burned\n  2009: 36,097 acres burned\n  2010: 11,898 acres burned\n  2011: 6,477 acres burned\n  2012: 609,735 acres burned\n  2013: 50,627 acres burned\n  2014: 343,973 acres burned\n  2015: 50,509 acres burned\n  2016: 40,955 acres burned\n  2017: 429,676 acres burned\n  2018: 449,863 acres burned\n  2019: 83,205 acres burned\n  2020: 723,050 acres burned\n  2021: 1,431,954 acres burned\n  2022: 91,209 acres burned\n  2023: 165,490 acres burned\n  2024: 34,495 acres burned\n  2025: 59,424 acres burned\n\nRegion R05\nMajor wildfire history within this region's boundary, 2000-2024:\n  2001: 11,740 acres burned\n  2002: 1,498 acres burned\n  2004: 1,145 acres burned\n  2005: 17,031 acres burned\n  2006: 13,004 acres burned\n  2007: 3,518 acres burned\n  2008: 15,416 acres burned\n  2010: 9,022 acres burned\n  2013: 22,938 acres burned\n  2014: 13,832 acres burned\n  2015: 156,162 acres burned\n  2016: 13,956 acres burned\n  2017: 63,006 acres burned\n  2018: 14,424 acres burned\n  2020: 409,505 acres burned\n  2021: 8,512 acres burned\n  2022: 3,159 acres burned\n  2023: 440 acres burned\n  2024: 55,868 acres burned\n  2025: 85,537 acres burned\n\nRegion R06\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 1,514 acres burned\n  2003: 1,048 acres burned\n  2004: 6,117 acres burned\n  2006: 13,969 acres burned\n  2012: 247 acres burned\n  2014: 6,599 acres burned\n  2015: 9,694 acres burned\n  2016: 5,542 acres burned\n  2017: 2,366 acres burned\n  2018: 57,254 acres burned\n  2019: 2,162 acres burned\n  2020: 75,982 acres burned\n\nRegion R07\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 1,024 acres burned\n  2002: 21,641 acres burned\n  2003: 153,930 acres burned\n  2005: 23,430 acres burned\n  2006: 162,592 acres burned\n  2007: 47,180 acres burned\n  2008: 1,885 acres burned\n  2009: 17,527 acres burned\n  2013: 26,407 acres burned\n  2015: 1,270 acres burned\n  2016: 2,300 acres burned\n  2017: 238,033 acres burned\n  2018: 36,932 acres burned\n  2019: 11,849 acres burned\n  2020: 1,939 acres burned\n  2023: 2,715 acres burned\n  2024: 24,910 acres burned\n  2025: 2,152 acres burned\n\nRegion R08\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 30 acres burned\n  2008: 3,925 acres burned\n  2009: 7,783 acres burned\n  2016: 13 acres burned\n  2020: 63,696 acres burned\n\nRegion R09\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 52 acres burned\n  2002: 3,403 acres burned\n  2003: 2,307 acres burned\n  2006: 1,660 acres burned\n  2010: 3,188 acres burned\n  2011: 2,582 acres burned\n  2015: 4,258 acres burned\n  2016: 47,648 acres burned\n  2017: 9,668 acres burned\n  2018: 975 acres burned\n  2019: 2,875 acres burned\n  2020: 6,538 acres burned\n  2024: 7,969 acres burned\n  2025: 166,194 acres burned\n\nRegion R10\nMajor wildfire history within this region's boundary, 2000-2024:\n  No major (>=1,000-acre) fires on record, 2000-2024.\n\nRegion R11\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 4,466 acres burned\n  2001: 2,032 acres burned\n  2002: 127 acres burned\n  2003: 20,949 acres burned\n  2004: 37,194 acres burned\n  2005: 15,222 acres burned\n  2006: 48,486 acres burned\n  2008: 388 acres burned\n  2009: 2,411 acres burned\n  2010: 1,028 acres burned\n  2011: 1,027 acres burned\n  2012: 4,815 acres burned\n  2013: 54,778 acres burned\n  2015: 1,049 acres burned\n  2016: 1,459 acres burned\n  2017: 12,140 acres burned\n  2018: 29,965 acres burned\n  2019: 2,833 acres burned\n  2020: 30,324 acres burned\n  2021: 57 acres burned\n  2022: 33,954 acres burned\n  2023: 14,198 acres burned\n  2024: 9,050 acres burned\n  2025: 5,123 acres burned\n\nRegion R12\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 8,591 acres burned\n  2001: 11,847 acres burned\n  2002: 71,950 acres burned\n  2003: 399,852 acres burned\n  2004: 8,762 acres burned\n  2005: 3,863 acres burned\n  2006: 16,678 acres burned\n  2007: 335,287 acres burned\n  2011: 16,127 acres burned\n  2012: 32,180 acres burned\n  2013: 13,365 acres burned\n  2014: 25,335 acres burned\n  2016: 8,850 acres burned\n  2017: 5,994 acres burned\n  2018: 1,238 acres burned\n  2020: 19,442 acres burned\n  2021: 6,736 acres burned\n  2022: 4,456 acres burned\n  2024: 1,629 acres burned\n  2025: 7,681 acres burned\n\nRegion R13\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 4,860 acres burned\n  2004: 32,646 acres burned\n  2008: 756 acres burned\n  2014: 3,921 acres burned\n  2015: 5,339 acres burned\n  2016: 188 acres burned\n  2017: 70,092 acres burned\n  2018: 35,065 acres burned\n  2020: 206,315 acres burned\n  2025: 6,822 acres burned\n\nRegion R14\nMajor wildfire history within this region's boundary, 2000-2024:\n  2003: 31,174 acres burned\n  2004: 1,459 acres burned\n  2006: 34,876 acres burned\n  2007: 24,114 acres burned\n  2011: 1,122 acres burned\n  2018: 5,976 acres burned\n  2019: 2,234 acres burned\n  2020: 172,280 acres burned\n  2025: 3,456 acres burned\n\nRegion R15\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 187 acres burned\n  2003: 3,764 acres burned\n  2005: 3,957 acres burned\n  2006: 2,445 acres burned\n  2015: 2,857 acres burned\n  2020: 23,981 acres burned\n\nRegion R16\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 1,762 acres burned\n  2004: 7,558 acres burned\n  2006: 2 acres burned\n  2007: 3,070 acres burned\n  2014: 72,170 acres burned\n  2016: 5,524 acres burned\n  2017: 197 acres burned\n  2019: 3,442 acres burned\n  2020: 1,668 acres burned\n  2021: 219,802 acres burned\n  2022: 13,394 acres burned\n  2024: 1,955 acres burned\n\nRegion R17\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 9,570 acres burned\n  2005: 1,383 acres burned\n  2006: 14,509 acres burned\n  2007: 59 acres burned\n  2008: 260,118 acres burned\n  2009: 8,693 acres burned\n  2012: 2,329 acres burned\n  2015: 1,076 acres burned\n  2016: 145,794 acres burned\n  2017: 4,690 acres burned\n  2018: 3,536 acres burned\n  2019: 2,521 acres burned\n  2020: 185,435 acres burned\n  2021: 3,996 acres burned\n  2024: 2,569 acres burned\n  2025: 21 acres burned\n\nRegion R18\nMajor wildfire history within this region's boundary, 2000-2024:\n  2004: 1,007 acres burned\n  2008: 3,346 acres burned\n  2015: 7,405 acres burned\n  2016: 0 acres burned\n  2017: 6,477 acres burned\n  2018: 2,158 acres burned\n  2020: 43,426 acres burned\n\nRegion R19\nMajor wildfire history within this region's boundary, 2000-2024:\n  2003: 22,763 acres burned\n  2004: 2,007 acres burned\n  2006: 6,574 acres burned\n  2008: 10,130 acres burned\n  2009: 4,635 acres burned\n  2013: 11,784 acres burned\n  2015: 36,018 acres burned\n  2018: 3,677 acres burned\n  2020: 53,363 acres burned\n  2021: 2,421 acres burned\n  2022: 31,156 acres burned\n  2023: 13,850 acres burned\n  2024: 18,187 acres burned\n  2025: 1 acres burned\n\nRegion R20\nMajor wildfire history within this region's boundary, 2000-2024:\n  No major (>=1,000-acre) fires on record, 2000-2024.\n\nRegion R21\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 3,588 acres burned\n  2005: 962 acres burned\n  2006: 10,505 acres burned\n  2007: 30,048 acres burned\n  2008: 15,653 acres burned\n  2017: 9,806 acres burned\n  2018: 7,551 acres burned\n  2020: 21,835 acres burned\n  2024: 21,375 acres burned\n\nRegion R22\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 2,131 acres burned\n  2001: 9,748 acres burned\n  2002: 2,142 acres burned\n  2004: 1,955 acres burned\n  2007: 1,057 acres burned\n  2008: 82,761 acres burned\n  2013: 2,462 acres burned\n  2015: 1,046 acres burned\n  2017: 22,435 acres burned\n  2018: 153,028 acres burned\n  2020: 152,190 acres burned\n  2021: 24,101 acres burned\n  2024: 58,222 acres burned\n\nRegion R23\nMajor wildfire history within this region's boundary, 2000-2024:\n  2013: 3,108 acres burned\n  2020: 2,995 acres burned\n\nRegion R24\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 1,707 acres burned\n  2001: 1,797 acres burned\n  2003: 2,628 acres burned\n  2005: 1,105 acres burned\n  2010: 1,600 acres burned\n  2015: 1,729 acres burned\n  2016: 1,246 acres burned\n  2017: 1,730 acres burned\n  2018: 3,933 acres burned\n  2020: 5,814 acres burned\n\nRegion R25\nMajor wildfire history within this region's boundary, 2000-2024:\n  2017: 1,070 acres burned\n  2020: 5,062 acres burned\n\nRegion R26\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 2,120 acres burned\n  2001: 21,252 acres burned\n  2003: 10,514 acres burned\n  2004: 2,046 acres burned\n  2006: 104,582 acres burned\n  2007: 1,438 acres burned\n  2008: 231,583 acres burned\n  2009: 5,635 acres burned\n  2011: 1,457 acres burned\n  2012: 61,753 acres burned\n  2013: 802 acres burned\n  2014: 6,257 acres burned\n  2015: 192,823 acres burned\n  2017: 39,786 acres burned\n  2018: 145,883 acres burned\n  2019: 1,600 acres burned\n  2020: 618,156 acres burned\n  2021: 341,529 acres burned\n  2022: 10,442 acres burned\n  2023: 4,198 acres burned\n  2024: 21,492 acres burned\n\nRegion R27\nMajor wildfire history within this region's boundary, 2000-2024:\n  2001: 2,245 acres burned\n  2002: 15,964 acres burned\n  2003: 146,247 acres burned\n  2004: 1,194 acres burned\n  2005: 76,569 acres burned\n  2006: 84,596 acres burned\n  2007: 31,848 acres burned\n  2008: 12,148 acres burned\n  2009: 7,238 acres burned\n  2011: 2,868 acres burned\n  2013: 1,384 acres burned\n  2014: 2,142 acres burned\n  2015: 35,534 acres burned\n  2016: 44,378 acres burned\n  2017: 1,594 acres burned\n  2018: 1,343 acres burned\n  2019: 115 acres burned\n  2020: 90,981 acres burned\n  2021: 2,490 acres burned\n  2022: 1,079 acres burned\n  2023: 93,076 acres burned\n  2024: 51,470 acres burned\n  2025: 5,328 acres burned\n\nRegion R28\nMajor wildfire history within this region's boundary, 2000-2024:\n  2009: 677 acres burned\n  2025: 361 acres burned\n\nRegion R29\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 79,223 acres burned\n  2002: 150,635 acres burned\n  2003: 24,028 acres burned\n  2004: 4,708 acres burned\n  2005: 4,087 acres burned\n  2006: 11,606 acres burned\n  2007: 9,436 acres burned\n  2008: 14,934 acres burned\n  2009: 5,308 acres burned\n  2010: 13,012 acres burned\n  2011: 22,662 acres burned\n  2012: 1,909 acres burned\n  2013: 2,050 acres burned\n  2014: 1,423 acres burned\n  2015: 8,083 acres burned\n  2016: 27,473 acres burned\n  2017: 93,580 acres burned\n  2018: 7,702 acres burned\n  2019: 1,876 acres burned\n  2020: 181,350 acres burned\n  2021: 195,830 acres burned\n  2022: 1,394 acres burned\n  2023: 4,667 acres burned\n  2024: 47,130 acres burned\n  2025: 1,799 acres burned\n\nRegion R30\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 9,330 acres burned\n  2002: 7,503 acres burned\n  2004: 8,310 acres burned\n  2006: 19,244 acres burned\n  2007: 224,132 acres burned\n  2008: 11,491 acres burned\n  2009: 106,549 acres burned\n  2010: 1,220 acres burned\n  2013: 1,912 acres burned\n  2016: 52,760 acres burned\n  2017: 84,947 acres burned\n  2018: 38 acres burned\n  2019: 2,597 acres burned\n  2020: 1,293 acres burned\n  2021: 16,952 acres burned\n  2023: 5,762 acres burned\n  2024: 39,993 acres burned\n  2025: 47,862 acres burned\n\nRegion R31\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 842 acres burned\n  2003: 886 acres burned\n  2005: 2,483 acres burned\n  2006: 3,096 acres burned\n  2009: 14,231 acres burned\n  2015: 133 acres burned\n  2018: 159 acres burned\n  2020: 23,873 acres burned\n  2024: 14,167 acres burned\n\nRegion R32\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 8,284 acres burned\n  2005: 3,409 acres burned\n  2006: 1,247 acres burned\n  2008: 92,238 acres burned\n  2012: 18,210 acres burned\n  2013: 18,325 acres burned\n  2017: 101 acres burned\n  2018: 10,009 acres burned\n  2019: 16,690 acres burned\n  2020: 237,164 acres burned\n  2021: 114,432 acres burned\n  2024: 376,225 acres burned\n\nRegion R33\nMajor wildfire history within this region's boundary, 2000-2024:\n  2020: 4,902 acres burned\n\nRegion R34\nMajor wildfire history within this region's boundary, 2000-2024:\n  2001: 23,120 acres burned\n  2006: 8,418 acres burned\n  2008: 21,400 acres burned\n  2012: 2,635 acres burned\n  2013: 27,430 acres burned\n  2014: 29,346 acres burned\n  2016: 121 acres burned\n  2018: 1,120 acres burned\n  2021: 916 acres burned\n  2022: 63,376 acres burned\n\nRegion R35\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 984 acres burned\n  2006: 14,114 acres burned\n  2008: 50,776 acres burned\n  2012: 41,839 acres burned\n  2014: 12,533 acres burned\n  2017: 36,523 acres burned\n  2018: 25,350 acres burned\n  2020: 192,813 acres burned\n\nRegion R36\nMajor wildfire history within this region's boundary, 2000-2024:\n  2001: 8,190 acres burned\n  2002: 90,865 acres burned\n  2003: 35,301 acres burned\n  2004: 35,332 acres burned\n  2005: 5,849 acres burned\n  2006: 17,388 acres burned\n  2007: 86,396 acres burned\n  2008: 30,760 acres burned\n  2009: 163,070 acres burned\n  2010: 12,582 acres burned\n  2012: 4,192 acres burned\n  2013: 30,268 acres burned\n  2014: 1,952 acres burned\n  2015: 1,462 acres burned\n  2016: 46,775 acres burned\n  2017: 28,713 acres burned\n  2018: 61,616 acres burned\n  2019: 13,381 acres burned\n  2020: 152,892 acres burned\n  2021: 1,203 acres burned\n  2022: 5,228 acres burned\n  2023: 1,531 acres burned\n  2024: 68,474 acres burned\n  2025: 52,072 acres burned\n\nRegion R37\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 40 acres burned\n  2004: 11,641 acres burned\n  2013: 3,506 acres burned\n  2015: 3,740 acres burned\n  2016: 1,547 acres burned\n  2017: 86,531 acres burned\n  2019: 77,208 acres burned\n  2020: 84,203 acres burned\n  2024: 1,207 acres burned\n\nRegion R38\nMajor wildfire history within this region's boundary, 2000-2024:\n  No major (>=1,000-acre) fires on record, 2000-2024.\n\nRegion R39\nMajor wildfire history within this region's boundary, 2000-2024:\n  2009: 884 acres burned\n  2017: 407 acres burned\n\nRegion R40\nMajor wildfire history within this region's boundary, 2000-2024:\n  2002: 2,978 acres burned\n  2003: 6,633 acres burned\n  2004: 1,225 acres burned\n  2006: 1,935 acres burned\n  2007: 23,634 acres burned\n  2008: 250 acres burned\n  2009: 1,689 acres burned\n  2016: 4,461 acres burned\n  2020: 175,536 acres burned\n\nRegion R41\nMajor wildfire history within this region's boundary, 2000-2024:\n  2020: 22,856 acres burned\n\nRegion R42\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 6,160 acres burned\n  2002: 3,418 acres burned\n  2003: 4,252 acres burned\n  2005: 4,675 acres burned\n  2006: 12,604 acres burned\n  2007: 15,211 acres burned\n  2008: 37,346 acres burned\n  2010: 17,223 acres burned\n  2011: 97,838 acres burned\n  2012: 14,895 acres burned\n  2013: 1,614 acres burned\n  2014: 8,108 acres burned\n  2016: 63,956 acres burned\n  2017: 5,894 acres burned\n  2018: 3,516 acres burned\n  2019: 3,284 acres burned\n  2020: 10,635 acres burned\n  2021: 31,850 acres burned\n  2022: 2,465 acres burned\n  2023: 8,593 acres burned\n  2024: 94,016 acres burned\n  2025: 11,392 acres burned\n\nRegion R43\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 6,435 acres burned\n  2001: 8,304 acres burned\n  2002: 35,666 acres burned\n  2003: 6,797 acres burned\n  2004: 12,067 acres burned\n  2005: 14,027 acres burned\n  2006: 22,502 acres burned\n  2007: 38,235 acres burned\n  2008: 5,930 acres burned\n  2009: 2,811 acres burned\n  2010: 1,204 acres burned\n  2011: 6,845 acres burned\n  2012: 13,711 acres burned\n  2013: 14,267 acres burned\n  2015: 28,133 acres burned\n  2016: 8,275 acres burned\n  2017: 12,552 acres burned\n  2018: 26,303 acres burned\n  2019: 16,882 acres burned\n  2020: 59,942 acres burned\n  2021: 71,951 acres burned\n  2022: 4,140 acres burned\n  2023: 85 acres burned\n  2024: 4,224 acres burned\n  2025: 3,580 acres burned\n\nRegion R44\nMajor wildfire history within this region's boundary, 2000-2024:\n  2000: 8,635 acres burned\n  2001: 6,557 acres burned\n  2003: 5,548 acres burned\n  2004: 603 acres burned\n  2005: 1,720 acres burned\n  2008: 7,592 acres burned\n  2009: 1,552 acres burned\n  2012: 8,430 acres burned\n  2014: 379 acres burned\n  2015: 142,004 acres burned\n  2016: 3,928 acres burned\n  2017: 2,206 acres burned\n  2018: 336,378 acres burned\n  2019: 554 acres burned\n  2020: 63,450 acres burned\n  2024: 396 acres burned\n\nReturn ONLY a JSON array with one object per region, in the order given, with exactly these keys:\n\"coc_number\" (string), \"estimated_correlation\" (number, -1.0 to 1.0), \"direction\" (\"increases\" | \"decreases\" | \"no_relationship\"), \"confidence\" (\"low\" | \"medium\" | \"high\"), \"reasoning\" (one sentence).\nNo text before or after the JSON array.",
+ "trials": [
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire gives a weak signal.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Small fires and one moderate 2020 fire.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only two small fire years.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017-2020 coincide with rising counts.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only two small fire years.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires with an ambiguous link to counts.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single small fire year.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single large 2020 fire amid minor ones.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The largest fire is recent, giving a weak positive tendency.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One dominant 2020 fire gives a weak positive signal.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A few moderate fires.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single moderate fire year.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020-2021 coincide with higher counts.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires cluster in recent years when counts tend to be higher.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with a weak link.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Enormous burned acreage in later years coincides with a general upward trend in homelessness.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2017-2020 fires are recent, a weak positive pattern.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Mostly small fires and one larger 2020 fire.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large recent fires coincide with likely rising counts.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Small fires throughout, little signal.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Biggest fires are recent, aligning with rising counts.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with recent growth in both.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge fires in recent years align with rising counts.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "One moderate fire year amid small ones gives weak signal.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2021 fire, but displacement effects on counts are uncertain.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large, frequent fires may displace some residents but homelessness is driven mainly by housing costs.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large recent fires coincide with a likely upward trend.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large 2015 and 2018 fires, with uncertain displacement effects.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent moderate fires with an unclear relationship.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Few small fires, so little signal.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires and a general upward trend.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Biggest fires occurred early, with little link to later counts.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Moderate fires spread over time with no clear mechanism.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires with timing that only weakly lines up with counts.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate-to-large fires with a weak positive link.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate, frequent fires with weak link to homelessness.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires and a general upward trend.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mixed timing of large fires gives a weak positive tendency.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires, so no relationship can be estimated.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires are recent and counts are likely rising.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2020 fire amid small ones suggests a weak positive effect.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no relationship can be expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderately large 2020 fire provides limited evidence of a weak positive link.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two small fires provide little basis for a relationship.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017, 2019 and 2020 suggest a mild positive effect.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only two small fires give almost no basis for a relationship.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires could modestly raise counts through displacement.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single small fire gives nearly no basis for a relationship.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire amid tiny ones gives a weak signal.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A very large 2020 fire plus several others suggests a mild positive effect.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2020 fire suggests a weak positive effect on counts.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a couple of moderate ones imply a weak effect.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderate fire gives little evidence of any effect.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020 and 2021 coincide with higher recent counts, suggesting a mild positive link.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Larger fires cluster in recent years when homeless counts tend to be higher, implying a mild positive link.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires, with the largest in 2022, imply a weak positive link.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Enormous acreage in recent years coincides with a general rise in homelessness over time, giving a mild positive correlation.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2017 and 2020 fires could have displaced people, suggesting a mild positive effect.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with one larger 2020 event imply a weak effect.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large recent fires may have destroyed housing and displaced people, implying a modest positive effect.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only small fires, so any effect on counts is likely negligible.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big fires in 2018 and 2020 could have displaced residents, modestly raising counts.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires in recent years overlap with rising counts, so a weak positive link.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in recent years may have displaced residents and coincide with rising counts.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One notable 2017 fire amid small events suggests a weak positive effect.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A huge 2021 fire may have displaced residents but a single event gives low confidence.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large, frequent fires but homelessness is driven mainly by housing markets, so only a slight positive link.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge fires in 2020, 2021 and 2024 may have raised displacement, suggesting a modest positive correlation.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large 2015, 2018 and 2020 fires likely displaced residents, suggesting a modest positive correlation.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Steady moderate fires suggest only a weak positive link.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few moderate fires with one larger event in 2001 give a weak and uncertain link.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent large fires across the period likely give only a mild positive link given other drivers.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires were concentrated in early years, so the link to homelessness is weak and uncertain.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires scattered across years suggest at most a weak positive link.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires across the period imply a mild positive link through displacement.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent moderate fires with occasional large ones imply a weak positive link.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no relationship can be expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires offer essentially no signal.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent moderate fires with no dominant event imply a weak positive link at best.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many large fires across the period suggest a mild positive association.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires, including a very large 2017 event, suggest a weak positive association.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires provide essentially no signal.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no relationship can be expected.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with isolated large years provide only weak evidence of an effect.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire; weak positive.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires on record.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires overall; little expected link.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two small fires only.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires in recent years; weak positive.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fires.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fire years; modest positive.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single small fire year.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with one large 2020 event.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire plus moderate others.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One dominant 2020 fire year; weak positive.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few notable fires; weak positive.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Single modest fire year.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent large fires with huge recent years; modest positive.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large recent fires may modestly raise homelessness.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires; weak positive.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Enormous fire years suggest some displacement, though the effect on counts is likely small.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few large recent fires; weak positive.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires apart from 2020; weak.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in recent years; modest positive.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many small fires, minimal expected effect.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires concentrated in recent years; weak positive.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate recurring fires; weak positive.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.32,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive recent fire years suggest displacement and housing loss.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few moderate fires, one larger in 2017; weak link.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2021 fire; weak positive.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent very large fires could displace people, but a statewide-scale count rarely tracks single-year acreage.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large recent fires; modest positive.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2015 and 2018; modest positive.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent fires every year with larger recent ones; modest positive.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few modest fires; weak expected link.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Constant large fires; modest positive.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few huge fires early; modest positive.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires; weak positive.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires; modest positive.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular moderate-to-large fires; modest positive.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires on record.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular moderate-to-large fires; weak positive.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated large fires; modest positive.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in a few years; modest positive expected.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two small fires.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires, so no fire-based relationship.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mixed fire sizes; weak positive.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire amid small ones suggests a weak link.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no meaningful correlation is expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires and one moderate 2020 fire imply little relationship.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fires on record.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires in 2017 to 2020 give a mild positive expectation.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two small fires provide minimal basis for a relationship.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires in 2008, 2016 and 2020 could modestly raise counts.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single small fire gives almost no basis for correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only one sizable fire in 2020 among small ones.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few large fires, especially 2020, suggest a mild effect.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One dominant 2020 fire with otherwise smaller events gives a mild positive expectation.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a few moderate ones.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderate fire gives little basis for a relationship.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Persistent large fires with big 2017, 2020 and 2021 spikes suggest some effect.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires, especially 2015 and 2020, may modestly raise counts.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Occasional moderate fires imply a weak relationship.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Enormous recurring fire acreage over a large region suggests some housing disruption, but attribution is noisy.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few large recent fires suggest a mild positive link.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a larger 2020 event.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large recent fires in 2018, 2020 and 2024 suggest some displacement effect.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many small fires with slight growth over time yield a weak link.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two large recent fires but mostly small ones give a weak positive expectation.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate recurring fires suggest a weak positive link.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Very large, repeated fires including 2020 and 2021 imply possible housing loss and displacement.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires with one moderate 2017 event suggest a weak positive link.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One huge 2021 fire amid small ones gives a modest positive expectation.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Frequent very large fires such as 2013, 2017 and 2018 could displace people and raise counts, though the effect is likely modest.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large recent fires in 2020, 2021 and 2024 suggest a modest positive link.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2015, 2018 and 2020 may modestly raise displacement.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Consistent moderate fires with larger recent ones suggest a weak positive link.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few moderate fires and a short record give only a weak expected link.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Continuous large fire activity across the period suggests some displacement, though noisy.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2003 and 2007 may raise displacement but the signal is noisy.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires only, giving a weak positive expectation.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires could raise counts modestly.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular fires with large spikes in 2011 and 2024 suggest a weak positive effect.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no meaningful correlation is expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires offer essentially no signal.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular moderate-to-large fires give a weak positive expectation.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires suggest a modest positive effect.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2003, 2006 and 2017 could drive some displacement.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires offer essentially no signal.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no meaningful correlation is expected.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a couple of large spikes give a weak effect.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A large 2020 fire amid small ones suggests a weak positive link.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires are recorded, so no relationship can be expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with one moderate 2020 fire, so any effect is weak.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two small fires give very little signal.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017, 2019 and 2020 suggest a modest positive link.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "There are only two small fires, so the signal is minimal.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2008, 2016 and 2020 suggest a positive association through displacement.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single small fire gives little signal.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "There is one large fire in 2020 and little else, so the signal is weak.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A large 2020 fire and several moderate ones suggest a modest positive link.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One dominant 2020 fire suggests a weak positive link.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with a few larger ones give a weak positive link.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One moderate 2020 fire gives little signal.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires almost every year, including 2020-2021, suggest a positive relationship.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires (2015, 2020, 2024) coincide with a period of rising homelessness.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with a large 2022 fire suggest a mild positive link.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "This is a very large burned area with huge fires in many years, so fire-driven displacement could raise counts.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A very large 2020 fire and the 2017-2018 fires point to a modest positive association.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single large 2020 fire against otherwise small fires gives a weak positive link.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2008, 2018 and 2020 could displace people and raise counts.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires that grow slightly over time give only a weak association.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2018 and 2020 point to a modest positive relationship.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated moderate to large fires suggest a mild positive association.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in many years, peaking in 2020-2021, may be linked to displacement and rising counts.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with one moderate 2017 fire, so any effect is likely small.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A very large 2021 fire and a 2014 fire may modestly raise counts.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in many years, including a huge 2013 fire and big 2017-2018 fires, may be tied to housing loss and displacement.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2020, 2021 and 2024 point to a positive association.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge fires in 2015, 2018 and 2020 could displace residents and raise counts.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent moderate fires with larger ones in 2020-2021 give a mild positive link.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few moderate fires, with one large fire in 2001; the link to homeless counts is probably weak.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.27,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Consistent large fires over the whole period make a positive association plausible.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "There are large fires in 2003 and 2007, but later counts are driven by other factors.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with a recent increase point to a mild positive link.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big fires in 2007, 2009 and 2017 plus recent ones could raise counts.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated moderate to large fires, with big ones in 2011 and 2024, suggest a mild positive association.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires are recorded, so no relationship can be expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Tiny fires give negligible signal.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Recurring moderate to large fires give a plausible but weak positive association.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires and rising counts suggest a positive association.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires, especially 2017, could displace residents and raise counts a little.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.03,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two very small fires give essentially no signal.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires are recorded, so no relationship can be expected.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with a large 2025 burn, and recent growth in counts, suggest a mild positive link.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire and several small ones; weak positive link.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no relationship is expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires apart from 2020; the signal is weak.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two small fires only, so effectively no expected relationship.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Three large fires in 2017 to 2020 imply a small positive link.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only two small fires, so little basis for any correlation.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires in recent years point to a modest positive association.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single small fire year gives almost no basis for correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Sparse fire history with one large 2020 fire; weak expected relationship.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2020 fire amid moderate ones suggests a slight positive effect.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Dominated by one large 2020 fire, so a modest positive effect is plausible.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a couple of moderate ones; weak expected effect.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single moderate fire year gives little basis for correlation.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent large fires, including very large 2020 and 2021 events, suggest a modest positive link.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires, especially recent ones, suggest a modest positive association.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with one larger 2022 event; weak positive link.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Huge, recurring fires in a large region may tighten housing, though homeless counts are driven mostly by other factors.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2020 fire and several moderate ones imply a small positive link.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fire record with a single larger 2020 fire; weak relationship.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires in 2017 to 2024 could plausibly raise homelessness through housing loss.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many small fires with no big events; weak relationship.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two big fire years late in the record could weakly coincide with rising counts.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate, regular fires in recent years suggest only a slight positive effect.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large recent fires in 2020 and 2021 suggest a modest positive association.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only a handful of small to moderate fires, giving a weak signal.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2021 fire and a large 2014 fire suggest a small positive link.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent very large fires could displace people and strain housing, but a small positive link is the most that can be assumed.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2020, 2021 and 2024 suggest a modest positive association.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2015 and 2018 suggest a modest positive association.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent fires with larger events in 2020 and 2021 imply a small positive relationship.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few modest fires, so any link between acres burned and homeless count is weak and likely small.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires over the full period suggest a modest positive association.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A couple of huge early fires but mostly moderate later ones, giving a weak association.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires across the period imply a weak positive link.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires imply a small positive relationship.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular moderate to large fires suggest only a slight positive effect.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no relationship is expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires, so essentially no signal.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular moderate fires and a few big years suggest only a slight positive relationship.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires throughout the period point to a small positive effect.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in several years but irregular, implying a small positive effect at best.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires, essentially no signal.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no meaningful correlation can be expected.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fire history with late large fires, so a small positive link is plausible.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire with otherwise small fires gives a weak link.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no fire-related correlation is expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires with a moderate 2020 event give a weak signal.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two small fires provide little signal.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017, 2019 and 2020 suggest modest displacement effects.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fires, so the link is minimal.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fire years suggest some displacement and housing pressure.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single small fire gives almost no basis for a correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with one large 2020 event give a weak signal.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A large 2020 fire plus several moderate ones suggest a modest effect.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One dominant 2020 fire year suggests a modest positive link.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires in a few years give a weak association.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderate fire gives little basis for a correlation.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Frequent very large fires, including 2017, 2020 and 2021, suggest housing-loss effects.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fires, including 2015 and 2020, suggest a modest positive relationship.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires across years suggest a weak positive link.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Enormous recurring fires could displace residents and tighten rural housing, though the link is noisy.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2017 and 2020 suggest a modest positive effect.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires and one large 2020 event give a weak link.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Very large fires in 2008, 2018 and 2020 point to substantial housing disruption.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many small fires with limited acreage give a weak effect.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large 2018 and 2020 fires suggest a modest positive link.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent moderate fires suggest a modest positive link.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Massive fires in 2008, 2015, 2018, 2020 and 2021 suggest meaningful disruption.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few small fires with one moderate 2017 event give a weak effect.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large 2021 and 2014 fires suggest a modest positive effect.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent very large fires, but burned acres are mostly wildland and housing effects are diffuse.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2008, 2020, 2021 and 2024 suggest a modest positive effect.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Very large fires in 2015, 2018 and 2020 suggest notable housing disruption.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Consistent fire activity with larger recent years suggests a modest positive link.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few moderate fires, one large in 2001, so only a weak link is plausible.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Persistent large fires over many years suggest sustained housing pressure.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two very large fire years in 2003 and 2007 suggest possible displacement effects.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires across several years suggest a weak positive relationship.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires suggest a modest positive link.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many moderate to large fires suggest a modest positive association.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no fire-related correlation is expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Only two tiny fires, so no meaningful relationship is expected.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular moderate fires suggest only a weak association.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated very large fires suggest a modest positive relationship.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated large fires, including 2017, suggest modest housing-loss effects.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires provide essentially no signal.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so there is no basis for a fire-related correlation.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly modest fires with a large 2025 year make the effect weak.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One huge 2020 fire with mostly small others gives a modest positive expectation.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no fire-based relationship is expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires mostly, with one 2020 event, so the expected effect is weak.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two small fires give almost no basis for a relationship.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large recent fires suggest a mild positive effect.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fires, so the link is minimal.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires suggest a mild positive association.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.04,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single small fire offers little basis for correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire amid minor ones gives a weak signal.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A very large 2020 fire plus others suggest a mild positive association.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One dominant 2020 fire with otherwise moderate activity gives a weak positive link.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few moderate fires give a weak positive expectation.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderate fire gives minimal basis for correlation.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent large fires, especially 2020 and 2021, suggest a moderate positive link.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recent fires may coincide with rising counts over time.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with one large 2022 event suggest a slight positive link.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Extremely large recurring fires imply housing and displacement pressure, though the link is likely noisy.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few large recent fires suggest a modest positive link.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a larger 2020 event give a weak signal.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2018 and 2020 could drive displacement and housing loss.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many small fires with no major event suggest a very weak link.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with two larger recent ones suggest a modest positive effect.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent moderate fires imply a small positive relationship.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.32,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large, repeated, recent fires suggest the strongest plausible positive link.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One notable 2017 fire among small ones suggests a slight positive link.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A big 2021 fire may raise counts, but most years are quiet.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large and frequent fires could displace people, but statewide trends dominate counts.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several huge recent fires suggest a moderate positive link.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large 2015 and 2018 fires suggest a mild positive effect.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Sustained moderate to large fires imply a small positive association.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few moderate fires with one large 2001 event give only a weak expected link.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires over the whole period imply a moderate positive link.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large early fires and ongoing activity imply a mild positive effect.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires in several years suggest a slight positive link.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires imply a mild positive effect.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent fires including several large ones suggest a mild positive link.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no fire-based relationship is expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires provide no meaningful signal.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent moderate fires suggest a small positive association.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many large fires including recent big ones imply a moderate positive association.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires could reduce housing supply, giving a mild positive link.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires provide no meaningful signal.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no fire-based relationship is expected.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Occasional large fires and a big 2025 event suggest a modest positive link.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large fire year amid small ones gives a weak effect.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no meaningful correlation can be expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires with one moderate year give a weak signal.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fire years.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large recent fires suggest a weak positive link.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fire years.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires suggest a weak positive link.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.04,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single small fire year gives almost no signal.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Sparse fire record with one large year.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several sizable fires with one very large year suggest a weak positive link.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One dominant large fire year amid moderate history.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a couple of moderate years.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderate fire year gives almost no signal.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires including several extreme years suggest a positive link.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Repeated large fires with a few extreme years suggest some positive effect through displacement.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with one large recent year.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large and frequent fires over a wide area suggest a modest positive association.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few large recent fires suggest a weak positive association.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fire history with one larger year.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires in recent years suggest a modest positive effect.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many but small fires, so little housing impact is expected.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fire history with two large recent years.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate, recurrent fires suggest a weak positive association.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.32,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large and frequent fires suggest a modest positive association.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only a few small-to-moderate fires, with one larger year.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.18,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large fire year could produce a modest displacement effect.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires, including one very large year, could modestly raise housing loss and homelessness.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires in recent years suggest a positive link.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two very large fire years suggest a modest displacement effect.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent moderate fires with some large years suggest a weak positive link.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.08,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few, modest fires, so any link is weak and noisy.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent, large fires over the whole period suggest a modest positive association.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two very large fire years and many smaller ones suggest a weak positive link.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires across several years suggest a weak effect.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fire years suggest a modest positive effect.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.22,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent moderate-to-large fires suggest a weak positive link.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no meaningful correlation can be expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.02,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two tiny fires, so essentially no signal.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent fires of moderate size suggest a weak positive link.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.28,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent large fires across the period suggest a positive link.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires could displace people and tighten housing.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.02,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two tiny fires give essentially no signal.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "No major fires on record, so no meaningful correlation can be expected.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a couple of large years.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One very large 2020 fire amid small ones suggests a weak positive effect.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires on record, so no fire-driven relationship is expected.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with a moderate 2020 event give little signal.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Two small fires only, so the expected relationship is negligible.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Big fires in 2017, 2019 and 2020 imply a small positive association.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Only two small fire years, so almost no signal.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2008, 2016 and 2020 imply a mild positive relationship.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single small fire year gives no real variation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "One large 2020 fire amid otherwise tiny burns gives a weak expected effect.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A large 2020 fire plus several mid-sized ones suggest a small positive effect.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Dominated by the 2020 fire, so any effect rests on one year.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.12,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with two moderate years give a weak expected association.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.05,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single moderate fire year gives almost no signal.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent large fires with peaks in 2002, 2017, 2020 and 2021 suggest a modest positive link.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several very large fires, notably 2015 and 2020, could raise homelessness through housing loss, with substantial noise.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires with a large 2022 event imply a weak positive link.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fire years, including 1.4 million acres in 2021, suggest some housing loss and displacement, but the statewide count is dominated by other drivers.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A large 2020 fire and a few 2017-2018 fires suggest a small positive effect.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly modest burns with a 2020 spike, so only a weak effect is expected.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large 2018, 2020 and 2024 fires suggest displacement and housing pressure, though the signal is noisy.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Many small fires of similar size give little variation to drive a correlation.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fire history concentrated in 2018 and 2020 implies a small positive effect.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular moderate-to-large fires suggest a small positive link.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Extremely large fires in 2008, 2015, 2020 and 2021 could plausibly raise homelessness via housing loss.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mostly small fires with one 12,166-acre year give little signal.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single huge 2021 fire drives the acreage, giving a weak positive expectation.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large recurring fires including a 258,959-acre year could displace people and tighten housing, though the effect is probably modest.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large 2020, 2021 and 2024 fires suggest some positive effect, but few of them.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2015, 2018 and 2020 could drive housing loss and displacement, with noisy results.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Persistent moderate-to-large fires with peaks in 2020 and 2021 imply a mild positive association.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Few moderate fires with a single large 2001 event, so any link to homeless counts is weak and likely noisy.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires nearly every year, including 2002, 2009 and 2020, suggest a modest positive effect.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Very large fires in 2003 and 2007 could have displaced residents, but the relationship is uncertain.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fires spread across the period imply a weak positive association.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires in 2007, 2009 and 2017 imply a mild positive effect.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Regular fires with large years in 2011, 2016 and 2024 suggest a mild positive link.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires on record, so no fire-related relationship is expected.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two tiny fires provide essentially no basis for a relationship.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent mid-sized fires across many years suggest a mild positive association.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Frequent very large fires, including 2003, 2020 and 2023, suggest a modest positive effect.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Several large fire years, including 2003, 2006 and 2017, imply a mild positive association.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Two sub-1,000-acre fires are too small to matter.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "No major fires on record, so there is no basis for a fire-driven relationship.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A few notable fires, with the largest in 2025, suggest a small positive link.",
+    "region_code": "R09"
+   }
+  ]
+ ],
+ "excluded_agents": [
+  "af0459d23f684d4cf"
+ ],
+ "code_to_coc": {
+  "R40": "CA-500",
+  "R38": "CA-501",
+  "R15": "CA-502",
+  "R25": "CA-503",
+  "R37": "CA-504",
+  "R23": "CA-505",
+  "R17": "CA-506",
+  "R33": "CA-507",
+  "R08": "CA-508",
+  "R35": "CA-509",
+  "R14": "CA-510",
+  "R31": "CA-511",
+  "R41": "CA-512",
+  "R29": "CA-513",
+  "R05": "CA-514",
+  "R34": "CA-515",
+  "R04": "CA-516",
+  "R13": "CA-517",
+  "R18": "CA-518",
+  "R22": "CA-519",
+  "R24": "CA-520",
+  "R06": "CA-521",
+  "R19": "CA-522",
+  "R26": "CA-523",
+  "R03": "CA-524",
+  "R16": "CA-525",
+  "R02": "CA-526",
+  "R32": "CA-527",
+  "R44": "CA-529",
+  "R43": "CA-530",
+  "R01": "CA-531",
+  "R36": "CA-600",
+  "R12": "CA-601",
+  "R21": "CA-602",
+  "R30": "CA-603",
+  "R42": "CA-604",
+  "R20": "CA-606",
+  "R28": "CA-607",
+  "R11": "CA-608",
+  "R27": "CA-609",
+  "R07": "CA-611",
+  "R39": "CA-612",
+  "R10": "CA-613",
+  "R09": "CA-614"
+ }
+}

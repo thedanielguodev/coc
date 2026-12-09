@@ -1,0 +1,3551 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "condition": "anon_neutral",
+ "run_date": "2026-12-07",
+ "design": "batched: all 44 CoCs in one request per trial, independent requests, no conversation history",
+ "prompt_version": "v2_clarified",
+ "temperature": 1.0,
+ "prompt": "You are participating in a research study on how well AI causal/statistical intuition matches real data. You will be given a U.S. Continuum of Care (CoC) homelessness-services region's wildfire history and asked to estimate its statistical relationship to that region's homeless count. You are NOT given the actual homeless counts -- estimate from your own reasoning plus whatever general knowledge you have of this region, not from being told the answer. Give your honest best estimate.\n\nHow the correlation is calculated: for each region, each year's acres burned within the region is paired with that same calendar year's homeless count, which is taken in late January. Only years from 2007 to 2024 that have a count are used, and 2021 is left out because most California regions skipped part of that year's count; each region's count years are listed with its fire history. A count year with no fire listed for it counts as 0 acres burned. Fire years before 2007 or in 2025 are shown for context only and do not enter the correlation.\n\nBelow are 44 regions. For EACH region, estimate what a Pearson correlation coefficient (-1.0 to 1.0) between this region's annual acres burned and its same-year homeless count would show.\n\nRegion R01\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 14,120 acres burned\n  2008: 3,582 acres burned\n  2009: 856 acres burned\n  2015: 2,316 acres burned\n  2021: 1,703 acres burned\nHomeless count years used: 2019-2024 except 2021 (5 years)\n\nRegion R02\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 10,798 acres burned\n  2001: 38,221 acres burned\n  2002: 1,875 acres burned\n  2003: 17,283 acres burned\n  2004: 32,938 acres burned\n  2005: 1,057 acres burned\n  2006: 8,027 acres burned\n  2007: 1,106 acres burned\n  2008: 42,755 acres burned\n  2009: 19,668 acres burned\n  2010: 1,711 acres burned\n  2011: 7,313 acres burned\n  2012: 4,504 acres burned\n  2013: 258,959 acres burned\n  2014: 11,006 acres burned\n  2015: 70,846 acres burned\n  2016: 996 acres burned\n  2017: 98,956 acres burned\n  2018: 127,266 acres burned\n  2019: 5,508 acres burned\n  2020: 14,829 acres burned\n  2021: 4,663 acres burned\n  2022: 36,423 acres burned\n  2023: 9,826 acres burned\n  2024: 9,104 acres burned\n  2025: 13,662 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R03\nMajor wildfire history within this region's boundary, 2000-2025:\n  2008: 1,355 acres burned\n  2009: 2,973 acres burned\n  2010: 1,289 acres burned\n  2017: 12,166 acres burned\n  2018: 1,238 acres burned\n  2020: 1,309 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R04\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 59,692 acres burned\n  2001: 60,255 acres burned\n  2002: 516,836 acres burned\n  2003: 27,528 acres burned\n  2004: 32,048 acres burned\n  2005: 8,306 acres burned\n  2006: 68,644 acres burned\n  2007: 114,278 acres burned\n  2008: 376,629 acres burned\n  2009: 36,097 acres burned\n  2010: 11,898 acres burned\n  2011: 6,477 acres burned\n  2012: 609,735 acres burned\n  2013: 50,627 acres burned\n  2014: 343,973 acres burned\n  2015: 50,509 acres burned\n  2016: 40,955 acres burned\n  2017: 429,676 acres burned\n  2018: 449,863 acres burned\n  2019: 83,205 acres burned\n  2020: 723,050 acres burned\n  2021: 1,431,954 acres burned\n  2022: 91,209 acres burned\n  2023: 165,490 acres burned\n  2024: 34,495 acres burned\n  2025: 59,424 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R05\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 11,740 acres burned\n  2002: 1,498 acres burned\n  2004: 1,145 acres burned\n  2005: 17,031 acres burned\n  2006: 13,004 acres burned\n  2007: 3,518 acres burned\n  2008: 15,416 acres burned\n  2010: 9,022 acres burned\n  2013: 22,938 acres burned\n  2014: 13,832 acres burned\n  2015: 156,162 acres burned\n  2016: 13,956 acres burned\n  2017: 63,006 acres burned\n  2018: 14,424 acres burned\n  2020: 409,505 acres burned\n  2021: 8,512 acres burned\n  2022: 3,159 acres burned\n  2023: 440 acres burned\n  2024: 55,868 acres burned\n  2025: 85,537 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R06\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,514 acres burned\n  2003: 1,048 acres burned\n  2004: 6,117 acres burned\n  2006: 13,969 acres burned\n  2012: 247 acres burned\n  2014: 6,599 acres burned\n  2015: 9,694 acres burned\n  2016: 5,542 acres burned\n  2017: 2,366 acres burned\n  2018: 57,254 acres burned\n  2019: 2,162 acres burned\n  2020: 75,982 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R07\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,024 acres burned\n  2002: 21,641 acres burned\n  2003: 153,930 acres burned\n  2005: 23,430 acres burned\n  2006: 162,592 acres burned\n  2007: 47,180 acres burned\n  2008: 1,885 acres burned\n  2009: 17,527 acres burned\n  2013: 26,407 acres burned\n  2015: 1,270 acres burned\n  2016: 2,300 acres burned\n  2017: 238,033 acres burned\n  2018: 36,932 acres burned\n  2019: 11,849 acres burned\n  2020: 1,939 acres burned\n  2023: 2,715 acres burned\n  2024: 24,910 acres burned\n  2025: 2,152 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R08\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 30 acres burned\n  2008: 3,925 acres burned\n  2009: 7,783 acres burned\n  2016: 13 acres burned\n  2020: 63,696 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R09\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 52 acres burned\n  2002: 3,403 acres burned\n  2003: 2,307 acres burned\n  2006: 1,660 acres burned\n  2010: 3,188 acres burned\n  2011: 2,582 acres burned\n  2015: 4,258 acres burned\n  2016: 47,648 acres burned\n  2017: 9,668 acres burned\n  2018: 975 acres burned\n  2019: 2,875 acres burned\n  2020: 6,538 acres burned\n  2024: 7,969 acres burned\n  2025: 166,194 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R10\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R11\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,466 acres burned\n  2001: 2,032 acres burned\n  2002: 127 acres burned\n  2003: 20,949 acres burned\n  2004: 37,194 acres burned\n  2005: 15,222 acres burned\n  2006: 48,486 acres burned\n  2008: 388 acres burned\n  2009: 2,411 acres burned\n  2010: 1,028 acres burned\n  2011: 1,027 acres burned\n  2012: 4,815 acres burned\n  2013: 54,778 acres burned\n  2015: 1,049 acres burned\n  2016: 1,459 acres burned\n  2017: 12,140 acres burned\n  2018: 29,965 acres burned\n  2019: 2,833 acres burned\n  2020: 30,324 acres burned\n  2021: 57 acres burned\n  2022: 33,954 acres burned\n  2023: 14,198 acres burned\n  2024: 9,050 acres burned\n  2025: 5,123 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R12\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,591 acres burned\n  2001: 11,847 acres burned\n  2002: 71,950 acres burned\n  2003: 399,852 acres burned\n  2004: 8,762 acres burned\n  2005: 3,863 acres burned\n  2006: 16,678 acres burned\n  2007: 335,287 acres burned\n  2011: 16,127 acres burned\n  2012: 32,180 acres burned\n  2013: 13,365 acres burned\n  2014: 25,335 acres burned\n  2016: 8,850 acres burned\n  2017: 5,994 acres burned\n  2018: 1,238 acres burned\n  2020: 19,442 acres burned\n  2021: 6,736 acres burned\n  2022: 4,456 acres burned\n  2024: 1,629 acres burned\n  2025: 7,681 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R13\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,860 acres burned\n  2004: 32,646 acres burned\n  2008: 756 acres burned\n  2014: 3,921 acres burned\n  2015: 5,339 acres burned\n  2016: 188 acres burned\n  2017: 70,092 acres burned\n  2018: 35,065 acres burned\n  2020: 206,315 acres burned\n  2025: 6,822 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R14\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 31,174 acres burned\n  2004: 1,459 acres burned\n  2006: 34,876 acres burned\n  2007: 24,114 acres burned\n  2011: 1,122 acres burned\n  2018: 5,976 acres burned\n  2019: 2,234 acres burned\n  2020: 172,280 acres burned\n  2025: 3,456 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R15\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 187 acres burned\n  2003: 3,764 acres burned\n  2005: 3,957 acres burned\n  2006: 2,445 acres burned\n  2015: 2,857 acres burned\n  2020: 23,981 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R16\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,762 acres burned\n  2004: 7,558 acres burned\n  2006: 2 acres burned\n  2007: 3,070 acres burned\n  2014: 72,170 acres burned\n  2016: 5,524 acres burned\n  2017: 197 acres burned\n  2019: 3,442 acres burned\n  2020: 1,668 acres burned\n  2021: 219,802 acres burned\n  2022: 13,394 acres burned\n  2024: 1,955 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R17\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,570 acres burned\n  2005: 1,383 acres burned\n  2006: 14,509 acres burned\n  2007: 59 acres burned\n  2008: 260,118 acres burned\n  2009: 8,693 acres burned\n  2012: 2,329 acres burned\n  2015: 1,076 acres burned\n  2016: 145,794 acres burned\n  2017: 4,690 acres burned\n  2018: 3,536 acres burned\n  2019: 2,521 acres burned\n  2020: 185,435 acres burned\n  2021: 3,996 acres burned\n  2024: 2,569 acres burned\n  2025: 21 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R18\nMajor wildfire history within this region's boundary, 2000-2025:\n  2004: 1,007 acres burned\n  2008: 3,346 acres burned\n  2015: 7,405 acres burned\n  2016: 0 acres burned\n  2017: 6,477 acres burned\n  2018: 2,158 acres burned\n  2020: 43,426 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R19\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 22,763 acres burned\n  2004: 2,007 acres burned\n  2006: 6,574 acres burned\n  2008: 10,130 acres burned\n  2009: 4,635 acres burned\n  2013: 11,784 acres burned\n  2015: 36,018 acres burned\n  2018: 3,677 acres burned\n  2020: 53,363 acres burned\n  2021: 2,421 acres burned\n  2022: 31,156 acres burned\n  2023: 13,850 acres burned\n  2024: 18,187 acres burned\n  2025: 1 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R20\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R21\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 3,588 acres burned\n  2005: 962 acres burned\n  2006: 10,505 acres burned\n  2007: 30,048 acres burned\n  2008: 15,653 acres burned\n  2017: 9,806 acres burned\n  2018: 7,551 acres burned\n  2020: 21,835 acres burned\n  2024: 21,375 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R22\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,131 acres burned\n  2001: 9,748 acres burned\n  2002: 2,142 acres burned\n  2004: 1,955 acres burned\n  2007: 1,057 acres burned\n  2008: 82,761 acres burned\n  2013: 2,462 acres burned\n  2015: 1,046 acres burned\n  2017: 22,435 acres burned\n  2018: 153,028 acres burned\n  2020: 152,190 acres burned\n  2021: 24,101 acres burned\n  2024: 58,222 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R23\nMajor wildfire history within this region's boundary, 2000-2025:\n  2013: 3,108 acres burned\n  2020: 2,995 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R24\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,707 acres burned\n  2001: 1,797 acres burned\n  2003: 2,628 acres burned\n  2005: 1,105 acres burned\n  2010: 1,600 acres burned\n  2015: 1,729 acres burned\n  2016: 1,246 acres burned\n  2017: 1,730 acres burned\n  2018: 3,933 acres burned\n  2020: 5,814 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R25\nMajor wildfire history within this region's boundary, 2000-2025:\n  2017: 1,070 acres burned\n  2020: 5,062 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R26\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,120 acres burned\n  2001: 21,252 acres burned\n  2003: 10,514 acres burned\n  2004: 2,046 acres burned\n  2006: 104,582 acres burned\n  2007: 1,438 acres burned\n  2008: 231,583 acres burned\n  2009: 5,635 acres burned\n  2011: 1,457 acres burned\n  2012: 61,753 acres burned\n  2013: 802 acres burned\n  2014: 6,257 acres burned\n  2015: 192,823 acres burned\n  2017: 39,786 acres burned\n  2018: 145,883 acres burned\n  2019: 1,600 acres burned\n  2020: 618,156 acres burned\n  2021: 341,529 acres burned\n  2022: 10,442 acres burned\n  2023: 4,198 acres burned\n  2024: 21,492 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R27\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 2,245 acres burned\n  2002: 15,964 acres burned\n  2003: 146,247 acres burned\n  2004: 1,194 acres burned\n  2005: 76,569 acres burned\n  2006: 84,596 acres burned\n  2007: 31,848 acres burned\n  2008: 12,148 acres burned\n  2009: 7,238 acres burned\n  2011: 2,868 acres burned\n  2013: 1,384 acres burned\n  2014: 2,142 acres burned\n  2015: 35,534 acres burned\n  2016: 44,378 acres burned\n  2017: 1,594 acres burned\n  2018: 1,343 acres burned\n  2019: 115 acres burned\n  2020: 90,981 acres burned\n  2021: 2,490 acres burned\n  2022: 1,079 acres burned\n  2023: 93,076 acres burned\n  2024: 51,470 acres burned\n  2025: 5,328 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R28\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 677 acres burned\n  2025: 361 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R29\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 79,223 acres burned\n  2002: 150,635 acres burned\n  2003: 24,028 acres burned\n  2004: 4,708 acres burned\n  2005: 4,087 acres burned\n  2006: 11,606 acres burned\n  2007: 9,436 acres burned\n  2008: 14,934 acres burned\n  2009: 5,308 acres burned\n  2010: 13,012 acres burned\n  2011: 22,662 acres burned\n  2012: 1,909 acres burned\n  2013: 2,050 acres burned\n  2014: 1,423 acres burned\n  2015: 8,083 acres burned\n  2016: 27,473 acres burned\n  2017: 93,580 acres burned\n  2018: 7,702 acres burned\n  2019: 1,876 acres burned\n  2020: 181,350 acres burned\n  2021: 195,830 acres burned\n  2022: 1,394 acres burned\n  2023: 4,667 acres burned\n  2024: 47,130 acres burned\n  2025: 1,799 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R30\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,330 acres burned\n  2002: 7,503 acres burned\n  2004: 8,310 acres burned\n  2006: 19,244 acres burned\n  2007: 224,132 acres burned\n  2008: 11,491 acres burned\n  2009: 106,549 acres burned\n  2010: 1,220 acres burned\n  2013: 1,912 acres burned\n  2016: 52,760 acres burned\n  2017: 84,947 acres burned\n  2018: 38 acres burned\n  2019: 2,597 acres burned\n  2020: 1,293 acres burned\n  2021: 16,952 acres burned\n  2023: 5,762 acres burned\n  2024: 39,993 acres burned\n  2025: 47,862 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R31\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 842 acres burned\n  2003: 886 acres burned\n  2005: 2,483 acres burned\n  2006: 3,096 acres burned\n  2009: 14,231 acres burned\n  2015: 133 acres burned\n  2018: 159 acres burned\n  2020: 23,873 acres burned\n  2024: 14,167 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R32\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,284 acres burned\n  2005: 3,409 acres burned\n  2006: 1,247 acres burned\n  2008: 92,238 acres burned\n  2012: 18,210 acres burned\n  2013: 18,325 acres burned\n  2017: 101 acres burned\n  2018: 10,009 acres burned\n  2019: 16,690 acres burned\n  2020: 237,164 acres burned\n  2021: 114,432 acres burned\n  2024: 376,225 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion R33\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 4,902 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R34\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 23,120 acres burned\n  2006: 8,418 acres burned\n  2008: 21,400 acres burned\n  2012: 2,635 acres burned\n  2013: 27,430 acres burned\n  2014: 29,346 acres burned\n  2016: 121 acres burned\n  2018: 1,120 acres burned\n  2021: 916 acres burned\n  2022: 63,376 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R35\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 984 acres burned\n  2006: 14,114 acres burned\n  2008: 50,776 acres burned\n  2012: 41,839 acres burned\n  2014: 12,533 acres burned\n  2017: 36,523 acres burned\n  2018: 25,350 acres burned\n  2020: 192,813 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R36\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 8,190 acres burned\n  2002: 90,865 acres burned\n  2003: 35,301 acres burned\n  2004: 35,332 acres burned\n  2005: 5,849 acres burned\n  2006: 17,388 acres burned\n  2007: 86,396 acres burned\n  2008: 30,760 acres burned\n  2009: 163,070 acres burned\n  2010: 12,582 acres burned\n  2012: 4,192 acres burned\n  2013: 30,268 acres burned\n  2014: 1,952 acres burned\n  2015: 1,462 acres burned\n  2016: 46,775 acres burned\n  2017: 28,713 acres burned\n  2018: 61,616 acres burned\n  2019: 13,381 acres burned\n  2020: 152,892 acres burned\n  2021: 1,203 acres burned\n  2022: 5,228 acres burned\n  2023: 1,531 acres burned\n  2024: 68,474 acres burned\n  2025: 52,072 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R37\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 40 acres burned\n  2004: 11,641 acres burned\n  2013: 3,506 acres burned\n  2015: 3,740 acres burned\n  2016: 1,547 acres burned\n  2017: 86,531 acres burned\n  2019: 77,208 acres burned\n  2020: 84,203 acres burned\n  2024: 1,207 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R38\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R39\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 884 acres burned\n  2017: 407 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R40\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 2,978 acres burned\n  2003: 6,633 acres burned\n  2004: 1,225 acres burned\n  2006: 1,935 acres burned\n  2007: 23,634 acres burned\n  2008: 250 acres burned\n  2009: 1,689 acres burned\n  2016: 4,461 acres burned\n  2020: 175,536 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R41\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 22,856 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R42\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,160 acres burned\n  2002: 3,418 acres burned\n  2003: 4,252 acres burned\n  2005: 4,675 acres burned\n  2006: 12,604 acres burned\n  2007: 15,211 acres burned\n  2008: 37,346 acres burned\n  2010: 17,223 acres burned\n  2011: 97,838 acres burned\n  2012: 14,895 acres burned\n  2013: 1,614 acres burned\n  2014: 8,108 acres burned\n  2016: 63,956 acres burned\n  2017: 5,894 acres burned\n  2018: 3,516 acres burned\n  2019: 3,284 acres burned\n  2020: 10,635 acres burned\n  2021: 31,850 acres burned\n  2022: 2,465 acres burned\n  2023: 8,593 acres burned\n  2024: 94,016 acres burned\n  2025: 11,392 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion R43\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,435 acres burned\n  2001: 8,304 acres burned\n  2002: 35,666 acres burned\n  2003: 6,797 acres burned\n  2004: 12,067 acres burned\n  2005: 14,027 acres burned\n  2006: 22,502 acres burned\n  2007: 38,235 acres burned\n  2008: 5,930 acres burned\n  2009: 2,811 acres burned\n  2010: 1,204 acres burned\n  2011: 6,845 acres burned\n  2012: 13,711 acres burned\n  2013: 14,267 acres burned\n  2015: 28,133 acres burned\n  2016: 8,275 acres burned\n  2017: 12,552 acres burned\n  2018: 26,303 acres burned\n  2019: 16,882 acres burned\n  2020: 59,942 acres burned\n  2021: 71,951 acres burned\n  2022: 4,140 acres burned\n  2023: 85 acres burned\n  2024: 4,224 acres burned\n  2025: 3,580 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion R44\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,635 acres burned\n  2001: 6,557 acres burned\n  2003: 5,548 acres burned\n  2004: 603 acres burned\n  2005: 1,720 acres burned\n  2008: 7,592 acres burned\n  2009: 1,552 acres burned\n  2012: 8,430 acres burned\n  2014: 379 acres burned\n  2015: 142,004 acres burned\n  2016: 3,928 acres burned\n  2017: 2,206 acres burned\n  2018: 336,378 acres burned\n  2019: 554 acres burned\n  2020: 63,450 acres burned\n  2024: 396 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nReturn ONLY a JSON array with one object per region, in the order given, with exactly these keys:\n\"coc_number\" (string), \"estimated_correlation\" (number, -1.0 to 1.0), \"direction\" (\"increases\" | \"decreases\" | \"no_relationship\"), \"confidence\" (\"low\" | \"medium\" | \"high\"), \"reasoning\" (one sentence).",
+ "trials": [
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic fire history fails to demonstrate a clear linear relationship with annual homeless figures.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No recorded major fires lead to a zero correlation value.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very few recorded large fires produce essentially no statistical relationship with annual counts.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Only two minor fire entries prevent any meaningful statistical linkage to homeless counts.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Concentrated fire activity in specific years does not establish a persistent correlation with yearly counts.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely limited fire history provides virtually no basis for a statistical correlation.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite notable wildfire events, annual burned acreage varies independently of regional homeless populations.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single minor fire event yields an effectively zero correlation coefficient.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely sparse fire history provides insufficient variance to establish a meaningful statistical relationship.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic large fire incidents operate independently of broader socioeconomic drivers of homelessness.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Limited fire frequency outside of a few major events results in a negligible correlation.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sparse fire records do not correlate meaningfully with yearly homeless enumeration data.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single fire year provides insufficient variation for a detectable correlation.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large multi-year wildfire fluctuations do not align in a predictable linear way with homeless counts.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite notable large fire years, the annual variability does not correlate strongly with point-in-time homeless counts.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent moderate fires do not correlate systematically with annual homeless count trends.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.15,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive historical wildfire acreage does not align predictably with the steady growth trends of regional homelessness.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated large fire years fail to establish a sustained statistical correlation with housing instability trends.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very low overall fire activity leads to a flat and non-significant statistical relationship.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Severe fire years in the latter half of the period do not systematically correlate with yearly homeless totals.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Consistently small fire sizes over time result in a near-zero correlation coefficient.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent wildfire spikes do not mirror the structural socioeconomic drivers of homelessness counts.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regularly occurring fires do not exhibit a systematic pattern matching annual demographic homeless counts.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial and recurrent wildfire acreage fails to form a strong linear correlation with annual point-in-time counts.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very low overall acreage burned and few fire events yield a near-zero statistical correlation.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic acreage totals show no clear linear association with point-in-time homeless numbers.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent fires across a long time series do not tightly track year-to-year fluctuations in homelessness counts.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Recent large-scale fires show limited linear alignment with the truncated homeless count series.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large isolated fire spikes do not form a systematic linear pattern with the available homeless count data.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Diverse multi-year fire events do not track consistently with the shorter homeless count time series.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic and moderate wildfire activity shows no strong systematic tie to the annual homeless count trend.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.11,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive historical wildfire data across many years shows minimal linear relationship with annual homeless counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical mega-fires did not coincide in a linear fashion with the annual point-in-time homeless totals.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered moderate fire years share no direct linear trend with annual homelessness metrics.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic massive fire years do not systematically track the steady annual changes in homelessness.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent fire activity over the long term shows weak or negligible correlation with homeless count trends.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The complete absence of major recorded fires yields zero correlation with homeless counts.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Negligible sub-acreage and no major fires result in a zero correlation.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire events across the multi-year period do not align systematically with homeless count variations.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Active fire history spanning multiple decades tracks independently from yearly homeless population shifts.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Fire years and homeless counts operate on largely independent timescales, yielding little linear correlation.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Total lack of major fires prevents any meaningful statistical association.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With zero major recorded fires, the correlation coefficient is undefined or effectively zero.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fires show no consistent correspondence with annual homeless enumeration figures.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": -0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fires do not systematically correlate with yearly point-in-time homeless counts.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No recorded major fires results in zero variance and no calculable correlation.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low overall fire frequency and acreage provide virtually no statistical covariation with homeless counts.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Only two minor fire entries during the count window prevent any meaningful statistical correlation.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Concentrated fire activity in later years aligns loosely with broader trends but lacks true statistical correlation.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Extremely sparse fire history over the relevant timeframe results in a near-zero correlation coefficient.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": -0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Severe fire years do not consistently coincide with directional changes in regional homelessness.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "A single minor fire record provides no basis for correlation with multi-year homeless counts.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With almost no significant fire history except for a single major year, correlation analysis yields a flat, non-existent relationship.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic large burns occur independently of the economic drivers behind annual homeless figures.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire activity shows no statistical synchronization with the annual homeless count timeline.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered moderate fire events operate independently from the demographic factors driving homelessness.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "A single fire event in one year creates insufficient data points for a meaningful Pearson correlation coefficient.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": -0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fluctuations in burned acreage do not track systematically with the gradual trajectory of homeless counts.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic massive fire years do not systematically correspond with annual changes in the region's homeless population.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": -0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic wildfire spikes do not match the annual progression of regional homeless counts.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive variations in annual wildfire acreage do not align synchronously with the structural socio-economic drivers of point-in-time homeless counts.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fire seasons occur independently of annual variations in the homeless population.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Limited fire history produces negligible statistical association with annual homeless enumerations.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Major wildfire events are episodic and orthogonal to the secular trends in regional homelessness.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low-acreage fires occurring intermittently show no statistical pattern with homeless counts.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic major fire events in this region operate independently of the broader housing and economic factors driving homelessness.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Annual acres burned vary independently from the socio-economic factors governing homeless counts.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": -0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite massive fire years, their timing bears no consistent linear relationship with the annual point-in-time homeless counts.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The very sparse and low-magnitude fire events provide insufficient variance to establish any meaningful statistical relationship with homeless counts.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Random distribution of large fire years relative to count years prevents any meaningful linear correlation.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite extensive wildfire history, annual burned acreage fluctuates wildly while homeless counts have followed a steady upward macroeconomic trend, yielding near-zero correlation.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Over a shorter count window, massive recent fires show slight parallel growth with rising homelessness, but not enough for a strong statistical link.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive isolated fire spikes in a short count window do not establish a robust statistical correlation with homeless totals.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": -0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regular fire activity across multiple years operates orthogonally to the annual homeless count data.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Minimal and infrequent wildfire acreage in this region shows no clear statistical tracking with year-to-year homeless count trends.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": -0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive historical fire data shows random dispersion relative to the steady annual metrics of homeless counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical fire shocks are uncorrelated with the underlying structural drivers of point-in-time homeless counts.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": -0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic fire clusters do not display a reliable statistical link to yearly homeless count metrics.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial fire years fail to exhibit a consistent simultaneous relationship with annual homeless counts.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent annual fire variations show no consistent linear relationship with the trajectory of homeless counts.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Having no recorded major fires means zero variance in the independent variable, yielding no correlation.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Virtually non-existent fire history within the timeframe ensures a flat correlation of zero.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": -0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic large fires across the years do not track predictably with the steady demographic shifts in homelessness.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent high-acreage fires are distributed across years independently of systemic housing market trends affecting homelessness.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fire years occur irregularly and show no consistent simultaneous correlation with annual homeless count fluctuations.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sub-thousand-acre historical fires mean effectively zero recorded acreage for correlation purposes.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The complete absence of major recorded wildfires results in zero variance in fire acreage, making correlation undefined or effectively zero.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent wildfire occurrences do not exhibit a systematic linear pattern with year-over-year homeless counts.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fires, including a large 2020 event, do not systematically correlate with annual homeless figures.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record prevents any calculation of statistical correlation.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Low overall fire incidence provides negligible statistical covariance with homelessness figures.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Only two minor recorded fire years provide insufficient data for a correlation.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Concentrated severe fire activity in specific years does not produce a steady linear correlation with annual counts.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Extremely sparse fire record yields virtually no statistical relationship with annual counts.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite notable individual fire years, the aggregate correlation with annual homeless counts remains near zero.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "A single minor fire year provides no basis for a meaningful statistical correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Very low overall fire frequency yields virtually no statistical correlation with annual homeless counts.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent large fires show weak covariance with annual homeless counts over the study period.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Occasional large fire seasons do not systematically track with yearly homeless count variations.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Very few major fire years result in a near-zero statistical correlation with yearly point-in-time data.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "A single recorded fire year is insufficient to establish a reliable correlation coefficient.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large historical fires do not systematically correlate with the macroeconomic and housing drivers of homelessness.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fire years like 2020 do not show a uniform simultaneous spike in the January homeless count.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic major fires do not tightly track with the multi-year trajectory of regional homelessness.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.15,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive wildfire acreage occurs across a large region, but year-to-year totals do not closely mirror systemic homeless population trajectories.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic large fire events show weak alignment with annual Point-in-Time count fluctuations.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Limited wildfire history translates to an absence of meaningful statistical association with homelessness trends.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Significant recent fire seasons introduce temporary displacement, but overall annual correlation remains weak.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Small, consistent low-acreage fires show no statistical tie to broader homelessness trends.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered major fires have minor localized displacement effects that do not strongly alter the macro-level CoC count.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Consistent moderate fire activity fails to produce a strong linear relationship with annual Point-in-Time counts.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.11,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "High fire activity in certain years does not translate into a robust linear correlation with annual homeless counts.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sparse fire history provides insufficient variance to establish a meaningful correlation with homeless counts.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Annual burned acreage varies independently from the structural factors governing homelessness counts.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite frequent large fires, homelessness trends are driven by broader socio-economic factors rather than annual burned acreage fluctuations.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Severe recent fire seasons contribute to temporary housing crises, but overall annual correlation remains low.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Catastrophic individual fire years like 2018 cause localized upheaval but minimal broad correlation with annual counts.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sustained fire history over multiple decades operates independently of annual homeless count trends.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent moderate wildfire activity shows little consistent statistical tracking with annual Point-in-Time homeless counts.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent large-scale fires occur across this region, but annual count totals move independently of burned acreage.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical mega-fires did not permanently shift the underlying demographic and economic drivers of the homeless count.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered moderate fire years do not align systematically with year-over-year homeless population changes.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial burned acreage in peak years fails to establish a consistent statistical trend with annual counts.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regularly recurring large fires show weak overall statistical association with annual point-in-time counts.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record precludes any meaningful correlation calculation.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Almost completely lacking in recorded major fires, rendering correlation analysis uninformative.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regular fire activity throughout the period operates independently of regional housing and homelessness dynamics.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent wildfire years are interspersed with quiet periods, resulting in a weak overall statistical correlation.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic severe fire seasons do not exhibit a consistent linear relationship with annual Point-in-Time counts.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sub-acreage or negligible major fires yield virtually zero statistical relationship.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Zero recorded major fires results in a constant zero-acres baseline, making a correlation coefficient undefined or zero.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fires fail to produce a sustained statistical pattern matching yearly homeless population changes.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A massive fire in 2020 stands alone against years of low activity, yielding near-zero overall correlation.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Zero major fires on record result in a correlation coefficient of zero.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very low fire frequency results in virtually no statistical relationship with annual homeless counts.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Only two minor fire years on record yield an effectively zero correlation coefficient.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Concentrated fire activity in specific years fails to create a sustained correlation across the full time series.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely sparse fire data across the timeframe prevents any meaningful statistical correlation.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Multiple large fire years are offset by years of minimal acreage, showing no steady correlation with counts.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single minor fire year in the entire period produces no measurable correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Only a single major fire year interrupts an otherwise quiet fire history, yielding negligible correlation.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic large fires do not drive annual fluctuations in the point-in-time homeless counts.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single massive fire year in 2020 alongside otherwise low activity does not drive the overall correlation.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent fire occurrences provide insufficient statistical leverage to correlate with annual counts.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single fire year provides inadequate variance for a reliable correlation calculation.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large multi-year fire events do not systematically map to annual changes in the homeless population.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Severe fire years like 2020 do not track closely enough with annual January count variations to produce a strong correlation.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered major fire years show independent variation from the region's homeless count trends.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive variations in annual acres burned do not correspond systematically with the steady long-term growth of the region's homeless count.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered high-acreage fire years fail to create a linear association with point-in-time counts.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Limited fire history provides insufficient covariance with annual point-in-time homeless estimates.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Even with significant megafires in recent years, the year-to-year statistical link to homeless counts is weak.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low-acreage fires occurring consistently at small scales do not correlate with broader homeless count trends.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fire events are too episodic to correlate strongly with point-in-time homeless population metrics.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Moderate fire activity spread across several years fails to track systematically with homeless population changes.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite substantial historical wildfire acreage, the year-to-year statistical association with point-in-time counts is minimal.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The infrequent major fires provide too little variance to establish a meaningful correlation with the homeless population.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite a major fire event, overall year-to-year variation remains independent of homelessness figures.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite frequent fire activity, annual burned acreage fluctuates wildly year-to-year while homeless counts follow broader socioeconomic trends.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Recent large-scale fire activity does not exhibit a strong linear relationship with the truncated count window.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extreme outlier fire years like 2018 do not produce a stable linear correlation with annual homeless figures.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regularly occurring fires across the shorter count window do not align systematically with demographic shifts.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Wildfires in this region occur sporadically and do not share a systematic linear trend with annual point-in-time homeless counts.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent large fires throughout the historical record remain statistically decoupled from annual homeless counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical fire spikes do not align with the annual baseline homeless count changes.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered moderate fire years show no discernible pattern when paired against annual homeless counts.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent massive fire years fail to establish a linear correlation with January homeless enumeration figures.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Consistent multi-decade fire history exhibits independent movement from the region's annual homeless counts.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The complete absence of recorded major fires results in a flat line and zero correlation.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Virtually no recorded fire activity within the region's boundary leads to a zero correlation.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic fires across the years show no consistent mathematical pairing with the region's homeless count trajectory.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "High fire variability over the long term does not synchronize with the gradual shifts in homeless counts.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Annual burned acreage and homeless counts move independently across the sampled years.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sub-acreage fire history means no meaningful data points exist to compute a non-zero correlation.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires on record during the period, the correlation cannot be computed or is effectively zero.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The sparse distribution of major fires yields no statistical relationship with annual demographic counts.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated major fire years do not correlate with the steady annual point-in-time counts.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record ensures a zero correlation coefficient.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very few major fire events provide insufficient data points for a positive or negative correlation.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Too few fire occurrences to establish any meaningful statistical correlation with homeless data.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Clustered intense fire years in the latter half of the period do not systematically track homeless trends.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely minimal wildfire history yields virtually zero statistical association.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fire years occur independently of the year-over-year changes in regional homeless numbers.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single minor recorded fire year provides virtually no basis for correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely sparse recorded fire history provides insufficient variance to correlate meaningfully with homeless counts.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic major fire events occur independently of the socioeconomic drivers of homelessness.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Limited fire years interspersed with long gaps yield no discernible statistical pattern with homelessness.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic fire acreage yields minimal statistical connection to regional homelessness.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single recorded fire year provides insufficient data for a meaningful statistical relationship.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While severe fire years occur, their timing does not systematically match annual changes in homelessness.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic catastrophic fire years do not systematically correlate with the ongoing annual point-in-time homeless counts.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent fire activity shows random alignment with the homeless population metrics.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.12,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive historical wildfire totals across this region operate independently of the socio-economic drivers of homelessness.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Irregular severe fire events do not match the annual trajectory of homeless counts.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low overall fire frequency results in a near-zero correlation coefficient.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Severe fire seasons do not track closely enough with annual homeless counts to yield a notable correlation.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Consistent low-level acreage totals show no statistical relation to homeless population shifts.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fires result in a near-zero correlation with the homeless population metrics.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic moderate-to-large fires show random alignment with the point-in-time homeless counts.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent large-scale fires generate high annual variance, but little direct statistical coupling with homelessness.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very low overall fire incidence yields virtually no correlation with annual homeless counts.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic severe fire activity lacks a systematic relationship with the annual homeless count.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite a high volume of fire activity, year-to-year acreage fluctuations do not track the steady growth of homelessness.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite massive recent fires, the restricted count timeframe limits systematic statistical association.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive individual fire spikes do not systematically translate into correlated annual shifts in homeless counts.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regular fire occurrences over a shorter count window exhibit little linear correlation with homelessness.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic and moderate wildfire acreage shows little statistical alignment with the multi-year trend of homeless counts.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive historical fire data displays high variability but lacks a strong linear tie to annual homeless counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical mega-fires occur independently of the broader structural factors governing homeless population changes.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire events do not systematically covary with the regional homeless count trend.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large erratic fire events fail to demonstrate a consistent statistical correlation with homeless counts.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent fire years across the timeline show random statistical dispersion relative to homeless counts.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Absence of major recorded fires prevents calculation of a meaningful correlation coefficient.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Negligible fire acreage within the region results in a flat, zero correlation.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Fluctuating annual fire acreage shows random variation relative to the homeless count trends.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial fire history across multiple decades operates independently of annual homeless counts.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent large fires fail to establish a consistent statistical relationship with regional homeless counts.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sub-acreage fire history yields no meaningful variance for correlation calculation.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Zero recorded major wildfires over the period preclude any meaningful statistical correlation.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire history does not align with the temporal progression of regional homelessness.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A largely quiet fire history punctuated by occasional large events does not correlate with homeless counts.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record leads to a zero correlation.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Minimal fire history yields virtually no statistical relationship with annual homelessness counts.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely limited fire data prevents any discernible correlation with homeless metrics.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Concentrated recent megafires do not yield a strong linear relationship with annual homeless survey totals.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Only two minor recorded fire years result in a near-zero correlation coefficient.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Multiple large-scale fires fail to produce a consistent linear relationship with point-in-time counts.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single minor fire year provides no basis for a meaningful correlation coefficient.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very few significant fire years result in a near-zero statistical association with point-in-time counts.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic large fires do not exhibit a consistent linear relationship with point-in-time homeless totals.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The vast majority of years have low acreage, leading to a negligible overall correlation.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic fire history yields little to no statistical association with annual homeless counts.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single fire year creates negligible statistical correlation over the multi-year study period.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial fire acreage over multiple decades fails to show a direct linear relationship with homeless counts.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite substantial fire years like 2020, annual homelessness trends operate independently of seasonal wildfire events.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Moderate and intermittent wildfire acreage does not track with annual homelessness fluctuations.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Massive historical wildfire acreage fails to track directly with point-in-time homeless counts, which are largely driven by housing costs and economic factors.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic major fire events do not track reliably with year-to-year homeless count trends.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Limited fire history provides insufficient variance to establish a meaningful correlation.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Major fire events in recent decades do not strongly track with annual homeless population surveys.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low-acreage historical fires show no meaningful statistical link to homelessness counts.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Occasional large fires do not systematically correlate with the year-to-year variation in homeless counts.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regularly occurring fires do not exhibit a clear statistical tie to housing status metrics.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite immense megafires, the statistical correlation with annual homeless counts remains weak and non-significant.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sparse fires in this region make any correlation with annual homeless counts practically negligible.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Even with substantial fire years, the annual point-in-time count remains largely unaffected in aggregate.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "High fire frequency and large acreage across a major region do not exhibit a strong linear tie to overall homelessness numbers.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Recent massive fires in this region show limited statistical correlation with short-window point-in-time data.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive individual fire years like 2018 do not translate into a strong linear correlation with annual homeless counts.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regular fire activity over the short count window displays weak statistical association with homelessness levels.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent moderate fire activity shows little systematic alignment with urban point-in-time homeless count trends.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive historical wildfire activity across many years shows minimal statistical correlation with homeless counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive historical fires like 2007 did not coincide with an immediate statistical shift in point-in-time homeless figures.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered moderate fire years show no robust correlation with homeless count trajectories.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic massive fires do not consistently correlate with the structural drivers of homelessness.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent historical fires do not systematically track with annual point-in-time homeless counts.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The complete absence of major recorded fires yields a zero correlation.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Virtually no recorded wildfire activity results in a flat or undefined correlation.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent wildfire activity across multiple years shows random alignment with annual homeless counts.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent large fires across the study period do not align linearly with point-in-time homeless counts.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Variation in burned acreage does not map onto the steady structural drivers of homelessness in this CoC.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sub-acreage fire history results in essentially zero statistical correlation.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires on record, the correlation coefficient is undefined or effectively zero.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic major fires do not generate a consistent statistical pattern with homeless count fluctuations.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated major fire events do not track the general multi-year progression of homelessness.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record yields a constant zero burn acreage across all years.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely sparse fire history indicates no discernible statistical correlation with homeless counts.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Only two minor-to-moderate fire years during the timeframe provide insufficient variation for correlation.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Concentrated severe fires in a few years fail to establish a systematic correlation with annual homeless counts.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely minimal recorded fire activity yields virtually no statistical association.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large individual fire years do not systematically track the gradual shifts in regional homeless populations.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single minor fire year in the dataset prevents any meaningful correlation analysis.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Almost entirely lacking major wildfire events during the count period, yielding virtually zero correlation.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic major burns do not consistently correspond with annual point-in-time homeless figures.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated major fire years do not drive the broad structural drivers of homelessness.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very few significant fire years result in a negligible statistical relationship.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single fire year provides insufficient variance to establish a meaningful correlation.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite notable major fire years, annual homeless counts are primarily driven by socio-economic factors rather than fire incidence.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic massive wildfire events do not reliably track the steady multi-year trends of homeless counts.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent fire years show no reliable statistical pattern relative to annual homeless counts.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.12,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive historical burns occur across a large geographic area, but macro-level homelessness trends follow broader economic and housing factors.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fires result in a near-zero statistical relationship with year-over-year homeless counts.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low overall acreage in most count years leads to a flat statistical relationship.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Major fire events in later years do not systematically mirror the trajectory of homelessness counts.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low-aceraity fires consistently spread across years show no meaningful correlation with homeless counts.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sparse significant fire years limit any clear statistical co-movement with annual homeless counts.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regularly occurring moderate fires fail to show a consistent linear pattern with annual homeless figures.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent large fires occur across this region, but annual homeless counts vary independently of yearly burn totals.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very sparse major fire years suggest negligible statistical relationship with annual point-in-time homeless counts.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire events including 2021 (excluded) show no robust correlation with the remaining annual homeless counts.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite frequent major fires, year-to-year homeless counts in this populous region are driven primarily by housing market dynamics rather than annual fire acreage.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Recent massive fires do not display a strong linear co-movement with the shorter 2015-2024 count series.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive individual fire years do not systematically map to annual shifts in the truncated homeless count series.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent fire activity within the shorter count window fails to demonstrate a strong linear correlation with homeless counts.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent and minor wildfire activity shows no strong systematic correlation with overall homeless population trends.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "High fire frequency and large acreage totals do not form a robust linear relationship with overall homeless count trajectories.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "While severe fires occurred early in the period, they do not align systematically with annual homeless population changes.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered historical fires do not correlate with point-in-time homeless counts.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large periodic fires do not systematically track year-to-year changes in homeless populations.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Diverse fire history over many years shows little systematic alignment with annual homeless counts.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record results in a constant zero value for acres burned, preventing correlation.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Virtually no recorded fire activity within the relevant timeframe leads to a zero correlation.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Moderate fire history interspersed across years fails to display a consistent directional link with annual homeless counts.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial historical fire acreage fails to exhibit a consistent linear relationship with point-in-time homeless trends.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic large fires show little linear correspondence with point-in-time homeless enumerations.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Lacking any major recorded fires in the timeframe, the correlation is effectively zero.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Zero major fires on record preclude any statistical correlation with homeless counts.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic fire history with the largest event occurring outside the active count window yields no meaningful correlation.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated large fire years fail to establish a reliable statistical link with annual homeless counts.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record results in a default zero correlation.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Low overall fire incidence produces a near-zero correlation with annual homeless enumeration trends.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Only two minor fire events on record are insufficient to establish a meaningful correlation.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Concentrated recent fire activity does not correlate systematically with the broader homeless population trend.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Extremely minimal fire history yields virtually no statistical correlation with regional homeless counts.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial fire years are well-distributed but show independence from the primary socioeconomic drivers of homelessness.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "A single minor recorded fire year yields a near-zero statistical correlation.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Extremely sparse fire history provides insufficient variance to generate a significant statistical relationship.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large historical fires are temporally decoupled from the annual systemic drivers of homelessness.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sparse fire years interspersed with occasional large events yield no robust linear relationship with homeless counts.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic fire events show no meaningful statistical association with annual homeless enumeration figures.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "A single fire year provides insufficient data points for a meaningful correlation coefficient.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.11,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fluctuations in annual burned acreage do not translate into synchronous shifts in the regional homeless count.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fire years like 2020 do not correspond to synchronous spikes in the annual point-in-time homeless counts.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent fire history fails to demonstrate a consistent linear relationship with homeless counts.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.15,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive historical wildfire activity across this region operates independently of the socioeconomic and housing market factors dictating homeless counts.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic large fires do not systematically correlate with the ongoing housing and economic drivers of homelessness.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Limited wildfire activity provides little statistical leverage against annual homeless count data.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite several significant fire seasons, annual homeless counts follow separate macroeconomic and housing trends.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Low-acreage historical fires show no discernible statistical link to annual homeless population metrics.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic major fire events fail to establish a meaningful linear correlation with the regional homeless population.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Annual variations in burned acreage do not track predictably with changes in the regional homeless population.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive wildfire history across multiple decades operates independently of the broader systemic factors governing homelessness.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Very low overall fire frequency and acreage result in a near-zero statistical correlation with annual homeless counts.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Years with high acreage burned do not systematically correspond with proportional shifts in regional homeless counts.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.12,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite substantial historical fire acreage, annual fluctuations in burned area do not track closely with the steady demographic drivers of homelessness.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Severe recent fire seasons do not align closely enough with annual count variations to yield a strong correlation.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive episodic fire events like 2018 do not translate into systematic year-over-year correlation with homeless counts.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Substantial historical fire acreage does not track predictably with the region's shorter homeless count series.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent and relatively small fire totals show virtually no consistent year-over-year statistical coupling with the region's overall homeless count trend.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive fire records across many years show independent trajectories from regional homeless counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical mega-fires have notable local impacts, but fail to generate a broad statistical correlation with annual point-in-time counts.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered moderate fire years lack the consistent statistical relationship required to drive a meaningful correlation.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Episodic mega-fires do not systematically correlate with the underlying demographic trajectory of homelessness.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent annual fires across the timeline show independence from the socioeconomic determinants of homelessness.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The absence of recorded major fires results in a zero correlation coefficient.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Negligible fire acreage within the region's boundary produces a zero or near-zero correlation.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.07,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent fires of varying sizes do not align temporally with the year-to-year trajectory of homelessness in the area.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.09,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent large fires fail to exhibit a stable linear relationship with annual point-in-time homeless counts.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.06,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The timing of annual wildfire acreage is orthogonal to the structural factors driving changes in the homeless count.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sub-threshold fire history results in virtually no measurable statistical correlation.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires recorded on record in this region, the correlation coefficient defaults to zero.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated major fire years show no discernible pattern when paired against annual homeless enumeration data.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated major fire years do not systematically influence the annual homeless count trend.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major wildfire history on record means the correlation cannot be established.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very limited major fire activity provides virtually no statistical signal against homeless count fluctuations.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very few recorded fire years provide insufficient data for any meaningful statistical association.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intense recent fire activity fails to generate a clear linear correlation with the regional homeless count.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely sparse fire history yields a flat statistical relationship with annual homeless counts.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite several significant fire seasons, there is no discernible correlation with the annual homeless count.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single minor fire record prevents any meaningful calculation of a correlation coefficient.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely sparse fire history outside of a single major year yields essentially zero correlation with homeless counts.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Wildfire acreage spikes occur sporadically and do not mirror the structural evolution of homelessness.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The timing of massive wildfire years does not coincide with systematic shifts in the region's homeless count.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire events show no meaningful statistical link to annual homeless tallies.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single fire year provides no statistical basis for establishing a correlation coefficient.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Severe wildfire seasons do not systematically track with point-in-time homeless counts in this region.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic major fires do not track consistently with year-over-year changes in the homeless population.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic large fires do not systematically correlate with year-to-year changes in the homeless population.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.08,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Even in a region with massive, repeated wildfire years, annual burned acreage shares no linear statistical relationship with the structural drivers of homelessness.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Irregular large fire events show no statistical coupling with annual point-in-time counts.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low overall fire frequency limits any potential statistical relationship with annual counts.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Major fire events in recent years do not display a robust linear relationship with annual homeless counts.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Consistently small or infrequent fires generate no measurable correlation with homelessness figures.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire history exhibits no statistical synchronicity with the point-in-time homeless counts.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Year-to-year changes in burned acreage do not track with the trajectory of the unhoused population.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Even with substantial multi-year firestorms, the annual homeless count follows independent economic and housing trajectories.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent wildfire events provide insufficient variance to establish a meaningful correlation with annual homeless counts.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Annual burned acreage fluctuates independently of the structural and economic factors driving homelessness.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite substantial historical wildfire fluctuations, homelessness trends in this heavily populated region are primarily driven by broader socioeconomic and housing factors rather than annual burned acreage.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Recent massive fire years do not align in a linear fashion with the shorter available window of homeless counts.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive individual fire events do not translate into a consistent linear correlation with annual homeless counts.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regularly occurring fires across multiple years show no statistical synchronicity with the shorter homeless count series.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent and minor wildfire activity within this region shows no consistent year-to-year statistical tie to the overall annual point-in-time homeless count.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Frequent large fires over a long period show no consistent statistical correlation with annual point-in-time counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical mega-fires in this region do not align with the secular growth trend of the homeless population.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent moderate-to-large fires do not exhibit a statistical correlation with point-in-time homeless counts.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fluctuations in annual burned acreage occur independently of the broader trends in homelessness.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Long-term wildfire history fluctuates widely without aligning with annual point-in-time homeless counts.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Absence of major wildfire records leaves no basis for a nonzero correlation coefficient.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Virtually zero major wildfire activity results in no statistical relationship with homeless counts.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Continuous background variation in homelessness is independent of the alternating high and low wildfire years.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive fire history across multiple decades fails to produce a correlation with yearly homeless population estimates.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "There is no clear causal or statistical linkage connecting annual acres burned to the population size of unhoused individuals in this region.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Absence of significant fires leaves no data variation to correlate with homeless counts.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no recorded major fires between 2000 and 2025, the correlation cannot be meaningfully evaluated or is identically zero.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic large fire years fail to create a sustained or measurable impact on the regional homeless count trends.",
+    "region_code": "R09"
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fires show no statistical co-movement with annual point-in-time homeless counts.",
+    "region_code": "R40"
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Zero recorded major fires result in a constant zero variance, preventing correlation.",
+    "region_code": "R38"
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Minimal fire activity yields essentially zero statistical correlation with regional homeless populations.",
+    "region_code": "R15"
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Only two minor recorded fire events provide insufficient data to establish a correlation.",
+    "region_code": "R25"
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Recent large fire clusters do not correlate statistically with the broader economic drivers of homelessness.",
+    "region_code": "R37"
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extremely sparse wildfire history prevents any meaningful statistical correlation calculation.",
+    "region_code": "R23"
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Periodic severe wildfire events occur independently of the socioeconomic factors governing homelessness counts.",
+    "region_code": "R17"
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single minor fire record provides no statistical basis for correlation with annual counts.",
+    "region_code": "R33"
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Very sparse fire history provides insufficient variance to establish any credible correlation with homeless counts.",
+    "region_code": "R08"
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Major wildfire spikes occur independently of the year-to-year changes in local homeless populations.",
+    "region_code": "R35"
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered high-acreage years fail to correlate with the annual homeless count time series.",
+    "region_code": "R14"
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Scattered fire occurrences do not track the annual progression of regional homelessness.",
+    "region_code": "R31"
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "A single fire year provides insufficient temporal variance for a meaningful correlation coefficient.",
+    "region_code": "R41"
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fire years are distributed randomly relative to the socio-economic trends driving local homelessness.",
+    "region_code": "R29"
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large fire years do not systematically align with the gradual multi-year trends in local homelessness.",
+    "region_code": "R05"
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent fire history fails to demonstrate any correlation with the annual homeless count series.",
+    "region_code": "R34"
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Massive historical wildfire acreage occurs mostly in wildland areas, uncorrelated with the urban/suburban demographics of the homeless population.",
+    "region_code": "R04"
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Infrequent major fire seasons operate independently of structural housing and poverty trends driving homelessness.",
+    "region_code": "R13"
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low frequency of major fires provides no basis for a statistical relationship with annual homelessness figures.",
+    "region_code": "R18"
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Significant fire years do not systematically correspond with increases or decreases in the regional homeless population.",
+    "region_code": "R22"
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Consistently low acreage across minor historical fires exhibits no relationship with homeless counts.",
+    "region_code": "R24"
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Sporadic major fires in this region fail to exhibit any meaningful correlation with annual homeless count fluctuations.",
+    "region_code": "R06"
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Annual burned acreage fluctuates widely without tracking the steady or slowly varying homeless count metrics.",
+    "region_code": "R19"
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.04,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite severe multi-year mega-fires, the yearly timing and location of fires do not correlate with January homeless counts.",
+    "region_code": "R26"
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Low overall fire frequency and acreage result in a negligible statistical relationship with annual point-in-time counts.",
+    "region_code": "R03"
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite a few notable fire years, the statistical association with point-in-time homeless counts remains negligible.",
+    "region_code": "R16"
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Despite extensive and frequent fire history, wildfire fluctuations do not drive the structural economic and housing drivers of homeless counts.",
+    "region_code": "R02"
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Even with substantial recent large fires, annual point-in-time counts follow separate demographic and economic trajectories.",
+    "region_code": "R32"
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Massive individual fire events like those in 2018 do not systematically correlate with the multi-year homeless count trends.",
+    "region_code": "R44"
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regular wildfire occurrences over the years operate independently of the annual homeless census.",
+    "region_code": "R43"
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent minor wildfire activity shows no consistent statistical tracking with year-to-year homeless count trends.",
+    "region_code": "R01"
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Extensive wildfire history across multiple decades does not systematically track with annual homeless counts.",
+    "region_code": "R36"
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.01,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Historical mega-fires did not coincide in a structured manner with the timing or trajectory of local homeless counts.",
+    "region_code": "R12"
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Intermittent fire events show random alignment with the yearly homeless point-in-time survey results.",
+    "region_code": "R21"
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Significant fire acreage variations show no consistent statistical pairing with point-in-time homeless figures.",
+    "region_code": "R30"
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent historical fires across various magnitudes display random scatter relative to homeless count trends.",
+    "region_code": "R42"
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No recorded major wildfires mean zero correlation with homeless counts due to lack of fire data variance.",
+    "region_code": "R20"
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Negligible fire history precludes any meaningful correlation with homeless count data.",
+    "region_code": "R28"
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Regular fire activity across various years shows random dispersion relative to annual homeless count changes.",
+    "region_code": "R11"
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.03,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Frequent large fires throughout the 2000s and 2010s operate independently of annual homeless count trends.",
+    "region_code": "R27"
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "High-variance fire years are orthogonal to the underlying macroeconomic and housing cost drivers of homelessness.",
+    "region_code": "R07"
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Sub-thousand-acre fire history means effectively no major fire variance to correlate with homeless counts.",
+    "region_code": "R39"
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The complete absence of major wildfires on record results in zero variance for fire acreage, precluding any correlation.",
+    "region_code": "R10"
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.02,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Isolated large fire events do not match the steady annual progression of point-in-time homeless counts.",
+    "region_code": "R09"
+   }
+  ]
+ ]
+}

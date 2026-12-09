@@ -1,0 +1,36 @@
+{
+  "n_cocs": 40,
+  "n_resamples": 20000,
+  "claude": {
+    "partial_rho_named": 0.664,
+    "partial_rho_anon": 0.33,
+    "partial_rho_diff": 0.334,
+    "boot_partial_diff_95": [
+      0.027,
+      0.681
+    ],
+    "perm_p_one_sided": 0.0073,
+    "rho_structures_named": 0.832,
+    "rho_structures_anon": 0.659,
+    "boot_rho_diff_95": [
+      0.032,
+      0.358
+    ]
+  },
+  "gemini": {
+    "partial_rho_named": 0.494,
+    "partial_rho_anon": 0.075,
+    "partial_rho_diff": 0.419,
+    "boot_partial_diff_95": [
+      -0.007,
+      0.771
+    ],
+    "perm_p_one_sided": 0.0683,
+    "rho_structures_named": 0.758,
+    "rho_structures_anon": 0.587,
+    "boot_rho_diff_95": [
+      -0.038,
+      0.409
+    ]
+  }
+}

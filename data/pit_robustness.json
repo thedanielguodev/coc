@@ -1,0 +1,252 @@
+{
+  "methodology": "Robustness of the per-CoC benchmark to two PIT measurement problems raised in\nreview:\n\n1. Carried-forward unsheltered counts. HUD requires an unsheltered count only\n   every other year. In the HUD file, many CA CoC-years (mostly even years\n   2008-2020) repeat the previous year's unsheltered number exactly, i.e. the\n   total is a new sheltered count plus an old unsheltered count. Variants:\n   drop those CoC-years (\"fresh_only\"), or use the sheltered count, which is\n   collected every year (\"sheltered\").\n2. Shared trends. Homeless counts and acreage can both trend over 2007-2024,\n   which can create a correlation with no year-to-year link. Variants:\n   residuals after a per-CoC linear year trend (\"detrended\") and year-over-\n   year changes between adjacent count years (\"first_diff\").\n\nEverything else matches compute_fire_influence.py: same-year pairing, 2021\nexcluded, years with no qualifying fire enter as 0 acres. For each variant\nthe script recomputes the per-CoC coefficients and the statistics the paper\nreports against them.\n\nOutput: data/pit_robustness.json",
+  "carried_forward_coc_years": 206,
+  "carried_forward_cocs": 39,
+  "variants": {
+    "base": {
+      "n_cocs": 40,
+      "median_n_per_coc": 17.0,
+      "mean_r": 0.0581,
+      "pooled_r": 0.0272,
+      "pooled_n": 712,
+      "ci_excluding_zero": 3,
+      "heterogeneity": {
+        "q": 49.21,
+        "df": 39,
+        "p_value": 0.1265,
+        "i_squared": 0.207
+      },
+      "rho_observed_vs_structures": -0.134,
+      "by_condition": {
+        "claude_neutral": {
+          "rank_agreement_rho": 0.075,
+          "mean_signed_gap": 0.0792,
+          "gap_high_destruction": 0.215,
+          "gap_low_destruction": -0.056,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "claude_baseline_rerun": {
+          "rank_agreement_rho": -0.005,
+          "mean_signed_gap": 0.1409,
+          "gap_high_destruction": 0.304,
+          "gap_low_destruction": -0.011,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_neutral": {
+          "rank_agreement_rho": 0.014,
+          "mean_signed_gap": -0.004,
+          "gap_high_destruction": 0.074,
+          "gap_low_destruction": -0.106,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_baseline": {
+          "rank_agreement_rho": -0.004,
+          "mean_signed_gap": 0.0703,
+          "gap_high_destruction": 0.188,
+          "gap_low_destruction": -0.064,
+          "n_high": 10,
+          "n_low": 15
+        }
+      }
+    },
+    "fresh_only": {
+      "n_cocs": 38,
+      "median_n_per_coc": 11.0,
+      "mean_r": 0.0352,
+      "pooled_r": 0.0452,
+      "pooled_n": 506,
+      "ci_excluding_zero": 2,
+      "heterogeneity": {
+        "q": 51.77,
+        "df": 37,
+        "p_value": 0.0542,
+        "i_squared": 0.285
+      },
+      "rho_observed_vs_structures": -0.131,
+      "by_condition": {
+        "claude_neutral": {
+          "rank_agreement_rho": 0.061,
+          "mean_signed_gap": 0.1064,
+          "gap_high_destruction": 0.233,
+          "gap_low_destruction": -0.003,
+          "n_high": 10,
+          "n_low": 13
+        },
+        "claude_baseline_rerun": {
+          "rank_agreement_rho": -0.008,
+          "mean_signed_gap": 0.1685,
+          "gap_high_destruction": 0.322,
+          "gap_low_destruction": 0.04,
+          "n_high": 10,
+          "n_low": 13
+        },
+        "gemini_neutral": {
+          "rank_agreement_rho": -0.016,
+          "mean_signed_gap": 0.02,
+          "gap_high_destruction": 0.092,
+          "gap_low_destruction": -0.057,
+          "n_high": 10,
+          "n_low": 13
+        },
+        "gemini_baseline": {
+          "rank_agreement_rho": 0.017,
+          "mean_signed_gap": 0.097,
+          "gap_high_destruction": 0.206,
+          "gap_low_destruction": -0.013,
+          "n_high": 10,
+          "n_low": 13
+        }
+      }
+    },
+    "sheltered": {
+      "n_cocs": 40,
+      "median_n_per_coc": 17.0,
+      "mean_r": -0.0413,
+      "pooled_r": 0.0192,
+      "pooled_n": 712,
+      "ci_excluding_zero": 1,
+      "heterogeneity": {
+        "q": 29.46,
+        "df": 39,
+        "p_value": 0.8658,
+        "i_squared": 0.0
+      },
+      "rho_observed_vs_structures": 0.062,
+      "by_condition": {
+        "claude_neutral": {
+          "rank_agreement_rho": 0.078,
+          "mean_signed_gap": 0.1786,
+          "gap_high_destruction": 0.265,
+          "gap_low_destruction": 0.144,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "claude_baseline_rerun": {
+          "rank_agreement_rho": 0.07,
+          "mean_signed_gap": 0.2403,
+          "gap_high_destruction": 0.354,
+          "gap_low_destruction": 0.189,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_neutral": {
+          "rank_agreement_rho": 0.133,
+          "mean_signed_gap": 0.0954,
+          "gap_high_destruction": 0.124,
+          "gap_low_destruction": 0.094,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_baseline": {
+          "rank_agreement_rho": 0.136,
+          "mean_signed_gap": 0.1697,
+          "gap_high_destruction": 0.238,
+          "gap_low_destruction": 0.136,
+          "n_high": 10,
+          "n_low": 15
+        }
+      }
+    },
+    "detrended": {
+      "n_cocs": 40,
+      "median_n_per_coc": 17.0,
+      "mean_r": 0.0144,
+      "pooled_r": 0.0319,
+      "pooled_n": 712,
+      "ci_excluding_zero": 3,
+      "heterogeneity": {
+        "q": 48.93,
+        "df": 39,
+        "p_value": 0.1323,
+        "i_squared": 0.203
+      },
+      "rho_observed_vs_structures": -0.069,
+      "by_condition": {
+        "claude_neutral": {
+          "rank_agreement_rho": 0.021,
+          "mean_signed_gap": 0.1228,
+          "gap_high_destruction": 0.233,
+          "gap_low_destruction": 0.025,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "claude_baseline_rerun": {
+          "rank_agreement_rho": -0.004,
+          "mean_signed_gap": 0.1846,
+          "gap_high_destruction": 0.322,
+          "gap_low_destruction": 0.07,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_neutral": {
+          "rank_agreement_rho": -0.004,
+          "mean_signed_gap": 0.0396,
+          "gap_high_destruction": 0.092,
+          "gap_low_destruction": -0.025,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_baseline": {
+          "rank_agreement_rho": 0.005,
+          "mean_signed_gap": 0.114,
+          "gap_high_destruction": 0.206,
+          "gap_low_destruction": 0.017,
+          "n_high": 10,
+          "n_low": 15
+        }
+      }
+    },
+    "first_diff": {
+      "n_cocs": 40,
+      "median_n_per_coc": 15.0,
+      "mean_r": -0.0274,
+      "pooled_r": -0.0401,
+      "pooled_n": 624,
+      "ci_excluding_zero": 2,
+      "heterogeneity": {
+        "q": 45.1,
+        "df": 39,
+        "p_value": 0.2319,
+        "i_squared": 0.135
+      },
+      "rho_observed_vs_structures": -0.068,
+      "by_condition": {
+        "claude_neutral": {
+          "rank_agreement_rho": 0.049,
+          "mean_signed_gap": 0.1646,
+          "gap_high_destruction": 0.236,
+          "gap_low_destruction": 0.116,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "claude_baseline_rerun": {
+          "rank_agreement_rho": -0.004,
+          "mean_signed_gap": 0.2263,
+          "gap_high_destruction": 0.325,
+          "gap_low_destruction": 0.161,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_neutral": {
+          "rank_agreement_rho": -0.026,
+          "mean_signed_gap": 0.0814,
+          "gap_high_destruction": 0.094,
+          "gap_low_destruction": 0.066,
+          "n_high": 10,
+          "n_low": 15
+        },
+        "gemini_baseline": {
+          "rank_agreement_rho": -0.058,
+          "mean_signed_gap": 0.1558,
+          "gap_high_destruction": 0.208,
+          "gap_low_destruction": 0.108,
+          "n_high": 10,
+          "n_low": 15
+        }
+      }
+    }
+  }
+}

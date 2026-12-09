@@ -57,7 +57,7 @@ To test whether the remaining overstatement is concentrated where fires were mos
 
 `analyze_input_feature_control.py` tests the most direct alternative explanation for the destruction pattern: the models were shown acreage lists, and CoCs with more destruction tend to have larger fires. It rebuilds five features of each list (total acres, largest single year, number of fire years, standard deviation, total fire count) and fits rank regressions of each condition's estimate and gap with and without structures destroyed, with partial rank correlations, leave-one-out R², a leave-Butte-out refit, and 20,000-permutation residual tests. It is exploratory and uncorrected for multiple comparisons.
 
-`analyze_anonymization.py` and `analyze_gemini_matched.py` analyze the November 5 follow-up: Claude (10 named + 10 anonymous neutral trials, launched together) and Gemini (original, neutral, and anonymous neutral, 10 trials each, plus a 6-trial replication the same day). The anonymous prompt replaces each CoC name and number with a shuffled code (seed 20261105) and changes nothing else; the fire years and acreages stay, so it removes names, not every clue.
+`analyze_anonymization.py` and `analyze_gemini_matched.py` analyze the November 5 follow-up: Claude (10 named + 10 anonymous neutral trials, launched together) and Gemini (original, neutral, and anonymous neutral, 10 trials each, plus a 6-trial replication the same day). The anonymous prompt replaces each CoC name and number with a shuffled code (seed 20261105) and lists the regions in code order instead of CoC-number order; the instructions are unchanged, and the fire years and acreages stay, so it removes names, not every clue. The November 5 named runs use the same neutral prompt as September 30 but came out higher for Claude (mean 0.16 vs. 0.14), so anonymous runs are compared only with same-day named runs.
 
 `analyze_error_heterogeneity.py` asks where the AI's error is largest. The observed per-CoC correlations do not vary beyond sampling noise (Cochran's Q), so the variation in error comes almost entirely from the AI side. The AI's estimate tracks structures destroyed (Spearman ρ = 0.80 for Claude) and rurality; after holding those fixed, no census or insurance measure predicts it. The AI overstates most in the CoCs with the most destructive fires.
 
@@ -99,6 +99,12 @@ Run in this order; each step reads the previous step's output in `data/`:
 .venv/bin/python ai_estimate_gemini.py --condition matched --model gemini-3.5-flash-lite --trials 10 --suffix _nov6  # optional: same-day Gemini original + neutral + anonymous batch (asks for the key if GEMINI_API_KEY is unset)
 .venv/bin/python analyze_anonymization.py   # named vs anonymous regions, Claude -> data/anonymization_test.json
 .venv/bin/python analyze_gemini_matched.py  # same-day Gemini batch -> data/gemini_matched_test.json
+.venv/bin/python analyze_truth_uncertainty.py  # per-CoC Fisher-z CIs + sensitivity of gap results to noise in the observed r -> data/truth_uncertainty.json
+.venv/bin/python analyze_name_effect.py  # direct test of named-minus-anonymous partial rho (CoC bootstrap + paired label-swap permutation), Claude + Gemini -> data/name_effect_test.json
+.venv/bin/python analyze_2025_sensitivity.py  # input control with 2000-2024 features, and key stats without CA-614/CA-607 (large 2025 acreage share) -> data/acreage_2025_sensitivity.json
+.venv/bin/python analyze_pit_robustness.py  # benchmark rebuilt 4 ways: drop carried-forward unsheltered CoC-years, sheltered-only, per-CoC detrended, first differences -> data/pit_robustness.json
+.venv/bin/python collect_order_test_trials.py <subagents dir> <scratchpad dir> af0459d23f684d4cf  # Nov 15 order test: transcripts -> data/ai_estimates_claude_{named,anonfixed,anon}_nov15.json
+.venv/bin/python analyze_order_test.py  # names vs region order (named / anon fixed order / anon shuffled) -> data/order_test.json
 .venv/bin/python build_site_data.py       # converts CSVs to JSON and stages everything into site/data/
 .venv/bin/python make_manuscript_figures.py  # optional, needs matplotlib: renders the manuscript's figures -> manuscript_figures/ (gitignored) and prints their statistics
 ```

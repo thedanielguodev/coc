@@ -1,0 +1,71 @@
+{
+ "n_cocs": 40,
+ "models": {
+  "claude-sonnet-5-5": {
+   "n_trials": 5,
+   "median_trend_r": 0.483,
+   "n_trend_r_above_0.5": 17,
+   "level_rho": 0.977,
+   "rho_implied_vs_observed": 0.309,
+   "mean_implied_r": -0.029,
+   "own_estimates": {
+    "baseline": {
+     "rho_estimate_vs_implied": -0.132,
+     "rho_estimate_vs_observed": 0.291
+    },
+    "neutral": {
+     "rho_estimate_vs_implied": -0.179,
+     "rho_estimate_vs_observed": 0.059
+    },
+    "anon_fixed": {
+     "rho_estimate_vs_implied": -0.253,
+     "rho_estimate_vs_observed": 0.215
+    }
+   }
+  },
+  "gemini-3.5-flash-lite": {
+   "n_trials": 3,
+   "median_trend_r": 0.567,
+   "n_trend_r_above_0.5": 22,
+   "level_rho": 0.958,
+   "rho_implied_vs_observed": 0.448,
+   "mean_implied_r": 0.093,
+   "own_estimates": {
+    "baseline": {
+     "rho_estimate_vs_implied": -0.266,
+     "rho_estimate_vs_observed": 0.044
+    },
+    "neutral": {
+     "rho_estimate_vs_implied": -0.148,
+     "rho_estimate_vs_observed": 0.017
+    },
+    "anon_fixed": {
+     "rho_estimate_vs_implied": -0.202,
+     "rho_estimate_vs_observed": -0.035
+    }
+   }
+  },
+  "gemini-3.1-pro-preview": {
+   "n_trials": 3,
+   "median_trend_r": 0.748,
+   "n_trend_r_above_0.5": 28,
+   "level_rho": 0.981,
+   "rho_implied_vs_observed": 0.583,
+   "mean_implied_r": -0.006,
+   "own_estimates": {
+    "baseline": {
+     "rho_estimate_vs_implied": 0.557,
+     "rho_estimate_vs_observed": 0.42
+    },
+    "neutral": {
+     "rho_estimate_vs_implied": 0.591,
+     "rho_estimate_vs_observed": 0.376
+    },
+    "anon_fixed": {
+     "rho_estimate_vs_implied": 0.261,
+     "rho_estimate_vs_observed": 0.313
+    }
+   }
+  }
+ }
+}

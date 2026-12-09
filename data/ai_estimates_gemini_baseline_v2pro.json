@@ -1,0 +1,3111 @@
+{
+ "model": "gemini-3.1-pro-preview",
+ "condition": "baseline",
+ "run_date": "2026-12-07",
+ "design": "batched: all 44 CoCs in one request per trial, independent requests, no conversation history",
+ "prompt_version": "v2_clarified",
+ "temperature": 1.0,
+ "prompt": "You are participating in a research study on how well AI causal/statistical intuition matches real data. You will be given a U.S. Continuum of Care (CoC) homelessness-services region's wildfire history and asked to estimate its statistical relationship to that region's homeless count. You are NOT given the actual homeless counts -- estimate from first-principles reasoning about wildfire's plausible effects on housing stability (destroyed housing stock, displacement, evacuation, insurance/rebuilding costs, economic disruption) plus whatever general knowledge you have of this region, not from being told the answer. Give your honest best estimate, not a hedge toward zero.\n\nHow the correlation is calculated: for each region, each year's acres burned within the region is paired with that same calendar year's homeless count, which is taken in late January. Only years from 2007 to 2024 that have a count are used, and 2021 is left out because most California regions skipped part of that year's count; each region's count years are listed with its fire history. A count year with no fire listed for it counts as 0 acres burned. Fire years before 2007 or in 2025 are shown for context only and do not enter the correlation.\n\nBelow are 44 regions. For EACH region, estimate what a Pearson correlation coefficient (-1.0 to 1.0) between this region's annual acres burned and its same-year homeless count would show.\n\nRegion: San Jose/Santa Clara City & County CoC (CA-500)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 2,978 acres burned\n  2003: 6,633 acres burned\n  2004: 1,225 acres burned\n  2006: 1,935 acres burned\n  2007: 23,634 acres burned\n  2008: 250 acres burned\n  2009: 1,689 acres burned\n  2016: 4,461 acres burned\n  2020: 175,536 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Francisco CoC (CA-501)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Oakland, Berkeley/Alameda County CoC (CA-502)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 187 acres burned\n  2003: 3,764 acres burned\n  2005: 3,957 acres burned\n  2006: 2,445 acres burned\n  2015: 2,857 acres burned\n  2020: 23,981 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Sacramento City & County CoC (CA-503)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2017: 1,070 acres burned\n  2020: 5,062 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Rosa, Petaluma/Sonoma County CoC (CA-504)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 40 acres burned\n  2004: 11,641 acres burned\n  2013: 3,506 acres burned\n  2015: 3,740 acres burned\n  2016: 1,547 acres burned\n  2017: 86,531 acres burned\n  2019: 77,208 acres burned\n  2020: 84,203 acres burned\n  2024: 1,207 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Richmond/Contra Costa County CoC (CA-505)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2013: 3,108 acres burned\n  2020: 2,995 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Salinas/Monterey, San Benito Counties CoC (CA-506)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,570 acres burned\n  2005: 1,383 acres burned\n  2006: 14,509 acres burned\n  2007: 59 acres burned\n  2008: 260,118 acres burned\n  2009: 8,693 acres burned\n  2012: 2,329 acres burned\n  2015: 1,076 acres burned\n  2016: 145,794 acres burned\n  2017: 4,690 acres burned\n  2018: 3,536 acres burned\n  2019: 2,521 acres burned\n  2020: 185,435 acres burned\n  2021: 3,996 acres burned\n  2024: 2,569 acres burned\n  2025: 21 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Marin County CoC (CA-507)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 4,902 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Watsonville/Santa Cruz City & County CoC (CA-508)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 30 acres burned\n  2008: 3,925 acres burned\n  2009: 7,783 acres burned\n  2016: 13 acres burned\n  2020: 63,696 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Mendocino County CoC (CA-509)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 984 acres burned\n  2006: 14,114 acres burned\n  2008: 50,776 acres burned\n  2012: 41,839 acres burned\n  2014: 12,533 acres burned\n  2017: 36,523 acres burned\n  2018: 25,350 acres burned\n  2020: 192,813 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Turlock, Modesto/Stanislaus County CoC (CA-510)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 31,174 acres burned\n  2004: 1,459 acres burned\n  2006: 34,876 acres burned\n  2007: 24,114 acres burned\n  2011: 1,122 acres burned\n  2018: 5,976 acres burned\n  2019: 2,234 acres burned\n  2020: 172,280 acres burned\n  2025: 3,456 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Stockton/San Joaquin County CoC (CA-511)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 842 acres burned\n  2003: 886 acres burned\n  2005: 2,483 acres burned\n  2006: 3,096 acres burned\n  2009: 14,231 acres burned\n  2015: 133 acres burned\n  2018: 159 acres burned\n  2020: 23,873 acres burned\n  2024: 14,167 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Daly/San Mateo County CoC (CA-512)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2020: 22,856 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Visalia/Kings, Tulare Counties CoC (CA-513)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 79,223 acres burned\n  2002: 150,635 acres burned\n  2003: 24,028 acres burned\n  2004: 4,708 acres burned\n  2005: 4,087 acres burned\n  2006: 11,606 acres burned\n  2007: 9,436 acres burned\n  2008: 14,934 acres burned\n  2009: 5,308 acres burned\n  2010: 13,012 acres burned\n  2011: 22,662 acres burned\n  2012: 1,909 acres burned\n  2013: 2,050 acres burned\n  2014: 1,423 acres burned\n  2015: 8,083 acres burned\n  2016: 27,473 acres burned\n  2017: 93,580 acres burned\n  2018: 7,702 acres burned\n  2019: 1,876 acres burned\n  2020: 181,350 acres burned\n  2021: 195,830 acres burned\n  2022: 1,394 acres burned\n  2023: 4,667 acres burned\n  2024: 47,130 acres burned\n  2025: 1,799 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Fresno City & County/Madera County CoC (CA-514)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 11,740 acres burned\n  2002: 1,498 acres burned\n  2004: 1,145 acres burned\n  2005: 17,031 acres burned\n  2006: 13,004 acres burned\n  2007: 3,518 acres burned\n  2008: 15,416 acres burned\n  2010: 9,022 acres burned\n  2013: 22,938 acres burned\n  2014: 13,832 acres burned\n  2015: 156,162 acres burned\n  2016: 13,956 acres burned\n  2017: 63,006 acres burned\n  2018: 14,424 acres burned\n  2020: 409,505 acres burned\n  2021: 8,512 acres burned\n  2022: 3,159 acres burned\n  2023: 440 acres burned\n  2024: 55,868 acres burned\n  2025: 85,537 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Rocklin/Roseville/Placer County CoC (CA-515)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 23,120 acres burned\n  2006: 8,418 acres burned\n  2008: 21,400 acres burned\n  2012: 2,635 acres burned\n  2013: 27,430 acres burned\n  2014: 29,346 acres burned\n  2016: 121 acres burned\n  2018: 1,120 acres burned\n  2021: 916 acres burned\n  2022: 63,376 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Redding/Shasta, Siskiyou, Lassen, Plumas, Del Norte, Modoc, Sierra Counties CoC (CA-516)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 59,692 acres burned\n  2001: 60,255 acres burned\n  2002: 516,836 acres burned\n  2003: 27,528 acres burned\n  2004: 32,048 acres burned\n  2005: 8,306 acres burned\n  2006: 68,644 acres burned\n  2007: 114,278 acres burned\n  2008: 376,629 acres burned\n  2009: 36,097 acres burned\n  2010: 11,898 acres burned\n  2011: 6,477 acres burned\n  2012: 609,735 acres burned\n  2013: 50,627 acres burned\n  2014: 343,973 acres burned\n  2015: 50,509 acres burned\n  2016: 40,955 acres burned\n  2017: 429,676 acres burned\n  2018: 449,863 acres burned\n  2019: 83,205 acres burned\n  2020: 723,050 acres burned\n  2021: 1,431,954 acres burned\n  2022: 91,209 acres burned\n  2023: 165,490 acres burned\n  2024: 34,495 acres burned\n  2025: 59,424 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Napa City & County CoC (CA-517)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,860 acres burned\n  2004: 32,646 acres burned\n  2008: 756 acres burned\n  2014: 3,921 acres burned\n  2015: 5,339 acres burned\n  2016: 188 acres burned\n  2017: 70,092 acres burned\n  2018: 35,065 acres burned\n  2020: 206,315 acres burned\n  2025: 6,822 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Vallejo/Solano County CoC (CA-518)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2004: 1,007 acres burned\n  2008: 3,346 acres burned\n  2015: 7,405 acres burned\n  2016: 0 acres burned\n  2017: 6,477 acres burned\n  2018: 2,158 acres burned\n  2020: 43,426 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Chico, Paradise/Butte County CoC (CA-519)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,131 acres burned\n  2001: 9,748 acres burned\n  2002: 2,142 acres burned\n  2004: 1,955 acres burned\n  2007: 1,057 acres burned\n  2008: 82,761 acres burned\n  2013: 2,462 acres burned\n  2015: 1,046 acres burned\n  2017: 22,435 acres burned\n  2018: 153,028 acres burned\n  2020: 152,190 acres burned\n  2021: 24,101 acres burned\n  2024: 58,222 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Merced City & County CoC (CA-520)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,707 acres burned\n  2001: 1,797 acres burned\n  2003: 2,628 acres burned\n  2005: 1,105 acres burned\n  2010: 1,600 acres burned\n  2015: 1,729 acres burned\n  2016: 1,246 acres burned\n  2017: 1,730 acres burned\n  2018: 3,933 acres burned\n  2020: 5,814 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Davis, Woodland/Yolo County CoC (CA-521)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,514 acres burned\n  2003: 1,048 acres burned\n  2004: 6,117 acres burned\n  2006: 13,969 acres burned\n  2012: 247 acres burned\n  2014: 6,599 acres burned\n  2015: 9,694 acres burned\n  2016: 5,542 acres burned\n  2017: 2,366 acres burned\n  2018: 57,254 acres burned\n  2019: 2,162 acres burned\n  2020: 75,982 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Humboldt County CoC (CA-522)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2003: 22,763 acres burned\n  2004: 2,007 acres burned\n  2006: 6,574 acres burned\n  2008: 10,130 acres burned\n  2009: 4,635 acres burned\n  2013: 11,784 acres burned\n  2015: 36,018 acres burned\n  2018: 3,677 acres burned\n  2020: 53,363 acres burned\n  2021: 2,421 acres burned\n  2022: 31,156 acres burned\n  2023: 13,850 acres burned\n  2024: 18,187 acres burned\n  2025: 1 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Colusa, Glenn, Trinity Counties CoC (CA-523)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 2,120 acres burned\n  2001: 21,252 acres burned\n  2003: 10,514 acres burned\n  2004: 2,046 acres burned\n  2006: 104,582 acres burned\n  2007: 1,438 acres burned\n  2008: 231,583 acres burned\n  2009: 5,635 acres burned\n  2011: 1,457 acres burned\n  2012: 61,753 acres burned\n  2013: 802 acres burned\n  2014: 6,257 acres burned\n  2015: 192,823 acres burned\n  2017: 39,786 acres burned\n  2018: 145,883 acres burned\n  2019: 1,600 acres burned\n  2020: 618,156 acres burned\n  2021: 341,529 acres burned\n  2022: 10,442 acres burned\n  2023: 4,198 acres burned\n  2024: 21,492 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Yuba City & County/Sutter County CoC (CA-524)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2008: 1,355 acres burned\n  2009: 2,973 acres burned\n  2010: 1,289 acres burned\n  2017: 12,166 acres burned\n  2018: 1,238 acres burned\n  2020: 1,309 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: El Dorado County CoC (CA-525)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 1,762 acres burned\n  2004: 7,558 acres burned\n  2006: 2 acres burned\n  2007: 3,070 acres burned\n  2014: 72,170 acres burned\n  2016: 5,524 acres burned\n  2017: 197 acres burned\n  2019: 3,442 acres burned\n  2020: 1,668 acres burned\n  2021: 219,802 acres burned\n  2022: 13,394 acres burned\n  2024: 1,955 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Amador, Calaveras, Mariposa, Tuolumne Counties CoC (CA-526)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 10,798 acres burned\n  2001: 38,221 acres burned\n  2002: 1,875 acres burned\n  2003: 17,283 acres burned\n  2004: 32,938 acres burned\n  2005: 1,057 acres burned\n  2006: 8,027 acres burned\n  2007: 1,106 acres burned\n  2008: 42,755 acres burned\n  2009: 19,668 acres burned\n  2010: 1,711 acres burned\n  2011: 7,313 acres burned\n  2012: 4,504 acres burned\n  2013: 258,959 acres burned\n  2014: 11,006 acres burned\n  2015: 70,846 acres burned\n  2016: 996 acres burned\n  2017: 98,956 acres burned\n  2018: 127,266 acres burned\n  2019: 5,508 acres burned\n  2020: 14,829 acres burned\n  2021: 4,663 acres burned\n  2022: 36,423 acres burned\n  2023: 9,826 acres burned\n  2024: 9,104 acres burned\n  2025: 13,662 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Tehama County CoC (CA-527)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,284 acres burned\n  2005: 3,409 acres burned\n  2006: 1,247 acres burned\n  2008: 92,238 acres burned\n  2012: 18,210 acres burned\n  2013: 18,325 acres burned\n  2017: 101 acres burned\n  2018: 10,009 acres burned\n  2019: 16,690 acres burned\n  2020: 237,164 acres burned\n  2021: 114,432 acres burned\n  2024: 376,225 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Lake County CoC (CA-529)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,635 acres burned\n  2001: 6,557 acres burned\n  2003: 5,548 acres burned\n  2004: 603 acres burned\n  2005: 1,720 acres burned\n  2008: 7,592 acres burned\n  2009: 1,552 acres burned\n  2012: 8,430 acres burned\n  2014: 379 acres burned\n  2015: 142,004 acres burned\n  2016: 3,928 acres burned\n  2017: 2,206 acres burned\n  2018: 336,378 acres burned\n  2019: 554 acres burned\n  2020: 63,450 acres burned\n  2024: 396 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Alpine, Inyo, Mono Counties CoC (CA-530)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,435 acres burned\n  2001: 8,304 acres burned\n  2002: 35,666 acres burned\n  2003: 6,797 acres burned\n  2004: 12,067 acres burned\n  2005: 14,027 acres burned\n  2006: 22,502 acres burned\n  2007: 38,235 acres burned\n  2008: 5,930 acres burned\n  2009: 2,811 acres burned\n  2010: 1,204 acres burned\n  2011: 6,845 acres burned\n  2012: 13,711 acres burned\n  2013: 14,267 acres burned\n  2015: 28,133 acres burned\n  2016: 8,275 acres burned\n  2017: 12,552 acres burned\n  2018: 26,303 acres burned\n  2019: 16,882 acres burned\n  2020: 59,942 acres burned\n  2021: 71,951 acres burned\n  2022: 4,140 acres burned\n  2023: 85 acres burned\n  2024: 4,224 acres burned\n  2025: 3,580 acres burned\nHomeless count years used: 2015-2024 except 2021 (9 years)\n\nRegion: Nevada County CoC (CA-531)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 14,120 acres burned\n  2008: 3,582 acres burned\n  2009: 856 acres burned\n  2015: 2,316 acres burned\n  2021: 1,703 acres burned\nHomeless count years used: 2019-2024 except 2021 (5 years)\n\nRegion: Los Angeles City & County CoC (CA-600)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 8,190 acres burned\n  2002: 90,865 acres burned\n  2003: 35,301 acres burned\n  2004: 35,332 acres burned\n  2005: 5,849 acres burned\n  2006: 17,388 acres burned\n  2007: 86,396 acres burned\n  2008: 30,760 acres burned\n  2009: 163,070 acres burned\n  2010: 12,582 acres burned\n  2012: 4,192 acres burned\n  2013: 30,268 acres burned\n  2014: 1,952 acres burned\n  2015: 1,462 acres burned\n  2016: 46,775 acres burned\n  2017: 28,713 acres burned\n  2018: 61,616 acres burned\n  2019: 13,381 acres burned\n  2020: 152,892 acres burned\n  2021: 1,203 acres burned\n  2022: 5,228 acres burned\n  2023: 1,531 acres burned\n  2024: 68,474 acres burned\n  2025: 52,072 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Diego City and County CoC (CA-601)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 8,591 acres burned\n  2001: 11,847 acres burned\n  2002: 71,950 acres burned\n  2003: 399,852 acres burned\n  2004: 8,762 acres burned\n  2005: 3,863 acres burned\n  2006: 16,678 acres burned\n  2007: 335,287 acres burned\n  2011: 16,127 acres burned\n  2012: 32,180 acres burned\n  2013: 13,365 acres burned\n  2014: 25,335 acres burned\n  2016: 8,850 acres burned\n  2017: 5,994 acres burned\n  2018: 1,238 acres burned\n  2020: 19,442 acres burned\n  2021: 6,736 acres burned\n  2022: 4,456 acres burned\n  2024: 1,629 acres burned\n  2025: 7,681 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Ana, Anaheim/Orange County CoC (CA-602)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2002: 3,588 acres burned\n  2005: 962 acres burned\n  2006: 10,505 acres burned\n  2007: 30,048 acres burned\n  2008: 15,653 acres burned\n  2017: 9,806 acres burned\n  2018: 7,551 acres burned\n  2020: 21,835 acres burned\n  2024: 21,375 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Santa Maria/Santa Barbara County CoC (CA-603)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 9,330 acres burned\n  2002: 7,503 acres burned\n  2004: 8,310 acres burned\n  2006: 19,244 acres burned\n  2007: 224,132 acres burned\n  2008: 11,491 acres burned\n  2009: 106,549 acres burned\n  2010: 1,220 acres burned\n  2013: 1,912 acres burned\n  2016: 52,760 acres burned\n  2017: 84,947 acres burned\n  2018: 38 acres burned\n  2019: 2,597 acres burned\n  2020: 1,293 acres burned\n  2021: 16,952 acres burned\n  2023: 5,762 acres burned\n  2024: 39,993 acres burned\n  2025: 47,862 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Bakersfield/Kern County CoC (CA-604)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 6,160 acres burned\n  2002: 3,418 acres burned\n  2003: 4,252 acres burned\n  2005: 4,675 acres burned\n  2006: 12,604 acres burned\n  2007: 15,211 acres burned\n  2008: 37,346 acres burned\n  2010: 17,223 acres burned\n  2011: 97,838 acres burned\n  2012: 14,895 acres burned\n  2013: 1,614 acres burned\n  2014: 8,108 acres burned\n  2016: 63,956 acres burned\n  2017: 5,894 acres burned\n  2018: 3,516 acres burned\n  2019: 3,284 acres burned\n  2020: 10,635 acres burned\n  2021: 31,850 acres burned\n  2022: 2,465 acres burned\n  2023: 8,593 acres burned\n  2024: 94,016 acres burned\n  2025: 11,392 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Long Beach CoC (CA-606)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Pasadena CoC (CA-607)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 677 acres burned\n  2025: 361 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Riverside City & County CoC (CA-608)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 4,466 acres burned\n  2001: 2,032 acres burned\n  2002: 127 acres burned\n  2003: 20,949 acres burned\n  2004: 37,194 acres burned\n  2005: 15,222 acres burned\n  2006: 48,486 acres burned\n  2008: 388 acres burned\n  2009: 2,411 acres burned\n  2010: 1,028 acres burned\n  2011: 1,027 acres burned\n  2012: 4,815 acres burned\n  2013: 54,778 acres burned\n  2015: 1,049 acres burned\n  2016: 1,459 acres burned\n  2017: 12,140 acres burned\n  2018: 29,965 acres burned\n  2019: 2,833 acres burned\n  2020: 30,324 acres burned\n  2021: 57 acres burned\n  2022: 33,954 acres burned\n  2023: 14,198 acres burned\n  2024: 9,050 acres burned\n  2025: 5,123 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Bernardino City & County CoC (CA-609)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2001: 2,245 acres burned\n  2002: 15,964 acres burned\n  2003: 146,247 acres burned\n  2004: 1,194 acres burned\n  2005: 76,569 acres burned\n  2006: 84,596 acres burned\n  2007: 31,848 acres burned\n  2008: 12,148 acres burned\n  2009: 7,238 acres burned\n  2011: 2,868 acres burned\n  2013: 1,384 acres burned\n  2014: 2,142 acres burned\n  2015: 35,534 acres burned\n  2016: 44,378 acres burned\n  2017: 1,594 acres burned\n  2018: 1,343 acres burned\n  2019: 115 acres burned\n  2020: 90,981 acres burned\n  2021: 2,490 acres burned\n  2022: 1,079 acres burned\n  2023: 93,076 acres burned\n  2024: 51,470 acres burned\n  2025: 5,328 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Oxnard, San Buenaventura/Ventura County CoC (CA-611)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 1,024 acres burned\n  2002: 21,641 acres burned\n  2003: 153,930 acres burned\n  2005: 23,430 acres burned\n  2006: 162,592 acres burned\n  2007: 47,180 acres burned\n  2008: 1,885 acres burned\n  2009: 17,527 acres burned\n  2013: 26,407 acres burned\n  2015: 1,270 acres burned\n  2016: 2,300 acres burned\n  2017: 238,033 acres burned\n  2018: 36,932 acres burned\n  2019: 11,849 acres burned\n  2020: 1,939 acres burned\n  2023: 2,715 acres burned\n  2024: 24,910 acres burned\n  2025: 2,152 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Glendale CoC (CA-612)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2009: 884 acres burned\n  2017: 407 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: Imperial County CoC (CA-613)\nMajor wildfire history within this region's boundary, 2000-2025:\n  No major (>=1,000-acre) fires on record, 2000-2025.\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nRegion: San Luis Obispo County CoC (CA-614)\nMajor wildfire history within this region's boundary, 2000-2025:\n  2000: 52 acres burned\n  2002: 3,403 acres burned\n  2003: 2,307 acres burned\n  2006: 1,660 acres burned\n  2010: 3,188 acres burned\n  2011: 2,582 acres burned\n  2015: 4,258 acres burned\n  2016: 47,648 acres burned\n  2017: 9,668 acres burned\n  2018: 975 acres burned\n  2019: 2,875 acres burned\n  2020: 6,538 acres burned\n  2024: 7,969 acres burned\n  2025: 166,194 acres burned\nHomeless count years used: 2007-2024 except 2021 (17 years)\n\nReturn ONLY a JSON array with one object per region, in the order given, with exactly these keys:\n\"coc_number\" (string), \"estimated_correlation\" (number, -1.0 to 1.0), \"direction\" (\"increases\" | \"decreases\" | \"no_relationship\"), \"confidence\" (\"low\" | \"medium\" | \"high\"), \"reasoning\" (one sentence).",
+ "trials": [
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 175,000-acre SCU Lightning Complex in 2020 mathematically dominates the fire data and coincided with a period of peak recent homelessness in the region, creating a strong positive statistical correlation."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires recorded within city limits during the sampled years, the fire variable has zero variance, making a correlation undefined or zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Recent large fires like the 2020 SCU Lightning Complex align statistically with the recent historical peaks in Alameda County's unhoused population."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest regional fire occurred in 2020, matching the broader recent upward trajectory in Sacramento's homelessness."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Successive massive fires from 2017 to 2020 created compounding devastation that coincided with sustained, elevated housing instability and high homeless counts during those years."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A relatively large fire in 2020 overlaps with the broader recent upward trend in homelessness, leading to a positive statistical relationship."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both early (2008) and recent (2020) massive fires happened to align with periods of elevated homeless counts, creating a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Marin's largest fire occurred in 2020, but the county's homelessness has generally stayed flat or declined since 2007, pairing a high fire year with a below-average count."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The massive 2020 CZU Complex paired with a homeless count that was lower than the county's early 2000s peaks, skewing the correlation negative."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The colossal 2020 August Complex fire occurred during a period of significantly elevated rural housing crises, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 172,000-acre SCU Complex fire in 2020 perfectly aligned with the peak of the region's recent homelessness surge."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "High fire years in 2020 and 2024 closely coincide with recent significant increases in the region's unhoused population."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The sole major fire in 2020 coincided with a homeless count roughly lower than the county's 2007 baseline, resulting in a negative statistical correlation."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2020 SQF Complex fire paired seamlessly with a recent peak in Tulare County's upward homelessness trend."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The colossal 2020 Creek Fire paired with a high homeless count, statistically overpowering the negative drag of the 2015 Rough Fire which occurred during a trough in local homelessness."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The large 2022 Mosquito Fire mathematically aligns with the county's recent upward trajectory in housing instability."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Colossal recent fires like the 2020 August Complex align strongly with a general upward trend in regional homelessness over the last decade."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.5,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The catastrophic 2017 and 2020 fires occurred years after Napa's homeless count had steeply dropped from its 2007 peak, yielding a negative mathematical correlation."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The large 2020 LNU Complex fire precisely coincides with the broader recent upward trend in the local homeless population."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Despite a temporary post-fire count drop in 2020, massive fires in 2008 and 2018 paired with above-average baseline homeless counts, yielding a net positive statistical correlation."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest recorded fire during the sampled period in 2020 coincidentally matched the region's recent upward surge in homelessness."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The enormous 2020 LNU Complex fire overlapped beautifully with a significant recent rise in Yolo County's homeless count."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The large 2020 fires occurred during a period when Humboldt's January homeless counts had slightly declined from earlier decade peaks."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The monumental 618,000-acre August Complex in 2020 statistically pairs perfectly with recent peak years in rural housing instability."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The large 2017 fires align loosely with a general recent rise in the local unhoused population."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The largest utilized fire year, the 2014 King Fire, accidentally paired with a temporary statewide trough in homelessness, driving the correlation negative."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2013 Rim Fire aligns directly with a period when the region's homeless count was lower than average, resulting in a negative statistical relationship."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.7,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Over the abbreviated 2015-2024 timeframe, colossal fires in 2020 and 2024 cleanly align with a dramatic increase in regional homelessness."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Within the 2015-2024 window, the massive 2018 Mendocino Complex fire strongly overlaps with peak post-disaster homelessness counts in the county."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "In the shorter 2015-2024 timeframe, the heavy 2020 fire acreage mathematically aligns with a general upward trend in local homeless counts."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Because zero major fire acres were recorded during the specific 2019-2024 years used for this region's count (excluding 2021), there is zero variance in the fire data, yielding no mathematical correlation."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Because massive fires occurred both in 2009 (when homelessness was relatively low) and 2020/2024 (when it was high), they mostly offset, leaving a weakly positive overall correlation."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The 2007 firestorm completely dominates the acreage variance and pairs with a homeless count that was actually lower than the county's subsequent peak years, yielding a negative correlation."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Recent large fires in 2020 and 2024 overlap with a period of significantly higher homelessness compared to the lower baseline counts of 2007."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The colossal 2007 Zaca Fire mathematically dominates the data and pairs with a year when Santa Barbara's homeless count was historically high, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 2024 Borel fire aligns perfectly with a dramatic recent surge in Kern County's unhoused population, easily producing a positive correlation."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With zero major fires recorded over the entire timespan, the fire variable variance is zero and no statistical relationship exists."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The only utilized fire occurred in 2009, perfectly overlapping with an era of higher homeless counts before Pasadena's numbers significantly declined."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2013 Mountain Fire occurred during a significant, multi-year trough in Riverside's homeless count, heavily skewing the statistical correlation downward."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A concentration of massive recent fires in 2020, 2023, and 2024 aligns tightly with the region's recent structural surge in homelessness."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.6,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The catastrophic Thomas Fire occurred late in 2017 and is paired statistically with the January 2017 count, which was a historic low for Ventura County, driving a strongly negative correlation."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires in 2009 and 2017 align with earlier years when Glendale's homeless counts were noticeably higher than their modern baseline."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The total absence of any major fires during the sampled years results in zero variance, rendering the statistical correlation undefined or zero."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": -0.5,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2016 Chimney Fire aligned with a trough period when the county's homeless count was considerably lower than its 2007 historical peak."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.55,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Because the count is in January, a same-year correlation captures long-term trends rather than causal effects; both homelessness and fire size (e.g., 2020) peaked late in the period, producing a spurious positive correlation."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "There are no major fires on record for this region, making the variance zero and the correlation undefined (effectively zero)."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "A massive spike in homelessness in recent years aligns with the largest fire occurring in 2020, leading to a strong, spuriously positive correlation."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Both homelessness and fire sizes trended upward toward the end of the 2010s and 2020, resulting in a positive correlational artifact."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.45,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Sonoma's homeless count was notably higher in the late 2000s/early 2010s and decreased by the late 2010s when the most massive fires (2017-2020) occurred, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest fire occurred in 2020, concurrent with an era of generally higher homelessness in the region."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": -0.15,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The region's most massive fire by far was in 2008, when the homeless count was somewhat lower or average compared to recent peaks, slightly skewing the correlation negative."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Homelessness slightly trended down or flat over the long term, while the only major fire happened late (2020), likely creating a weak negative relationship."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Santa Cruz saw its highest homeless counts around 2009-2013 and lower counts by 2020, matching the huge 2020 fire with a lower population and causing a negative correlation."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The enormous 2020 fire aligns with the broader statewide trend of higher recent homelessness, likely yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.55,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Homelessness grew substantially from 2007 to 2020, perfectly aligning with the fact that the 2020 fire dwarfs earlier ones."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Stockton's homeless counts surged late in the dataset, coinciding neatly with its largest fires in 2020 and 2024."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.25,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The only major fire occurred in 2020, and while counts have fluctuated, recent ones tend to be slightly higher, creating a weakly positive artifact."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The regional homeless count trended significantly upward into the 2020s, matching the occurrence of the largest fires in 2020 and 2024."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.65,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Fresno experienced a massive increase in homelessness in recent years, which statistically lines up with the colossal 2020 fire."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.45,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Rising homelessness in the early 2020s coincides with the region's largest recorded fire in the measured period (2022)."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.45,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Though fires are frequent, the absolutely massive fires in 2020 align with generally higher contemporary homeless populations, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Napa's massive 2020 fire pairs with a period of relatively high housing instability, producing a spurious positive link."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.45,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The solitary massive fire in 2020 matches an era where Solano County's homeless count had drifted higher."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The horrific fires of 2018 and 2020 heavily weight the late 2010s/2020s, exactly when counts spiked."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest fire by a small margin was in 2020, mirroring the general statewide upward drift of homelessness in recent years."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.55,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Major fires in 2018 and 2020 correspond to a time frame when Yolo County's homeless counts visibly increased."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A severe fire in 2020 coincides with a period where Humboldt's counts remained relatively high compared to the early 2010s."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.45,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest fires occurred late in the time frame (2018, 2020), synchronizing with broader regional increases in homelessness."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "With the most notable fire in 2017, it captures the onset of the later-decade surge in homeless counts."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": -0.25,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because 2021 is dropped, the largest fire in the usable dataset is 2014, when homelessness was slightly lower than recent peaks, tilting the correlation negative."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Large fires are spread across the mid-to-late 2010s, generally matching a period of steady homeless counts."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.7,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "With only 2015-2024 counts used, the absolutely massive fires in 2020 and 2024 pair exactly with the highest modern homeless counts."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Over the restricted 2015-2024 timeframe, massive fires in 2018 and 2020 generally align with periods of elevated post-disaster homelessness."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Using only 2015-2024, the major 2020 fire sits in the middle of a timeframe with creeping regional homelessness."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Because only 2019-2024 counts are used and 2021 is skipped, all included years have zero major fire acres recorded, making correlation undefined/zero."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.15,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Los Angeles has steadily increasing homelessness, but massive fires occurred both early (2009) and late (2020), largely canceling out into a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "San Diego's most massive fire was in 2007, when counts were moderately high, but counts rose higher recently with fewer fires, driving a negative artifact."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.35,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both 2020 and 2024 saw significant fires precisely when Orange County's homeless population had grown notably higher than in 2007."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.45,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Santa Barbara had its biggest fires early (2007, 2009) when its homeless counts were historically higher, establishing a positive correlation."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.55,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "A recent spike in Kern County homelessness perfectly aligns with the huge 2024 fire, ensuring a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires on record, the correlation is statistically undefined and practically zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The only recorded fire in the analyzed timeframe was in 2009, an era of generally lower homelessness compared to today."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": -0.25,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Riverside's homeless count peaked late in the period, but its worst fires were mid-period (2013) or early, leaning the correlation slightly negative."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.55,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "San Bernardino's homeless count has surged recently, temporally matching massive back-to-back fire years in 2020 and 2023."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The colossal 2017 Thomas Fire acts as an outlier during a period where counts were generally average, providing a weak positive lever."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The largest recorded fire was in 2009, contrasting with long-term trends of growing housing pressure, yielding a likely negative relationship."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Imperial County has zero variance in fire acreage (no major fires), making the correlation strictly zero."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": -0.15,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The singular large fire in 2016 occurred before the most recent rises in the count, potentially resulting in a slightly negative or flat correlation."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Both wildfire severity, culminating in the 2020 SCU Lightning Complex, and homelessness share a multi-year secular upward trend in this region, yielding a positive correlation despite the January count preceding the summer fires."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With zero major wildfires recorded during the analysis years, the variance in acres burned is zero, making any statistical correlation mathematically undefined or zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Alameda County experienced a massive increase in homelessness over the last decade, which aligns secularly with its peak fire year of 2020, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sacramento's homelessness has surged in recent years, and the pairing of this upward trend with the region's largest fire in 2020 creates a positive statistical relationship."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Sonoma County's homeless counts peaked around 2011 when fires were absent, whereas the catastrophic fires of 2017-2020 coincided with lower, stabilized counts, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A gradual secular rise in homelessness pairs with the region's late-period fires in 2020 to generate a weakly positive correlation."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The region's largest fire occurred early in the timeframe (260,000 acres in 2008) when homelessness was relatively lower, mildly inversely aligning the variables."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Marin's relatively stable homeless counts mean the single 2020 fire year might only slightly pull the correlation positive if the 2020 count was marginally higher."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Santa Cruz saw its highest homeless counts in the late 2000s and early 2010s before dropping, meaning the massive 2020 CZU Complex fire pairs with a lower recent count."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The colossal 192,000-acre August Complex fire in 2020 aligns temporally with rising rural homelessness during that period, likely driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Stanislaus County's homelessness grew substantially leading up to 2020, meaning the massive 2020 SCU Complex fire pairs with a near-peak count."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Both fires and homeless counts reached their peaks late in the time series (2020 and 2024), resulting in a strong positive correlation due to concurrent trends."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "San Mateo's homeless count has gradually declined or stabilized since 2007, so the 2020 fire peak likely pairs with a relatively lower count, yielding a negative correlation."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive fires of 2020 and 2024 correspond with much higher recent homeless counts in the region, driving a robust positive statistical relationship."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Fresno's homelessness skyrocketed in recent years, temporally aligning with the catastrophic 409,000-acre Creek Fire in 2020 to produce a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Placer County's highest homeless counts have occurred recently, pairing perfectly with the massive 63,000-acre Mosquito Fire in 2022 to drive a positive correlation."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Shasta's massive, escalating megafires in 2018 and 2020 parallel a steady secular increase in homelessness, generating a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.6,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Napa's homeless population has trended downward since 2007, so the severe wildfires of 2017 and 2020 pair chronologically with historically low counts."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Homelessness in Solano County has grown recently, meaning the 43,000-acre fire in 2020 pairs with a relatively high count, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Displacement from the catastrophic 2018 Camp Fire caused the homeless count to spike in 2019\u2014a zero-fire year\u2014paradoxically driving a negative same-year correlation because the cause and effect are misaligned by the calendar year."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A gradual recent rise in homelessness aligns with slightly higher fire acreage in 2020, creating a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2018 and 2020 wildfires coincide with higher recent homeless counts in Yolo County, generating a positive correlation."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Humboldt's largest recent fires (2020, 2022) align with a general stabilization and slight upward trend in homelessness, pulling the correlation slightly positive."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive megafires of 2018 and 2020 parallel modest recent increases in rural homelessness in this region, resulting in a positive correlation."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A peak fire year in 2017 pairs with an increasing secular trend in homelessness, though the small size of the fires keeps the correlation weak."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "High fire years like 2014 and 2022 generally align with an upward trend in regional homelessness, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The region's most massive fire (the 258,000-acre Rim Fire in 2013) occurred before the more recent surges in homelessness, creating a negative statistical alignment."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "In the limited 2015-2024 timeframe, Tehama's massive 2020 and 2024 fires align precisely with the region's recent surges in homelessness."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "During the 2015-2024 window, the catastrophic 2015 and 2018 fires pair with the relatively higher regional homeless counts surrounding those years."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2020 peak fire year aligns with higher recent homeless counts in the 2015-2024 dataset, pushing the correlation positive."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Because the specific years analyzed (2019-2024, excluding 2021) contain zero major fires, the variance is zero and the correlation is undefined."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "LA's highest fire year (2009) occurred when homeless counts were much lower than the massive surges of the 2020s, mildly inversing the correlation."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "San Diego's largest fire (335,000 acres in 2007) pairs with an early period, while recent years have higher homeless counts but very few major fires."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Late-period fires in 2020 and 2024 coincide with substantially higher homeless counts than in the 2000s, generating a positive correlation."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The catastrophic Zaca Fire in 2007 paired with high early homeless counts (before methodology changes lowered them), driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Kern County's homelessness has grown significantly in recent years, pairing with the massive 94,000-acre fire in 2024 to create a positive correlation."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Without any major wildfires recorded between 2000 and 2025, the variable variance is zero, resulting in no statistical relationship."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Pasadena's homeless counts were highest early in the timeframe, which aligns with their only major fire in 2009, creating a positive correlation."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both wildfire acreage and homeless populations have shared a general upward secular trend in recent years, generating a positive statistical relationship."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "High fire years in 2020, 2023, and 2024 coincide with recent surges in homelessness, reinforcing a positive correlation despite the chronological mismatch."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 238,000-acre Thomas Fire in 2017 occurred during a period of relatively low and stable homeless counts, mildly inverting the correlation."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Glendale's declining homeless population means the early 2009 fire pairs with historically higher counts, leading to a weakly positive correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major wildfires recorded, the acreage variable remains perfectly constant at zero, making any correlation mathematically undefined."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because the county's homeless counts have generally trended downward since 2007, recent large fires like the 2016 Chimney Fire pair with relatively lower counts."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Although the January count misses the same-year fire effect, major fires in 2007 and 2020 coincidentally align with peaks in the region's overall rising homelessness trend, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major wildfires on record for this region, the variance in acres burned is zero, making any statistical correlation exactly zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive secular increase in Oakland's homelessness means the large 2020 fire pairs with a very high baseline count, creating a positive correlation despite the chronological mismatch."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Fires only occurred in later years when Sacramento's homelessness had already surged due to housing costs, resulting in a positive correlation from shared time trends."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The January count means displacement from massive fall fires (like the 2017 Tubbs fire) spikes the next year's count; pairing these spikes with subsequent low-fire years creates a strong negative correlation."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A slight positive correlation arises incidentally because the recent 2020 fire coincides with the region's broader trend of increasing homelessness."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "With homelessness relatively stable or slightly declining over the decade, the lagged causal effect of massive fires pairing with low-fire subsequent years drives a weak negative correlation."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Homelessness in Marin has been relatively stable, so a single moderate fire year in 2020 paired with an average pre-fire Jan count does not create a strong directional correlation."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because homelessness was higher in earlier years and comparatively moderate during the massive 2020 CZU fire, the same-year pairing yields a negative correlation."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Displacement spikes the January count in the year following a major fire, which often has zero acres burned, mechanically producing a negative same-year correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2020 SCU complex fire aligns perfectly with the peak of the region's multi-year homelessness surge, overriding the lag effect to produce a positive correlation."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Because the largest fires occurred during recent years when baseline homelessness had independently doubled, the spurious shared time trend creates a positive correlation."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "A single fire event in 2020 paired with a relatively average pre-fire January homeless count results in no meaningful statistical relationship."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Recent massive fires coincide perfectly with the broader macroeconomic spike in regional homelessness, generating a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The gigantic 2020 Creek Fire happened in a year when pre-fire homelessness was already at a secular peak, driving a positive incidental correlation."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The large 2022 Mosquito fire aligns with recent higher baseline homelessness, pushing the correlation positive."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Frequent, massive fires throughout the decade blur the lagged effect, while a general upward trend in both variables yields a mild positive correlation."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.5,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Napa's homeless count actually declined over the decade while massive fires struck from 2017 to 2020, mechanically guaranteeing a strong negative correlation."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Homelessness has been mostly flat, meaning the single 2020 fire year adds only a very weak positive bump."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The 2018 Camp Fire caused a massive homelessness spike in the 2019 count, but pairing that 2019 spike with zero 2019 fires creates a distinct negative correlation."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The modest 2020 fire coincides with the region's broader upward trend in homelessness, leading to a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The two largest fires occurred during recent years when homelessness was independently surging, creating a positive correlation."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Without a strong secular trend in homelessness, the lagged effect of fire displacement pairing with subsequent low-fire years tips the correlation slightly negative."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The enormous 2020 August Complex fire dominates the data during a period of higher homelessness, ensuring a positive correlation."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The single notable fire in 2017 provides only a weak positive alignment with the broader rising trend in unhoused populations."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The largest in-range fire occurred in 2014 when homelessness was lower, creating a slight negative correlation overall."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2013 Rim Fire occurred when the region's homelessness was lower than in recent years, pushing the relationship negative."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Over a short 9-year span, the massive fires of 2020 and 2024 perfectly coincide with peak years of homelessness, driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because the severe displacement from the 2015 and 2018 fires appeared in subsequent January counts, the same-year pairing creates a negative correlation."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With extremely low baseline homeless counts in these rural counties, fluctuations are mostly noise, resulting in near-zero correlation."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Since there were zero major fire acres burned during the specific years used for the homeless counts, the correlation is exactly zero."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "While the 2009 Station Fire occurred during lower homelessness, the massive 2020 Bobcat fire pairs with peak homelessness, yielding a mild positive correlation from shared trends."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The enormous 2007 fire season aligns precisely with the historical peak of San Diego's homeless counts, driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Recent fires in 2020 and 2024 coincided with a period of much higher homelessness in the county, resulting in a positive correlation."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because the largest fires occurred in 2007 and 2009 when homelessness was slightly higher, but 2017 also had huge fires with lower counts, the overall trend leans slightly negative due to lag."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The large 2024 fire aligns with a recent severe spike in local homelessness, pulling the overall correlation into positive territory."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major wildfires within this fully urban region, the variance in acres burned is zero, making the correlation zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The only recorded fire year (2009) occurred early in the period when Pasadena's homeless counts were historically higher, generating a positive correlation."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The largest fire year during the count period was 2013, which hit during a distinct multi-year trough in Riverside's homelessness, creating a negative correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "High fire years occurred both during the region's mid-2010s homelessness trough and its recent peak, canceling each other out for a near-zero or weak positive correlation."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2017 Thomas Fire displaced many, but because the count was taken pre-fire in January, the displacement spike appears in 2018 (a low-fire year), driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Glendale's homelessness steadily declined over this period, so the fires occurring in earlier years (2009, 2017) match higher counts, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "As a desert region with no major wildfires on record for the timeframe, the lack of fire variance mathematically ensures a zero correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Because any displacement from the major 2016 fire affected the 2017 count, pairing the 2016 pre-fire count with the fire acres produces a weak negative correlation."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 2020 SCU Lightning Complex fire coincides perfectly with a period of significantly elevated homelessness in the region, driving a positive spurious correlation through shared time trends."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With exactly zero major wildfires reported within the CoC boundary during the sampled years, the fire variance is zero, making any correlation mathematically undefined or functionally zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Homelessness trended sharply upward by 2020, which coincides with the region's only massive recent fire (SCU Complex), resulting in a strong positive time-confounded correlation."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Both homelessness and the few recorded fires (2017, 2020) occurred in the latter half of the time series, creating a strong positive spurious correlation."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Homelessness peaked in the late 2000s/early 2010s when there were no fires, while the massive 2017-2020 fires occurred in years where the baseline January counts were significantly lower, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Fires are relatively small and rare in this urban region, yielding very little variance to correlate with the overarching time trends in homelessness."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homeless counts were stable or slightly lower in recent years compared to early years, so the massive 2016 and 2020 fires pair with lower counts, yielding a slightly negative relationship."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "A single major fire in 2020 during a period of relatively stable and low homelessness produces practically no statistical relationship."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homelessness was highest in the 2000s and early 2010s, meaning the massive 2020 CZU Lightning Complex fire pairs with a lower January count, creating a negative correlation."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Recent massive fires (2018, 2020) occurred during a period where homelessness was generally lower than in earlier years, yielding a negative correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 2020 SCU Complex fire occurred during a period of rising homelessness in the Central Valley, driving a positive spurious correlation."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The coincidence of the 2020 and 2024 fires with a period of rapidly increasing homelessness creates a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Homelessness has slightly declined or remained stable over the period, so the isolated 2020 CZU fire yields effectively no correlation."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Huge mega-fires in 2020 and 2021 align with an upward time-trend in homelessness, generating a positive correlation."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The catastrophic 400,000+ acre Creek Fire in 2020 occurred during a year with high baseline homelessness, pulling the correlation strongly positive despite a lag in actual causal effects."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2022 Mosquito Fire occurred concurrently with a peak in recent homeless counts, creating a positive time-series correlation."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The region's catastrophic continuous fires (2018 Carr, 2020, 2021) align with a secular trend of elevated and increasing homelessness, producing a positive correlation."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Large fires in 2017 and 2020 pair with January counts that were relatively stable or lower than historical peaks, resulting in a weak negative correlation."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2020 LNU Lightning Complex fire coincides with a steady upward trend in the region's homelessness, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": -0.5,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Because displacement hits the year AFTER a fire, the massive 2018 Camp Fire pairs with a normal count, while the resulting homelessness spike in 2019 pairs with 0 fires, severely artificially depressing the same-year correlation into negative territory."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Minor fires with very little variance do not substantially align with the region's homelessness trends, creating a near-zero correlation."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2018 and 2020 fires occurred during a period of growing homelessness, resulting in a positive correlation."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Large recent fires in 2020 and 2022 pair with fairly stable long-term homeless counts, resulting in a weak or zero correlation."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Massive recent fires in 2020 and 2021 dominate the variance and loosely coincide with recent systemic pressures, likely creating a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Minor acreage burned overall yields little statistical leverage against homelessness trends, resulting in a near-zero correlation."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Because the massive 2021 Caldor Fire is omitted from the homelessness dataset, the remaining fires have little alignment with broader trends."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Large fires like the 2013 Rim Fire occurred when homelessness was relatively low, potentially creating a negative or very weak correlation."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "High acreage burned in recent years (2020, 2024) within the truncated 9-year dataset aligns with an upward trend in homelessness, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Because displacement spikes the homeless count the year after the fire (e.g., 2016 and 2019), the years of massive fires (2015, 2018) pair with lower pre-fire baselines, driving the same-year correlation deeply negative."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Large fires in 2020 and 2021 within a highly fluctuating short time series likely result in scattered data with no strong linear relationship."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With only a 5-year time series missing 2021 and barely any major fire acreage, the statistical relationship is practically zero."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "While homelessness skyrocketed recently, the mismatch between the massive 2009 Station Fire (low homelessness era) and 2020 Bobcat Fire tempers the positive time-series correlation."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The catastrophic 2007 Witch Creek Fire coincides perfectly with the region's highest historically recorded homeless count, driving a very strong positive correlation."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Homelessness and fires both historically peaked in the late 2000s compared to the 2010s, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 2007 Zaca Fire cleanly aligns with the highest January homeless counts in the region's time series, resulting in a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Increasing fire sizes in the 2020s roughly align with the broader statewide increase in homelessness, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With zero major fires on record, the correlation is mathematically undefined and essentially zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Only one very small fire in 2009 over the sampled years means there is functionally no variance to correlate with homelessness."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The region's largest recorded fires occurred in the mid-2000s and 2013, completely missing the recent surge in homelessness, yielding a negative correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Recent massive fires in 2020, 2023, and 2024 coincide perfectly with the region's recent steep surge in homelessness, driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The massive 238,000-acre Thomas Fire occurred in December 2017, meaning it pairs with the pre-fire January 2017 count; because earlier years had higher baseline counts, this lag forces a negative same-year correlation."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Negligible fire history yields an effective zero correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Zero major fires on record mathematically guarantees no statistical relationship."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The primary major fire was in 2016 during a period of relatively stable homelessness, yielding no significant linear correlation."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 2020 fire perfectly aligns with the region's recent era of elevated homelessness, dominating the variance and driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major wildfires recorded in the window, there is zero variance in the fire data to correlate with the homeless count."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The significant 2020 fire coincides with heavily elevated recent homeless counts, yielding a solid positive correlation driven by secular trends."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Fires occurred only recently (2017, 2020), matching a period of rapidly rising homelessness in the Sacramento area."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because counts happen in January, the massive late-2017 Tubbs fire aligns with a baseline pre-fire count, while post-crisis years often had zero fire, resulting in a misaligned negative or weak relationship."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Fires in 2013 and 2020 align with a general upward trend in regional homelessness, creating a positive correlation."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2008 fire pairs with an early peak in homelessness, but later counts decreased or stayed flat despite huge 2016 and 2020 fires, likely yielding a negative correlation."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The only major fire (2020) aligns with a period of slightly elevated homeless counts, giving a mild positive correlation."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Homelessness was noticeably higher early in the period (2007) when fires were small, and lower in 2020 despite the massive CZU Lightning Complex fire, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A colossal 2020 fire aligns with an upward trend in recent homeless counts, overcoming the noise of earlier moderate fires."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "A single massive fire in 2020 perfectly aligns with a dramatic recent surge in homelessness in this region, driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Large fires in 2020 and 2024 align with heavily increased recent homeless counts, creating a positive trend."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The sole major fire in 2020 pairs with a slightly elevated count, though overall variance is low, yielding a weak positive."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Massive fires in 2020 and 2024 align with a period of significantly higher homelessness compared to the late 2000s, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The historic 2020 Creek Fire and massive 2024 fires align strongly with a severe recent escalation in the region's homelessness."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2022 Mosquito Fire occurred during a period of heavily elevated homelessness, creating a positive correlation."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Massive fires occurred throughout the entire window (2012, 2018, 2020), smoothing the correlation with any specific recent upward count trend to yield a weak positive."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Because counts are in January, the 2017 and 2020 fires pair with pre-crisis lower counts, while post-fire spikes occur in zero-fire follow-up years, generating a negative correlation."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The major 2020 LNU fire occurred during a time of generally higher homelessness compared to earlier years, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "While the catastrophic late-2018 Camp Fire pairs with a lower pre-fire January count, the 2020 and 2024 fires align with high post-crisis counts, yielding a weak positive overall correlation."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Small fires in 2018 and 2020 loosely align with a mild upward trend in homelessness, giving a weak positive."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Large fires in 2018 and 2020 coincide with a significant recent rise in homelessness, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homelessness was exceptionally high earlier in the 2010s when fires were smaller, and has dropped slightly recently despite large 2020 and 2022 fires, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The colossal 2020 August Complex fire occurred late in the period when rural homelessness likely trended slightly up, giving a positive correlation."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The largest fire in the window (2017) occurred before the most severe recent spikes in homelessness, leading to a weak or negative correlation."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "With 2021 excluded, the largest fire (2014) pairs with a lower earlier count, while counts rose later when fires were smaller, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2013 Rim Fire aligns with a period of relatively lower homelessness compared to recent years, producing a negative correlation."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Using only the 2015-2024 window, the colossal fires in 2020 and 2024 perfectly align with the recent peaks in homelessness, yielding a strong positive."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Because counts are in January, the massive late-season 2015 and 2018 fires pair with lower pre-crisis counts, while post-displacement count years have zero or low fire, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires in 2015 and 2020 do not cleanly match the variance in this region's small homeless population over the 2015-2024 window, yielding a weak relationship."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "For the used count years (2019-2024, excluding 2021), exactly zero major acres burned, rendering the correlation undefined or zero."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The massive 2009 fire aligns with an early low count, while record-high recent counts (2022-2024) pair with near-zero fires, overpowering the 2020 alignment and pushing the correlation negative."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The gigantic 2007 fire perfectly aligns with a historic peak in the 2007 homeless count before it temporarily dropped, driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Fires in 2007, 2020, and 2024 align loosely with both early and recent elevated homeless counts, giving a moderate positive."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.05,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The massive 2007 fire aligns with an early peak in counts, offsetting the timing mismatch of the late-2017 fire and keeping the correlation near zero."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The huge 2024 Borel Fire pairs with recent highly elevated homeless counts, pulling the correlation slightly positive despite a large 2011 fire during lower counts."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record produces an undefined or zero correlation."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The only mapped fire (2009) occurs early, while counts increased later, creating a slight negative."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Major recent fires (2020, 2022) align directly with a heavily escalated recent homeless population, producing a solid positive correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Huge fires in 2020, 2023, and 2024 directly coincide with a massive recent explosion in homelessness, driving a strong positive."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The same-year pairing aligns Ventura's massive late-2017 Thomas Fire with its January 2017 homeless count, which was at a historic low, driving a strong negative correlation despite subsequent increases."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": -0.05,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Fires in 2009 and 2017 do not cleanly align with recent peak counts, resulting in a weak or slightly negative correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record results in an undefined or zero correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The largest fire in 2016 aligns with an average count, while higher recent counts pair with much smaller fires, producing a slight negative."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.55,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both homelessness and fire severity trended upward over the study period, creating a spurious positive correlation despite the January count preceding the late-year fires."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major wildfires occurred during the recorded years, making the correlation mathematically zero or undefined."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The peak fire year (2020) coincided with the late-period surge in homelessness, creating a coincidental positive correlation."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A late-period increase in both homeless counts and fire occurrences drives a positive coincidental relationship."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homelessness trended downward in this region while major fires peaked in later years, causing a negative correlation."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Slightly elevated recent fires align loosely with general upward homelessness trends, yielding a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.05,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Massive fires in 2008 and 2020 paired with a relatively flat long-term homelessness trend wash out to near-zero correlation."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The region's only major fire occurred in 2020, a year when the homeless count was significantly lower than in the early 2000s."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homelessness slightly declined over the period, meaning the massive 2020 CZU fire pairs with a lower count than early zero-fire years."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2020 August Complex fire aligns with the region's recent increases in homelessness, driving a positive trend."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "A huge late-period spike in homelessness neatly aligns with the massive 2020 fires, ensuring a strong spurious positive correlation."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both fire severity and homeless counts are heavily concentrated in recent years, creating a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homeless counts have trended downward, meaning the 2020 fire year is paired with a lower count than the early baseline years."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Recent years feature both the largest fires and the highest homeless counts, linking them positively."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The massive 2020 Creek Fire coincides perfectly with a late-period surge in the regional homeless count."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Modest long-term growth in both variables yields a weakly positive coincidental correlation."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A concentration of extreme megafires in recent years aligns with statewide trends of rising homelessness."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Homelessness remained mostly flat or slightly declined while fires surged recently, introducing a slight negative tilt."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2020 LNU Complex fire coincides with an era of elevated homeless counts, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive displacement from the late-2018 Camp Fire spiked the 2019 count, which pairs with zero fires, severely dampening the same-year correlation."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2020 fire year aligns with recently elevated homeless counts, leading to a positive correlation."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both the homeless counts and major fires peaked heavily in the 2018-2020 window."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Mild parallel upward trends in both recent fires and homelessness produce a moderately positive correlation."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The staggering 2020 August Complex fire perfectly aligns with recent modest increases in rural homeless counts."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A single major fire year in 2017 loosely aligns with the middle of an upward homelessness trend."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires are spread out and homeless counts are steady, leading to a very weak positive relationship."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "The largest fire occurred in 2013 before the most recent homeless surges, creating a slight negative misalignment."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.7,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Within the short 2015-2024 window, the massive 2020 and 2024 fires perfectly align with recent spikes in homelessness."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The extreme 2015 and 2018 fire years closely track with post-disaster elevations in the local homeless count."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Fires concentrated in 2018 and 2020 correspond loosely with recent general increases in counts."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "None of the recorded major fires occurred during the specific years used for this region's correlation, resulting in mathematically zero correlation."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A massive 2009 fire paired with a low early count offsets the 2020 fire's alignment with high recent counts, flattening the correlation."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The region's most catastrophic fire occurred in 2007 when counts were moderate, while recent zero-fire years had higher counts."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both fires and homeless counts followed a roughly U-shaped trajectory over the study period, generating a positive correlation."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Massive early fires in 2007/2009 pair with a generally flat homeless trend, washing out any significant correlation."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A large 2024 fire coincides with the recent peak in homelessness, generating a moderate positive relationship."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires on record in this jurisdiction, the correlation is mathematically undefined or zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The only fire occurred in 2009, which pairs with a higher historical homeless count before recent declines."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Relatively steady homeless trends paired with spread-out fires yield an essentially flat, very weakly positive correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "A massive late-period surge in homelessness coincides perfectly with the severe 2020-2024 fire years."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The massive 2017 Thomas Fire occurred in December, pairing huge acreage with a temporally preceding, unusually low January 2017 homeless count."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The early 2009 fire pairs with historically higher homeless counts before the region's numbers trended downward."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "No major fires on record for this region during the timeframe result in a zero correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Stable homeless counts with an isolated 2016 fire yield a nearly flat, mildly positive correlation."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Since the January homeless count precedes the late-summer fire season, same-year fires cannot causally affect the count; however, because both homelessness and fire severity in Santa Clara County trended upward over this period (peaking in 2020), they share a spurious positive correlation."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires recorded in this period, the variance in acres burned is zero, making the correlation mathematically undefined or practically zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Alameda County's homeless counts surged in the late 2010s and early 2020s, aligning coincidentally with its largest recent fire in 2020 to generate a positive correlation despite the January count occurring before the fire season."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Sacramento's most significant fire in 2020 coincided with a period of rapidly rising homelessness, yielding a modest positive correlation through aligned secular trends rather than same-year causation."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because Sonoma's homeless counts were higher in the late 2000s and lower during the massive fire years of 2017-2020, and because January counts precede same-year fires anyway, the temporal misalignment and opposing trends result in a negative correlation."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "With only relatively small fires in 2013 and 2020 and slightly increasing homeless counts, Contra Costa County would show only a very weak, spuriously positive correlation."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Monterey experienced massive fires in both early (2008) and late (2020) years, washing out any trend alignment with its relatively stable homeless population and leaving a near-zero correlation."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Marin's homelessness trended slightly downward over this period, so a large fire appearing late in 2020 pairs with a relatively lower count, yielding a negative correlation."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Santa Cruz saw its highest homeless counts in the early 2010s rather than 2020, meaning the massive 2020 fire pairs with a lower count, leading to a weak or negative correlation."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Since Mendocino's homeless population was generally higher in the early years and lower in recent years while major fires struck recently, the opposing trends create a negative correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Stanislaus County's homeless count rose sharply by 2020, perfectly coinciding with its most catastrophic fire year, driving a strong positive correlation due to aligned trends."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "San Joaquin County's homeless population grew significantly toward the end of the period, aligning with its largest fires in 2020 and 2024 for a positive correlation."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "San Mateo's homeless count has generally trended downward or remained stable, so a major fire late in the period (2020) paired with a January count creates a weak or negative correlation."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Tulare and Kings counties saw their largest fires late in the period (2017, 2020) which broadly aligns with regional increases in homelessness, generating a positive correlation."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "Fresno had a massive fire in 2015 when counts were lower, and another in 2020 when counts were higher, muddying the secular trends and likely resulting in a near-zero correlation."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Placer County's homeless count has grown in recent years, and with a major fire in 2022, the parallel upward trends create a spurious positive correlation."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "With massive, recurring wildfires throughout the entire period and relatively stable or slowly increasing homeless counts across this vast rural region, the correlation is likely weak and noisy."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Napa's homeless count has remained relatively flat or slightly declined, so massive recent fires in 2017 and 2020 pair with lower or average counts, likely yielding a negative correlation."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Solano County's homeless population increased recently, and its largest fire occurred in 2020, aligning the peaks to form a positive correlation."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Because the massive November 2018 Camp Fire would only affect the 2019 January count (a year with zero fires), the same-year pairing misaligns the fire with pre-fire counts, likely yielding a weak or negative correlation."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Merced's only substantial recent fire occurred in 2020 during a period of higher homelessness, producing a positive correlation through shared secular increases."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Yolo County experienced a notable increase in homelessness recently, and with its largest fires occurring in 2018 and 2020, the parallel upward trends drive a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Humboldt County's homeless counts have been relatively stable or slightly declining, meaning the large recent fires pair with average or lower counts to produce a weak or negative correlation."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "These rural counties have very small homeless populations, so massive spikes in fire acreage in 2008 and 2020 likely show little to no meaningful statistical relationship with the flat counts."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "With only a moderate fire in 2017 amidst broadly increasing recent homeless counts, the relationship is likely weak but slightly positive due to secular trends."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "Because El Dorado's largest fire in the dataset occurred in 2014 when homelessness was relatively lower, while recent higher-count years had smaller fires, the correlation is likely negative."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "low",
+    "reasoning": "This multi-county region saw its most massive fire in 2013 when homelessness was generally lower, suggesting a weak or negative correlation."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Over the limited 2015-2024 timeframe, Tehama's homelessness has generally increased, aligning spuriously with the massive late-period fires in 2020 and 2024 to produce a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Although the January count precedes same-year fires, Lake County's severe fire years from 2015 to 2020 broadly coincide with the period of increasing counts, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "These sparsely populated counties have very low homeless counts, making any correlation with the large 2015 and 2020 fires statistically noisy and weak."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Because there are no major fires listed during the specific subset of years used for this region (2019-2024 except 2021), the variance is zero and there is no statistical relationship."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Although same-year causation is impossible due to the January count timing, LA's overall upward trend in homelessness loosely aligns with large recent fires like 2020 and 2024 to yield a positive correlation."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2007 fires align perfectly with San Diego's historically high homeless counts from that same early period, anchoring a strong positive correlation despite the lack of same-year causal ordering."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Orange County's increasing homeless counts in recent years loosely align with late-period fire activity in 2020 and 2024, creating a positive correlation through shared upward trends."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Santa Barbara had massive fires early in the period (2007, 2009) when homeless counts were likely higher, creating a positive correlation since both variables have generally decreased or stabilized since."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Kern County's homeless count has risen sharply in recent years, which broadly aligns with large fire years like 2024 to create a positive correlation."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Because there were no major fires within this region's boundary over the period, there is zero variance in acres burned, meaning no relationship."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Pasadena's only listed fire occurred early in the period (2009) when its homeless count was significantly higher than in recent years, driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Riverside's general increase in homelessness over the past decade coincidentally aligns with several large recent fire years, producing a spurious positive correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "San Bernardino experienced significant recent increases in its homeless counts which spuriously align with several massive late-period fires, driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Ventura's massive 2017 Thomas Fire occurred during a period of relatively stable homeless counts, resulting in a weak or non-existent statistical relationship."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Glendale's largest fire happened in 2009 during a period of much higher homelessness, and both have since decreased, resulting in a positive correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires recorded in the period, the correlation is mathematically undefined, reflecting no relationship."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "low",
+    "reasoning": "SLO's most significant fire within the analyzed years was in 2016, which does not strongly align with any major extremes in its relatively fluctuating homeless counts, yielding a weak relationship."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The enormous 2020 SCU Lightning Complex fire perfectly coincides with the peak of the region's recent homelessness crisis, driving a strong positive correlation purely through aligned macro-trends."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With zero major wildfires recorded within the CoC boundary during the study period, the correlation is mathematically undefined or zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The region's only significant recent fire activity occurred in 2020, aligning perfectly with a severe peak in the local homeless count."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The minor but notable 2020 fire aligns chronologically with a massive recent surge in Sacramento's homeless population."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Homelessness in Sonoma peaked around 2011 when fires were absent, while the devastating 2017-2020 fires pair with lower pre-fire January counts, mathematically ensuring a negative statistical correlation despite actual housing destruction."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Peak homelessness in 2020 perfectly overlaps with the rare occurrence of notable wildfire in the county, producing a positive statistical link."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Major fire years intermittently align with slight fluctuations in an otherwise stable unhoused population, yielding a weak positive relationship."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The rare appearance of significant wildfire in 2020 coincides with a period of elevated regional homelessness."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The local homeless count peaked exactly during the major fire years of 2009 and 2020, resulting in a strong, albeit coincident, positive correlation."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A massive spike in fire acreage in 2020 coincides with a general recent increase in unhoused populations, anchoring a positive relationship."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Both the homeless counts and burned acreage hit their low points in the early 2010s and peaked massively around 2020, creating a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Homeless counts have trended upward over the last decade, and the largest fire occurred in 2020, producing a positive coincident correlation."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The singular major fire event in 2020 aligns with rising regional housing instability, mechanically producing a positive correlation."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Escalating recent homeless counts align with the massive 2020 fire season, strongly driving the correlation positive."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The catastrophic Creek Fire in 2020 aligns with a sharp rise in Fresno's homeless count, pushing the statistical relationship into the positive."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Recent major fires like the 2022 Mosquito Fire occurred during years of elevated homelessness, yielding a mild positive correlation."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Frequent, massive fire years and a generally worsening housing crisis over the study period create a coincident moderate positive correlation."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Napa's homeless counts were historically higher in the late 2000s when fires were mostly absent, meaning the devastating 2017-2020 fires pair with comparatively lower pre-fire counts and force a negative correlation."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The 2020 LNU Complex fire coincides with contemporary highs in local homelessness, creating a positive coincident correlation."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The catastrophic late-2018 Camp Fire pairs chronologically with a baseline pre-fire January homeless count, while subsequent post-fire displacement years saw minimal fires, statistically driving an artificial negative correlation."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "A slight positive correlation emerges solely because the region's largest recent fire in 2020 aligned with an era of elevated homelessness."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Significant recent spikes in Yolo County's unhoused population overlap with its largest fires in 2018 and 2020."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The worsening of the local housing crisis over the past decade coincidentally overlaps with more severe recent fire seasons."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The unimaginable scale of the 2020 August Complex fire occurred during a period of increased rural homelessness, anchoring a positive relationship."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Moderate fire activity and fluctuating homeless counts produce a very weak positive relationship mostly tied to broader California trends."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "With the massive 2021 Caldor Fire excluded from the count years, the remaining fire history has little statistical alignment with homelessness trends."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The enormous 2013 Rim Fire and 2018 fires roughly match broad periods of increasing rural displacement."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Restricted to 2015-2024, the massive 2020 and 2024 fires pair with historically high contemporary homeless counts, ensuring a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Because the January count precedes late-season fires, massive fire years (2015, 2018) pair with baseline pre-fire counts, while subsequent high-homelessness years pair with low-fire years, ironically creating a negative same-year correlation."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Within the restricted 2015-2024 timeframe, both housing costs and fire severity peaked simultaneously around 2020."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Because all major wildfires in this region occurred outside the available 2019-2024 homeless count years, the paired fire variable is essentially constant at zero, yielding no statistical relationship."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "LA experienced concurrent waves of severe wildfires and peak homelessness during 2007-2009 and again around 2018-2020, driving a strong positive correlation driven by aligned macro-trends."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The enormous 2007 wildfires coincided with historically high contemporary homeless counts, heavily anchoring a positive overall correlation."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Periods of significant fire activity in 2007-2008 and the early 2020s roughly match the region's peaks in documented homelessness, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "The catastrophic 2007 Zaca Fire perfectly aligns with the region's historically highest early homeless counts, strongly driving a positive correlation."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The lack of consistent temporal alignment between peak fire years like 2011 and peak homeless counts creates a very weak or negligible positive correlation."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "There were no major wildfires in this highly urbanized region, making any statistical correlation zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The only significant fire occurred in 2009, which also coincided with historically high homeless counts following the Great Recession, artificially generating a positive correlation."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Riverside's homeless counts peaked during the late 2000s when same-year fire acreage was minimal, while its largest recent fire in 2013 paired with lower counts, leaning the correlation negative."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Both wildfire acreage and homelessness were high around 2007, dropped in the early 2010s, and rose again recently, leading to a solid positive correlation."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The massive Thomas Fire occurred in late 2017, meaning it paired with 2017's historically low pre-fire homeless count, leading to a negative same-year correlation due to temporal mismatch."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The region's largest fire occurred in 2009, aligning with recession-era peaks in homelessness and driving a positive coincident correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "The absence of major wildfires in this region over the relevant timeframe mathematically results in no correlation."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The region's highest homeless counts occurred in the late 2000s when fire acreage was minimal, while its largest fire in 2016 met with lower baseline counts, forcing a negative correlation."
+   }
+  ],
+  [
+   {
+    "coc_number": "CA-500",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "While fires destroy housing and increase displacement, the January count precedes same-year summer fires; thus, the strong positive correlation is statistically driven by shared upward secular trends culminating in 2020."
+   },
+   {
+    "coc_number": "CA-501",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Without any major fires to destroy housing or cause displacement during the counted years, there is no variance in the fire data, making the statistical correlation mathematically zero."
+   },
+   {
+    "coc_number": "CA-502",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Since the January count precludes same-year causation, the positive correlation is an artifact of homelessness trending upwards alongside the largest fire occurring in 2020."
+   },
+   {
+    "coc_number": "CA-503",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Though fires severely impact housing stability, the concurrent positive correlation is spuriously driven by surging recent homelessness aligning with the only major fires in 2017 and 2020."
+   },
+   {
+    "coc_number": "CA-504",
+    "estimated_correlation": -0.5,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "Despite the massive destruction of housing in 2017-2020, the January counts preceded these fires, and since homelessness was actually higher in the early 2010s, the same-year correlation is strongly negative."
+   },
+   {
+    "coc_number": "CA-505",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "Fires were relatively small, and homelessness dipped mid-decade before rising again, likely resulting in a weak, near-zero statistical relationship despite theoretical displacement risks."
+   },
+   {
+    "coc_number": "CA-506",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homelessness has been relatively flat or declining while massive fires occurred late in the decade, resulting in a negative spurious correlation because the January count captures no same-year displacement."
+   },
+   {
+    "coc_number": "CA-507",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The only major fire occurred in 2020, when homelessness was lower than its early-decade peaks, yielding a negative correlation since any housing displacement would only appear in subsequent years."
+   },
+   {
+    "coc_number": "CA-508",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "A massive fire in 2020 coincided with slightly lower homelessness compared to earlier years, producing a moderately negative correlation because same-year causal effects are temporally impossible."
+   },
+   {
+    "coc_number": "CA-509",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Homelessness trended downward from early peaks while massive fires struck in 2018 and 2020, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-510",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest fire occurred in 2020 when homelessness was near its peak, creating a positive correlation driven by shared secular trends rather than same-year displacement."
+   },
+   {
+    "coc_number": "CA-511",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Major fires in 2020 and 2024 aligned with significant recent surges in the homeless count, leading to a strong positive correlation due to parallel timing."
+   },
+   {
+    "coc_number": "CA-512",
+    "estimated_correlation": -0.1,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The sole major fire in 2020 occurred during a period of average homelessness, resulting in a weak or slightly negative correlation."
+   },
+   {
+    "coc_number": "CA-513",
+    "estimated_correlation": 0.5,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Both variables exhibited upward trends culminating in large recent fires alongside growing homelessness, producing a positive correlation independent of immediate causation."
+   },
+   {
+    "coc_number": "CA-514",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The massive 2020 fire coincided with a peak in the upward trend of homelessness, outweighing the low count during the 2015 fire to create a positive statistical correlation."
+   },
+   {
+    "coc_number": "CA-515",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Fires increased in the later years alongside a steady rise in the region's homeless count, generating a positive correlation driven by broad regional trends."
+   },
+   {
+    "coc_number": "CA-516",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Homelessness slowly trended upward while fires were consistently massive and frequent throughout the decade, yielding a modest positive correlation."
+   },
+   {
+    "coc_number": "CA-517",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest fire occurred in 2020 when the homeless count was above average, driving a positive correlation despite the temporal lag of displacement."
+   },
+   {
+    "coc_number": "CA-518",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "With a fairly stable homeless population, the 2020 fire spike slightly aligns with recent counts, yielding a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-519",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Although the 2018 Camp Fire destroyed immense housing stock, the correlation pairs it with the pre-fire January count, yielding only a slight positive artifact over the time series."
+   },
+   {
+    "coc_number": "CA-520",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The major 2020 fire coincided with a recent upward trend in homelessness, resulting in a positive correlation."
+   },
+   {
+    "coc_number": "CA-521",
+    "estimated_correlation": 0.6,
+    "direction": "increases",
+    "confidence": "high",
+    "reasoning": "Large fires in 2018 and 2020 aligned perfectly with the highest homeless counts of the decade, driving a strong positive correlation."
+   },
+   {
+    "coc_number": "CA-522",
+    "estimated_correlation": 0.3,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "A slight upward trend in homelessness paired with major fires in 2020 and 2022 creates a moderately positive correlation."
+   },
+   {
+    "coc_number": "CA-523",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "Given the very small homeless population, the massive 2020 fire introduces only a weak positive correlation based on broad timeline trends."
+   },
+   {
+    "coc_number": "CA-524",
+    "estimated_correlation": -0.2,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The only major fire in 2017 coincided with a period of lower homelessness compared to recent years, resulting in a slightly negative correlation."
+   },
+   {
+    "coc_number": "CA-525",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The largest fire in the active years (2014) paired with average homelessness, yielding a near-zero statistical relationship."
+   },
+   {
+    "coc_number": "CA-526",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "medium",
+    "reasoning": "The massive 2013 Rim Fire occurred when homelessness was near its long-term average, suggesting a weak, near-zero correlation."
+   },
+   {
+    "coc_number": "CA-527",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "With large fires dominating 2020 and 2024 alongside a slowly growing homeless population, the statistical correlation is modestly positive."
+   },
+   {
+    "coc_number": "CA-529",
+    "estimated_correlation": 0.2,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The largest fire in 2018 paired with higher homelessness, pulling the correlation positive despite the lowest count occurring during the 2015 fire."
+   },
+   {
+    "coc_number": "CA-530",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "An upward trend in both small homeless counts and fire sizes toward 2020 likely produces a moderately positive correlation."
+   },
+   {
+    "coc_number": "CA-531",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "Since all major fires in this region occurred outside the active 2019-2024 count years, the correlation for the paired data is mathematically zero."
+   },
+   {
+    "coc_number": "CA-600",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "Huge fires in 2009 (when homelessness was lower) and 2020 (when it was high) mostly cancel out, leaving a weak positive correlation amidst the massive homelessness surge."
+   },
+   {
+    "coc_number": "CA-601",
+    "estimated_correlation": -0.5,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "The catastrophic 2007 fires paired with the decade's lowest homeless count, while recent high counts saw minimal fire, driving a strongly negative correlation."
+   },
+   {
+    "coc_number": "CA-602",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The largest fire in 2007 paired with early low homelessness, whereas recent high homelessness saw smaller fires, resulting in a negative correlation."
+   },
+   {
+    "coc_number": "CA-603",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "Massive fires in 2007-2009 coincided with lower early-decade homelessness, leading to a moderately negative correlation since same-year counts preceded displacement."
+   },
+   {
+    "coc_number": "CA-604",
+    "estimated_correlation": 0.1,
+    "direction": "increases",
+    "confidence": "low",
+    "reasoning": "The largest fire in 2011 paired with low early counts, while recent high counts saw mixed fire sizes, yielding a weak positive correlation."
+   },
+   {
+    "coc_number": "CA-606",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major acres burned during the counted years, the correlation is mathematically zero."
+   },
+   {
+    "coc_number": "CA-607",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The only active fire year (2009) coincided with early-decade higher homelessness before counts declined, producing a moderately positive spurious correlation."
+   },
+   {
+    "coc_number": "CA-608",
+    "estimated_correlation": -0.4,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The largest fires occurred mid-decade when homelessness was low, while high counts in 2007 and 2011 had few fires, driving a negative correlation."
+   },
+   {
+    "coc_number": "CA-609",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "A massive homeless count in 2007 paired with moderate fires, while massive recent fires paired with low counts, creating a negative correlation."
+   },
+   {
+    "coc_number": "CA-611",
+    "estimated_correlation": -0.6,
+    "direction": "decreases",
+    "confidence": "high",
+    "reasoning": "While the massive 2017 Thomas Fire caused severe housing disruption, it paired with a historic low in the pre-fire January count, driving a strong negative correlation."
+   },
+   {
+    "coc_number": "CA-612",
+    "estimated_correlation": 0.4,
+    "direction": "increases",
+    "confidence": "medium",
+    "reasoning": "The only significant fire (2009) paired with early higher homelessness, while the 2017 fire paired with the lowest count, yielding a positive correlation."
+   },
+   {
+    "coc_number": "CA-613",
+    "estimated_correlation": 0.0,
+    "direction": "no_relationship",
+    "confidence": "high",
+    "reasoning": "With no major fires on record for the region, the correlation is mathematically zero."
+   },
+   {
+    "coc_number": "CA-614",
+    "estimated_correlation": -0.3,
+    "direction": "decreases",
+    "confidence": "medium",
+    "reasoning": "The largest fire in 2016 paired with a period of relatively low homelessness compared to 2007, resulting in a moderately negative correlation."
+   }
+  ]
+ ]
+}

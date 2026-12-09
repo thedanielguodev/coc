@@ -1,0 +1,112 @@
+{
+  "n_cocs": 40,
+  "arms": {
+    "named": {
+      "n_trials": 10,
+      "mean": 0.1548,
+      "bias": 0.0967,
+      "rank_agreement_truth": -0.038,
+      "rho_structures": 0.834,
+      "gap_1000_plus": 0.256,
+      "gap_under_100": -0.055,
+      "partial_rho": 0.661,
+      "partial_p": 0.0,
+      "loo_gain": 0.153,
+      "butte": 0.47,
+      "butte_rank": 1,
+      "split_half": 0.995
+    },
+    "anonfixed": {
+      "n_trials": 10,
+      "mean": 0.1891,
+      "bias": 0.131,
+      "rank_agreement_truth": -0.027,
+      "rho_structures": 0.673,
+      "gap_1000_plus": 0.248,
+      "gap_under_100": -0.021,
+      "partial_rho": 0.443,
+      "partial_p": 0.0034,
+      "loo_gain": 0.008,
+      "butte": 0.285,
+      "butte_rank": 8,
+      "split_half": 0.996
+    },
+    "anon": {
+      "n_trials": 10,
+      "mean": 0.1731,
+      "bias": 0.1151,
+      "rank_agreement_truth": 0.06,
+      "rho_structures": 0.647,
+      "gap_1000_plus": 0.219,
+      "gap_under_100": -0.029,
+      "partial_rho": 0.276,
+      "partial_p": 0.0821,
+      "loo_gain": -0.0,
+      "butte": 0.269,
+      "butte_rank": 5,
+      "split_half": 0.996
+    }
+  },
+  "pairs": {
+    "named_vs_anonfixed": {
+      "isolates": "names (order held fixed)",
+      "paired_change_mean": 0.0343,
+      "paired_change_se": 0.0109,
+      "n_higher": 27,
+      "n_lower": 13,
+      "rho_between_arms": 0.781,
+      "rho_structures_drop": 0.162,
+      "boot_rho_drop_95": [
+        0.01,
+        0.344
+      ],
+      "partial_rho_drop": 0.218,
+      "boot_partial_drop_95": [
+        -0.061,
+        0.594
+      ],
+      "perm_p_partial_drop": 0.156,
+      "change_vs_structures_rho": -0.064
+    },
+    "anonfixed_vs_anon": {
+      "isolates": "order (both anonymous)",
+      "paired_change_mean": -0.016,
+      "paired_change_se": 0.0034,
+      "n_higher": 8,
+      "n_lower": 31,
+      "rho_between_arms": 0.971,
+      "rho_structures_drop": 0.026,
+      "boot_rho_drop_95": [
+        -0.036,
+        0.107
+      ],
+      "partial_rho_drop": 0.167,
+      "boot_partial_drop_95": [
+        -0.121,
+        0.465
+      ],
+      "perm_p_partial_drop": 0.1475,
+      "change_vs_structures_rho": -0.453
+    },
+    "named_vs_anon": {
+      "isolates": "names + order (Nov 5 design)",
+      "paired_change_mean": 0.0183,
+      "paired_change_se": 0.0107,
+      "n_higher": 25,
+      "n_lower": 15,
+      "rho_between_arms": 0.762,
+      "rho_structures_drop": 0.187,
+      "boot_rho_drop_95": [
+        0.03,
+        0.388
+      ],
+      "partial_rho_drop": 0.385,
+      "boot_partial_drop_95": [
+        0.038,
+        0.77
+      ],
+      "perm_p_partial_drop": 0.0295,
+      "change_vs_structures_rho": -0.145
+    }
+  }
+}
