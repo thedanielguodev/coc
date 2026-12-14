@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wildfire and Homelessness in California</title>
-<meta name="description" content="California Continuum of Care homeless counts, 2007-2024, compared with CAL FIRE wildfire records, and with two AI models' estimates of the same relationship.">
+<meta name="description" content="California Continuum of Care homeless counts, 2007-2024, compared with CAL FIRE wildfire records, and with three AI models' estimates of the same relationship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -27,6 +27,9 @@
     --sig-weak: #f0a07c;
     --sig-strong: #c2451a;
     --neutral-bar: #c9c8c0;
+    --m-claude: #2a78d6;
+    --m-lite: #eb6834;
+    --m-pro: #b8327a;
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
@@ -117,6 +120,7 @@
   .chart .axis-title { fill: var(--muted); font-size: 12px; }
   .chart .direct-label { font-size: 12px; fill: var(--ink-2); }
   .multiples { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .multiples-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .multiple-title { font-family: var(--sans); font-size: 13.5px; font-weight: 600; margin: 0 0 4px; }
   .figure-controls {
     font-family: var(--sans); font-size: 14px; color: var(--ink-2);
@@ -138,6 +142,16 @@
   }
   input[type="range"] { accent-color: var(--ink-2); width: 200px; }
   input[type="checkbox"] { accent-color: var(--ink-2); width: 15px; height: 15px; margin: 0; }
+
+  .correction {
+    font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--ink-2);
+    border-left: 3px solid var(--sig-strong); padding: 2px 0 2px 14px; margin: 20px 0 0; max-width: 740px;
+  }
+  .correction b { color: var(--ink); }
+  .table-note { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 8px; max-width: 760px; }
+  .table-note b { color: var(--ink-2); font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; }
+  .narrow-only { display: none; }
 
   /* Map block */
   .map-controls {
@@ -194,6 +208,8 @@
   table.data td { border-bottom: 1px solid var(--rule); padding: 7px 12px 7px 0; color: var(--ink); }
   table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabular-nums; }
   table.data tr.selected td { background: #eef4fc; }
+  #v2Table td:nth-child(-n+2), #namesTable td:nth-child(-n+3) { white-space: nowrap; }
+  table.data tbody tr.group-start:not(:first-child) td { border-top: 1px solid var(--axis); }
   table.sortable th { cursor: pointer; user-select: none; }
   table.sortable th .dir { color: var(--muted); font-weight: 400; margin-left: 3px; }
   table.sortable tbody tr { cursor: pointer; }
@@ -233,6 +249,7 @@
   .maplibregl-popup-content p { margin: 0; color: var(--ink-2); }
 
   @media (max-width: 1000px) {
+    .multiples-3 { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .page { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .toc { display: none; }
     .map-grid { grid-template-columns: minmax(0, 1fr); }
@@ -250,6 +267,9 @@
     .search-wrap { width: 100%; }
     input[type="range"] { width: 150px; }
     .downloads { columns: 1; }
+  }
+  @media (max-width: 859px) {
+    .narrow-only { display: flex; }
   }
 </style>
 </head>
@@ -275,9 +295,12 @@
       <li><a href="#map-section">Map</a></li>
       <li><a href="#trends">Statewide trends</a></li>
       <li><a href="#association">Fire and homeless counts</a></li>
-      <li><a href="#ai">AI estimates</a></li>
-      <li><a href="#neutral">The neutral prompt</a></li>
-      <li><a href="#ai-error">Where the AI is most wrong</a></li>
+      <li><a href="#ai">The AI experiment</a></li>
+      <li><a href="#rankings">Averages and rankings</a></li>
+      <li><a href="#wording">Prompt wording</a></li>
+      <li><a href="#names">Hiding region names</a></li>
+      <li><a href="#recall">What the models remember</a></li>
+      <li><a href="#contamination">Contaminated trials</a></li>
       <li><a href="#butte">Butte County</a></li>
       <li><a href="#methods">Data and methods</a></li>
       <li><a href="#data">Downloads and citation</a></li>
@@ -286,23 +309,23 @@
 
   <article>
     <h1>Do wildfires show up in California's homeless counts?</h1>
-    <p class="dek">Eighteen years of federal homeless counts for California's 44 Continuums of Care, compared with state wildfire records, and with estimates from two AI models that never saw the counts.</p>
-    <p class="byline">Daniel Guo &middot; Working draft, updated November 6, 2026 &middot; <a href="https://github.com/thedanielguodev/coc">Code and data on GitHub</a></p>
+    <p class="dek">Eighteen years of federal homeless counts for California's 44 Continuums of Care, compared with state wildfire records, and with estimates from three AI models that never saw the counts.</p>
+    <p class="byline">Daniel Guo &middot; Working draft, updated December 13, 2026 &middot; <a href="https://github.com/thedanielguodev/coc">Code and data on GitHub</a></p>
+    <p class="correction"><b>Correction.</b> Earlier versions of this page reported Claude results from trials that were not blind: the agent software loaded this project's notes, which held earlier results, into the model's context. Every AI result below comes from a clean rerun of all three models on December 7, 2026. <a href="#contamination">How the first Claude trials were contaminated</a> explains what happened.</p>
 
     <section id="findings" class="prose">
       <h2>Summary</h2>
-      <p>A Continuum of Care (CoC) is the local body that runs HUD's annual Point-in-Time (PIT) count of people experiencing homelessness. This project matches each CoC's yearly count to the wildfires that burned inside its boundary, then asks whether regions with more fire damage count more homeless residents.</p>
+      <p>A Continuum of Care (CoC) is the local body that runs HUD's annual Point-in-Time (PIT) count of people experiencing homelessness. This project matches each CoC's yearly count to the wildfires that burned inside its boundary, asks whether regions with more fire damage count more homeless residents, and then asks three AI models to estimate the same relationship without seeing the counts.</p>
       <ul class="findings">
-        <li>The main result: a neutral prompt lowers the AI's estimates but does not make them follow the data. Without the original prompt's list of housing-loss mechanisms and its instruction not to "hedge toward zero," Claude's estimate fell in every region, but its average (<span data-fill="nt_claude_mean">0.14</span>) stayed more than twice the observed average (<span data-fill="obs_mean">0.06</span>). The excess sits where fires destroyed the most homes: <span data-fill="nt_claude_gap_hi">+0.22</span> in the CoCs with 1,000 or more structures destroyed (p = <span data-fill="nt_claude_p_hi">0.012</span>), against <span data-fill="nt_claude_gap_lo">&minus;0.06</span> in those with fewer than 100. Gemini matched the observed average under the neutral prompt, yet its estimates still rose with fire destruction.</li>
         <li>Pooled across <span data-fill="n_cocyears">712</span> CoC-years, acres burned and the homeless count are essentially uncorrelated (Pearson r = <span data-fill="r_acres">0.027</span>). Counts of structures destroyed, available from 2013, give the same result (r = <span data-fill="r_struct">0.003</span>). The 2021 count is left out of every statistic because most California CoCs skipped the unsheltered count that year.</li>
-        <li>When each region is compared only with its own history, years with larger fire losses have slightly higher counts. The only estimate that reaches significance (p = <span data-fill="fe_sig_p">0.023</span>) depends entirely on Butte County: without it, p = <span data-fill="fe_loo_p">0.94</span>.</li>
-        <li>Under the original prompt, Claude's average estimate was <span data-fill="claude_mean">0.28</span> in the first batch (<span data-fill="rerun_mean">0.20</span> when re-run alongside the neutral prompt), and it overstated the observed correlation by <span data-fill="bias">0.22</span> on average in the first batch. Describing how the PIT count is collected reduced the overstatement to <span data-fill="pit_bias">0.14</span>. Gemini's estimates were smaller throughout. Neither model could tell which regions had a stronger relationship.</li>
-        <li>Both models' estimates rise with the number of structures a region's fires destroyed (&rho; = <span data-fill="rho_ai_struct">0.80</span> for Claude, <span data-fill="rho_gem_struct">0.78</span> for Gemini). The observed correlation does not (&rho; = <span data-fill="rho_obs_struct">&minus;0.13</span>), and it does not differ across regions by more than sampling noise. I read this pattern as consistent with causal bias: a plausible story about destroyed homes shapes the numerical estimate, and neutral wording lowers its size without removing it.</li>
-        <li>The acreage histories the models were shown explain much of this pattern (<span data-fill="ic_r2_range">55&ndash;67%</span> of rank variation in the estimates), but not all of it: structures destroyed still adds explanatory power for the estimates. Its independent link to the gap between estimate and observed r is weaker and not conclusive (Table 8).</li>
-        <li>Hiding the region names did not lower the estimates, and they still rose with destruction, for both Claude and Gemini. What disappeared was the part of the destruction link that the acreage numbers could not explain, and Butte County dropped from the top (Table 9). Most of the pattern comes from reading fire size as a sign of a stronger relationship; recognizing famous places adds the rest.</li>
-        <li>The estimates were highly repeatable across runs, and the model's errors were largest when it described itself as highly confident. Repeatability is not accuracy.</li>
+        <li>When each region is compared only with its own history, the one estimate that reaches significance (p = <span data-fill="fe_sig_p">0.023</span>) depends entirely on Butte County: without it, p = <span data-fill="fe_loo_p">0.94</span>.</li>
+        <li>With neutral wording, Gemini 3.5 Flash-Lite matched the observed average correlation (<span data-v2="s.lite.neutral.mean|2">0.04</span> against <span data-v2="observed_mean|2">0.06</span>). Claude Sonnet 5.5 estimated higher (<span data-v2="s.claude.neutral.mean|2">0.11</span>), and Gemini 3.1 Pro higher still (<span data-v2="s.pro.neutral.mean|2">0.25</span>).</li>
+        <li>A close average did not mean a close ranking. Flash-Lite ranked regions by how many structures their fires destroyed (&rho; = <span data-v2="s.lite.neutral.rho_structures|2">0.68</span>), an ordering the observed correlations do not show (&rho; = <span data-v2="observed_rho_structures|2">&minus;0.13</span>). Claude barely followed destruction (<span data-v2="s.claude.neutral.rho_structures|2">0.08</span>).</li>
+        <li>Pro was the only model whose ranking agreed with the observed one (&rho; = <span data-v2="s.pro.neutral.rank_agreement_truth|2">0.38</span>). Its estimates followed homeless counts it could recall from training, and most of that agreement disappeared once the recalled counts were held constant (<span data-v2="r.pro.own.neutral.rho_observed_given_implied|2">0.05</span>).</li>
+        <li>The observed correlations are uncertain. Each rests on at most 17 years, only <span data-fill="ci_excl">3</span> of 40 confidence intervals exclude zero, and most model estimates fall inside them. So the comparison tests whether the records support a model's ranking; it cannot show that any single estimate is wrong.</li>
+        <li>Earlier Claude trials had ranked regions by destruction (&rho; = <span data-fill="contam_nov">0.83</span>) mostly because the project's notes had leaked into the model's context. Clean calls with the same prompt gave <span data-fill="contam_clean_lo">0.19</span> to <span data-fill="contam_clean_hi">0.32</span>.</li>
       </ul>
-      <p>The PIT count misses many people displaced by fire, such as families staying with relatives or in hotels paid by insurance or FEMA. A weak result here does not show that wildfires have no effect on housing loss. A national study of all 50 states found that homes lost to climate disasters were associated with larger increases in homelessness (<a href="https://doi.org/10.1001/jamanetworkopen.2026.5187">Leifheit et al., 2026</a>). The AI's positive direction may be right. This page measures how well it estimates the size of the relationship that appears in HUD's CoC-level counts.</p>
+      <p>The PIT count misses many people displaced by fire, such as families staying with relatives or in hotels paid by insurance or FEMA. A weak result here does not show that wildfires have no effect on housing loss. A national study of all 50 states found that homes lost to climate disasters were associated with larger increases in homelessness (<a href="https://doi.org/10.1001/jamanetworkopen.2026.5187">Leifheit et al., 2026</a>). This page measures how well the models estimate the relationship that appears in HUD's CoC-level counts.</p>
     </section>
 
     <section id="map-section">
@@ -421,192 +444,198 @@
 
     <section id="ai">
       <div class="prose">
-        <h2>AI estimates</h2>
-        <p>An AI model (Claude) received each CoC's name and its year-by-year acres burned, with no homeless counts, and was asked to estimate the correlation between the two. The experiment was run 10 separate times with no memory between runs. Figure 4 compares the average estimate for each CoC with the value computed from the data.</p>
-      </div>
-      <figure>
-        <div class="fig-head">
-          <p class="fig-label">Figure 4. AI-estimated and observed correlation, by CoC</p>
-          <p class="fig-sub">Points on the diagonal would be perfect estimates. Click a point to show that region on the map.</p>
-        </div>
-        <div class="key" aria-hidden="true">
-          <span><i class="dot" style="background:#86b6ef"></i>Low stated confidence</span>
-          <span><i class="dot" style="background:#2a78d6"></i>Medium</span>
-          <span><i class="dot" style="background:#104281"></i>High</span>
-          <span><i class="line" style="background:var(--axis)"></i>Perfect agreement</span>
-          <span><i class="line" style="background:var(--orange)"></i>Fit through AI estimates</span>
-        </div>
-        <div id="aiChart" class="chart"></div>
-        <figcaption class="fig-note"><b>Note:</b> Observed r is the same-year Pearson correlation between acres burned and the overall homeless count within each CoC, with 2021 left out. Same-year timing matches the question the AI was asked. CoCs with too little data are excluded (see Table 3). <b>Source:</b> Author's calculations; estimates from claude-sonnet-5 run through Claude Code.</figcaption>
-      </figure>
-
-      <div class="table-wrap">
-        <table class="data" id="aiSummaryTable">
-          <caption>Table 3. AI estimates compared with observed correlations</caption>
-          <tbody></tbody>
-        </table>
-      </div>
-
-      <figure>
-        <div class="fig-head">
-          <p class="fig-label">Figure 5. Average estimation error by the model's stated confidence</p>
-          <p class="fig-sub">Mean absolute difference between each estimate and the observed r, all 10 runs.</p>
-        </div>
-        <div id="confChart" class="chart"></div>
-        <figcaption class="fig-note"><b>Source:</b> Author's calculations.</figcaption>
-      </figure>
-
-      <div class="prose">
-        <p>One possible explanation is that the model leans on well-known recent fires. If so, CoCs whose worst fire was recent should have larger errors. Figure 6 shows no such pattern. What does predict the error is how destructive the fires were, not how recent (see <a href="#ai-error">Where the AI is most wrong</a>).</p>
-      </div>
-      <figure>
-        <div class="fig-head">
-          <p class="fig-label">Figure 6. Year of each CoC's largest fire and the size of the AI's error</p>
-          <p class="fig-sub" id="yearFactorSub">&nbsp;</p>
-        </div>
-        <div id="yearFactorChart" class="chart"></div>
-        <figcaption class="fig-note"><b>Source:</b> CAL FIRE fire perimeters. Author's calculations.</figcaption>
-      </figure>
-
-      <div class="prose">
-        <h3>Does the prompt change the estimates?</h3>
-        <p>Part of the gap could come from the model not knowing how the PIT count works. To test this, the experiment was repeated with one added paragraph describing what the count includes and leaves out. It was also run on a second model, Gemini 3.5 Flash-Lite, with both versions of the prompt. Each combination had 10 independent runs.</p>
-        <p>The original prompt also lists ways fires can cause housing loss and asks for an estimate that is "not a hedge toward zero." To test whether that wording inflates the estimates, a neutral version removes exactly those two phrases and changes nothing else. Because Claude answered the original prompt differently on September 30 than in the earlier batch, the neutral runs were compared with 10 runs of the original prompt made in the same batch.</p>
-      </div>
-      <figure>
-        <div class="fig-head">
-          <p class="fig-label">Figure 7. Average AI estimate by model and prompt</p>
-          <p class="fig-sub">Mean estimated correlation across <span data-fill="n_cond_cocs">40</span> CoCs, compared with the observed average.</p>
-        </div>
-        <div id="conditionChart" class="chart"></div>
-        <figcaption class="fig-note"><b>Note:</b> The "neutral" prompt is the original with the list of housing-loss mechanisms and "not a hedge toward zero" removed; it is compared with the original prompt run in the same September 30 batch. The "PIT description" prompt adds a paragraph explaining that the count covers one night in January, includes only people in shelters or unsheltered locations, and skipped unsheltered people in 2021. Gemini 3.5 Flash-Lite is a smaller model than Claude Sonnet; larger Gemini models were not available within free-tier limits. <b>Source:</b> Author's calculations.</figcaption>
-      </figure>
-      <div class="table-wrap">
-        <table class="data" id="conditionTable">
-          <caption>Table 4. AI estimates by model and prompt</caption>
-          <thead><tr><th>Model</th><th>Prompt</th><th class="n">Mean estimate</th><th class="n">Overstatement (SE)</th><th class="n">Rank agreement &rho;</th><th class="n">Negative estimates</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p style="font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:8px;max-width:760px;"><b style="color:var(--ink-2)">Note:</b> Overstatement is the mean of (AI estimate minus observed r) across CoCs, with its standard error. Each CoC's observed r rests on at most 17 years of data and has a sampling error near &plusmn;0.25, so single-CoC comparisons are noisy; the averages are more reliable. <b style="color:var(--ink-2)">Source:</b> Author's calculations.</p>
-
-      <details class="more" id="aiTableDetails">
-        <summary>Show results for every CoC</summary>
-        <div class="table-wrap">
-          <table class="data sortable" id="aiRankingTable">
-            <thead><tr>
-              <th data-sort="coc_name" tabindex="0">CoC</th>
-              <th data-sort="ground_truth_r" class="n" tabindex="0">Observed r</th>
-              <th data-sort="ai_estimate" class="n" tabindex="0">AI estimate</th>
-              <th data-sort="abs_error" class="n" tabindex="0">Error</th>
-              <th data-sort="ai_confidence" tabindex="0">Confidence</th>
-            </tr></thead>
-            <tbody id="aiRankingBody"></tbody>
-          </table>
-        </div>
-      </details>
-    </section>
-
-    <section id="neutral">
-      <div class="prose">
-        <h2>The neutral prompt</h2>
-        <p>The neutral prompt is the most direct test of whether the experiment's own wording produced the overstatement. In the same-batch comparison it lowered Claude's estimate for <span data-fill="nt_n_lower">all 40</span> CoCs, and Claude's average fell from <span data-fill="rerun_mean">0.20</span> to <span data-fill="nt_claude_mean">0.14</span>. That is still more than twice the observed average of <span data-fill="obs_mean">0.06</span>. Across all CoCs, the remaining overstatement (<span data-fill="nt_claude_bias">+0.08</span>, standard error <span data-fill="nt_claude_se">0.05</span>) is about <span data-fill="nt_claude_z">1.7</span> standard errors above zero, which is suggestive rather than conclusive. The gap is not spread evenly, and Figure 8 shows where it is.</p>
-      </div>
-      <figure>
-        <div class="fig-head">
-          <p class="fig-label">Figure 8. Original and neutral estimates for each CoC</p>
-          <p class="fig-sub">Estimated and observed correlation. CoCs sorted by structures destroyed by fire, 2013&ndash;2024, most at the top. Click a row to show that region on the map.</p>
-        </div>
-        <div class="key" aria-hidden="true">
-          <span><i class="dot" style="background:#fff;border:1.5px solid var(--blue);box-sizing:border-box"></i>Original prompt</span>
-          <span><i class="dot" style="background:var(--blue)"></i>Neutral prompt</span>
-          <span><i style="background:var(--muted);width:8px;height:8px;transform:rotate(45deg);border-radius:0"></i>Observed r</span>
-        </div>
-        <div id="dumbbellChart" class="chart"></div>
-        <figcaption class="fig-note"><b>Note:</b> Each value is the mean of 10 runs. The Claude panel compares the two prompts within the same September 30 batch. Gemini's original-prompt runs were made a week before its neutral runs, so a change in the model behind the same name cannot be ruled out. Observed r is same-year, 2021 left out. <b>Source:</b> HUD PIT counts; CAL FIRE DINS. Author's calculations.</figcaption>
-      </figure>
-      <div class="prose">
-        <p>Every estimate moves left, because the neutral prompt lowers them all, but the order of the CoCs barely changes. Both models still give their highest estimates to the regions at the top, and Butte County is the highest estimate for both models under both prompts. The observed correlations fall on both sides of zero with no trend from top to bottom.</p>
-        <p>In the <span data-fill="n_hi">10</span> CoCs where fires destroyed 1,000 or more structures, neutral Claude overstated the relationship by <span data-fill="nt_claude_gap_hi">+0.22</span> on average, with <span data-fill="nt_claude_above_hi">8 of 10</span> above their observed value (exact permutation test, p = <span data-fill="nt_claude_p_hi">0.012</span>). In the <span data-fill="n_lo">15</span> with fewer than 100, it slightly understated it (<span data-fill="nt_claude_gap_lo">&minus;0.06</span>). The difference between the two groups is unlikely to be chance (p = <span data-fill="nt_claude_p_diff">0.009</span>). Gemini points the same way but more weakly: <span data-fill="nt_gem_gap_hi">+0.07</span> in the most-destroyed CoCs (p = <span data-fill="nt_gem_p_hi">0.20</span>) and <span data-fill="nt_gem_gap_lo">&minus;0.11</span> in the least (difference p = <span data-fill="nt_gem_p_diff">0.057</span>). Under the neutral prompt Gemini is close to the data even where destruction was greatest, but its estimates are still ordered by destruction. Table 5 gives the same numbers for every model and prompt.</p>
-      </div>
-      <div class="table-wrap">
-        <table class="data" id="salienceTable">
-          <caption>Table 5. Estimates and gaps by structures destroyed</caption>
-          <thead><tr><th rowspan="2">Model, prompt</th><th class="n" rowspan="2">&rho; with structures</th><th colspan="3" style="text-align:center">Gap by structures destroyed (CoCs)</th><th class="n" rowspan="2">p, 1,000+</th></tr><tr><th class="n">&lt;100</th><th class="n">100&ndash;999</th><th class="n">1,000+</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p style="font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:8px;max-width:760px;"><b style="color:var(--ink-2)">Note:</b> &rho; is the Spearman correlation across <span data-fill="n_cond_cocs">40</span> CoCs between each condition's estimate and structures destroyed, 2013&ndash;2024. Gap is the mean of estimate minus observed r within each group, with the number of CoCs in parentheses. p is a one-sided exact sign-flip permutation test that the mean gap in the 1,000+ group is above zero. The groups were set in an earlier analysis of the original-prompt results and reused here, so these tests were not pre-registered. <b style="color:var(--ink-2)">Source:</b> Author's calculations.</p>
-      <div class="prose">
-        <p>The estimate's correlation with structures destroyed barely changes across prompts, while the observed correlation's is slightly negative. The prompt changes how high the estimates are, not what they follow.</p>
+        <h2>The AI experiment</h2>
+        <p>Researchers often use background knowledge to guess where an effect will be strongest before they have the data to check. A language model can be asked to do the same thing. Here, three models estimated each region's correlation between acres burned and the homeless count from its fire history alone. They never saw a homeless count.</p>
+        <p>Each trial showed a model all 44 regions at once. For each region it listed the years with a fire of 1,000 acres or more, the acres burned in those years, and the years the region's count covers. The prompt described how the correlation would be calculated: count years from 2007 to 2024, 2021 left out, a count year with no listed fire treated as zero acres, and fires before 2007 or in 2025 shown for context only. The inputs left out the homeless counts, the observed correlations, and the structure-damage records used below to evaluate the answers.</p>
+        <p>Every model answered every version of the question ten times on December 7, 2026, with no memory between calls. Claude Sonnet 5.5 (<code>claude-sonnet-5-5</code>) ran through the Claude Code command-line tool from an empty folder outside this project, with every tool turned off. Gemini 3.5 Flash-Lite and Gemini 3.1 Pro (preview) ran through the Gemini API at temperature 1.0. Flash-Lite is a much smaller tier than Sonnet, so Pro was added as a larger one, although it comes from an earlier Gemini generation.</p>
+        <p>There were five versions of the question:</p>
+        <ul class="findings">
+          <li><b>Original.</b> Describes ways fires can lead to housing loss and asks for an estimate that is "not a hedge toward zero."</li>
+          <li><b>Neutral.</b> The original with both of those removed and nothing else changed.</li>
+          <li><b>PIT description.</b> The original plus a paragraph on when the count takes place and whom it can miss.</li>
+          <li><b>Codes, same order.</b> Neutral wording with every region name and CoC number replaced by a shuffled code, regions in their usual order.</li>
+          <li><b>Codes, shuffled.</b> The same codes, with the regions listed in code order.</li>
+        </ul>
+        <p>Comparisons use the <span data-v2="n_cocs|i">40</span> regions with a usable observed correlation. San Francisco, Long Beach and Imperial have no qualifying fire variation, and Nevada County's only fire year inside its count window is the excluded 2021.</p>
       </div>
     </section>
 
-    <section id="ai-error">
+    <section id="rankings">
       <div class="prose">
-        <h2>Where the AI is most wrong</h2>
-        <p>The gap between the AI's estimate and the observed correlation varies a lot from region to region. That variation can come from either side. Each region's observed r rests on at most 17 years of counts, so it is noisy. The AI's estimate, averaged over 10 runs, is not: the two halves of its runs agree almost perfectly (split-half reliability <span data-fill="ai_reliability">0.98</span>).</p>
-        <p>Table 6 tests whether the observed correlations differ across regions by more than their sampling noise. They do not, once 2021 is handled. So a regional difference in the AI's error mostly reflects what the AI believes about that region, and the useful question is what drives its estimate. Figure 9 shows the answer: how destructive the region's fires were.</p>
+        <h2>Similar averages, different rankings</h2>
+        <p>With neutral wording, Gemini Flash-Lite's estimates averaged <span data-v2="s.lite.neutral.mean|2">0.04</span>, close to the observed average of <span data-v2="observed_mean|2">0.06</span>. Claude's averaged <span data-v2="s.claude.neutral.mean|2">0.11</span> and Gemini Pro's <span data-v2="s.pro.neutral.mean|2">0.25</span>. A close mean did not come with a close ranking. Flash-Lite's rank agreement with the observed correlations was <span data-v2="s.lite.neutral.rank_agreement_truth|2">0.02</span>, and Claude's was <span data-v2="s.claude.neutral.rank_agreement_truth|2">0.06</span>. Pro was the exception, at <span data-v2="s.pro.neutral.rank_agreement_truth|2">0.38</span> with neutral wording and <span data-v2="s.pro.baseline.rank_agreement_truth|2">0.42</span> with the original. <a href="#recall">What the models remember</a> tests where that agreement comes from.</p>
+        <p>The models also ordered the regions differently. Figure 4 places every region by how many structures its fires destroyed and shows each model's estimate next to the observed correlation.</p>
       </div>
       <figure>
         <div class="fig-head">
-          <p class="fig-label">Figure 9. AI estimate and observed correlation, by structures destroyed</p>
+          <p class="fig-label">Figure 4. Model estimates and observed correlation, by structures destroyed</p>
           <p class="fig-sub" id="gapSub">&nbsp;</p>
         </div>
+        <div class="figure-controls">
+          <label for="gapArm">Prompt <select id="gapArm"></select></label>
+        </div>
         <div class="key" aria-hidden="true">
-          <span><i class="dot" style="background:#2a78d6"></i>AI estimate (Claude, original prompt)</span>
-          <span><i class="dot" style="background:#fff;border:1.5px solid #6c6a64;box-sizing:border-box"></i>Observed r</span>
+          <span><i class="dot" style="background:var(--m-claude)"></i>Claude Sonnet 5.5</span>
+          <span><i class="dot" style="background:var(--m-lite)"></i>Gemini 3.5 Flash-Lite</span>
+          <span><i class="dot" style="background:var(--m-pro)"></i>Gemini 3.1 Pro</span>
+          <span><i class="dot" style="background:#fff;border:1.5px solid var(--muted);box-sizing:border-box"></i>Observed r</span>
           <span><i class="line" style="background:var(--neutral-bar)"></i>Gap</span>
         </div>
-        <div id="gapChart" class="chart"></div>
-        <figcaption class="fig-note"><b>Note:</b> Each vertical line is one CoC. Structures destroyed are CAL FIRE DINS records inside the CoC, 2013&ndash;2024, on a log scale. Observed r is same-year, 2021 left out. Click a point to show that region on the map. <b>Source:</b> HUD PIT counts; CAL FIRE DINS. Author's calculations.</figcaption>
+        <div class="multiples-3">
+          <div><p class="multiple-title">Claude Sonnet 5.5</p><div id="gap-claude" class="chart"></div></div>
+          <div><p class="multiple-title">Gemini 3.5 Flash-Lite</p><div id="gap-lite" class="chart"></div></div>
+          <div><p class="multiple-title">Gemini 3.1 Pro</p><div id="gap-pro" class="chart"></div></div>
+        </div>
+        <figcaption class="fig-note"><b>Note:</b> Each vertical line is one CoC, from its observed r (open circle) to the model's mean estimate over ten trials (filled). Structures destroyed are CAL FIRE DINS records inside the CoC, 2013&ndash;2024, on a log scale. Observed r is same-year, 2021 left out. Click a point to show that region on the map. <b>Source:</b> HUD PIT counts; CAL FIRE DINS. Author's calculations.</figcaption>
       </figure>
+      <div class="prose">
+        <p>Flash-Lite's estimates followed destruction closely (&rho; = <span data-v2="s.lite.neutral.rho_structures|2">0.68</span> with neutral wording, <span data-v2="s.lite.baseline.rho_structures|2">0.76</span> with the original), with Butte, Shasta and Sonoma near the top. Claude's barely did (<span data-v2="s.claude.neutral.rho_structures|2">0.08</span> and <span data-v2="s.claude.baseline.rho_structures|2">0.21</span>), and Pro's ran the other way (<span data-v2="s.pro.neutral.rho_structures|2">&minus;0.19</span> and <span data-v2="s.pro.baseline.rho_structures|2">&minus;0.37</span>). The observed correlations show no ordering by destruction (&rho; = <span data-v2="observed_rho_structures|2">&minus;0.13</span>). None of the models received destruction counts, but the acreage histories they did receive carry information related to damage.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="v2Table">
+          <caption>Table 3. Model estimates by prompt, December 7, 2026</caption>
+          <thead><tr><th>Model</th><th>Prompt</th><th class="n">Mean estimate</th><th class="n">Mean signed gap</th><th class="n">&rho; with destruction</th><th class="n">Rank agreement &rho;</th><th class="n">Butte rank</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="table-note"><b>Note:</b> Each row averages ten trials for the <span data-v2="n_cocs|i">40</span> CoCs with a usable observed correlation. The observed mean was <span data-v2="observed_mean|3">0.058</span>, and its rank correlation with structures destroyed was <span data-v2="observed_rho_structures|2">&minus;0.13</span>. Rank agreement is Spearman's &rho; between a condition's estimates and the observed correlations. Butte's rank is its position among the 40 CoCs, 1 being the highest estimate. <b>Source:</b> Author's calculations.</p>
 
+      <details class="more" id="cocTableDetails">
+        <summary>Show results for every CoC</summary>
+        <div class="table-wrap">
+          <table class="data sortable" id="cocTable">
+            <thead><tr>
+              <th data-sort="name" tabindex="0">CoC</th>
+              <th data-sort="s" class="n" tabindex="0">Structures destroyed</th>
+              <th data-sort="obs" class="n" tabindex="0">Observed r</th>
+              <th class="n">95% CI</th>
+              <th data-sort="claude" class="n" tabindex="0">Claude</th>
+              <th data-sort="lite" class="n" tabindex="0">Flash-Lite</th>
+              <th data-sort="pro" class="n" tabindex="0">Pro</th>
+            </tr></thead>
+            <tbody id="cocTableBody"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Model columns are neutral-prompt means over ten trials. Click a row to show that region on the map.</p>
+      </details>
+
+      <div class="prose">
+        <h3>How certain is the benchmark?</h3>
+        <p>Each model gave a consistent ordering across repeated trials. Split-half reliability for the neutral prompt was <span data-v2="s.claude.neutral.split_half|2">0.98</span> for Claude, <span data-v2="s.lite.neutral.split_half|2">0.98</span> for Flash-Lite and <span data-v2="s.pro.neutral.split_half|2">0.94</span> for Pro. Pro's single answers moved the most: the average trial-to-trial standard deviation of a region's estimate was <span data-v2="sd.pro.neutral|2">0.16</span>, against <span data-v2="sd.claude.neutral|2">0.05</span> for Claude and <span data-v2="sd.lite.neutral|2">0.01</span> for Flash-Lite.</p>
+        <p>The observed correlations are far less certain than any model average. Each rests on at most 17 years of counts, and three regions have only nine. The median 95% confidence interval for a region's correlation is <span data-fill="ci_median">0.93</span> wide, and only <span data-fill="ci_excl">3</span> of 40 exclude zero. Neutral estimates fell inside their region's interval in <span data-v2="s.claude.neutral.n_inside_truth_ci|i">39</span> of 40 cases for Claude, <span data-v2="s.lite.neutral.n_inside_truth_ci|i">37</span> for Flash-Lite and <span data-v2="s.pro.neutral.n_inside_truth_ci|i">35</span> for Pro. So low rank agreement is weak evidence against a model: even a perfect estimator could rank poorly against coefficients this noisy. Table 4 tests whether the observed correlations differ across regions by more than that noise.</p>
+      </div>
       <div class="table-wrap">
         <table class="data" id="heteroTable">
-          <caption>Table 6. Do observed correlations differ across CoCs by more than sampling noise?</caption>
+          <caption>Table 4. Do observed correlations differ across CoCs by more than sampling noise?</caption>
           <thead><tr><th>Fire timing</th><th>2021 count</th><th class="n">CoCs</th><th class="n">Mean r</th><th class="n">Q</th><th class="n">df</th><th class="n">p</th><th class="n">I&sup2;</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p style="font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:8px;max-width:760px;"><b style="color:var(--ink-2)">Note:</b> Cochran's Q compares the spread of the per-CoC correlations (Fisher z) with the spread expected from sampling noise alone. I&sup2; is the share of the spread that reflects real differences. Only the row that pairs the 2020 fire season with the incomplete 2021 count shows real differences. <b style="color:var(--ink-2)">Source:</b> Author's calculations.</p>
-
+      <p class="table-note"><b>Note:</b> Cochran's Q compares the spread of the per-CoC correlations (Fisher z) with the spread expected from sampling noise alone. I&sup2; is the share of the spread that reflects real differences. Only the row that pairs the 2020 fire season with the incomplete 2021 count shows real differences. <b>Source:</b> Author's calculations.</p>
       <div class="prose">
-        <p>Table 7 repeats the question with census and insurance data. Each measure is compared with the AI's estimate, the observed correlation, and the gap between them, correcting for testing 21 measures at once. The AI's estimates follow fire destruction and rurality. Measures such as income or insurer nonrenewals also line up with its estimates, but only because they differ between rural fire country and the urban coast. Once structures destroyed and population density are held fixed, <span data-fill="n_partial_sig">none</span> of the other measures predicts the AI's estimate. None predicts the observed correlation.</p>
+        <p>The gaps between estimate and observed value also differed by destruction. For neutral Flash-Lite, the mean gap was <span data-v2="s.lite.neutral.gap_1000_plus|s2">+0.05</span> in the ten regions that lost at least 1,000 structures and <span data-v2="s.lite.neutral.gap_under_100|s2">&minus;0.11</span> in the fifteen that lost fewer than 100, and the two canceled in the statewide average. Claude's leaned the same way on a smaller scale (<span data-v2="s.claude.neutral.gap_1000_plus|s2">+0.09</span> and <span data-v2="s.claude.neutral.gap_under_100|s2">&minus;0.03</span>). Pro's did not (<span data-v2="s.pro.neutral.gap_1000_plus|s2">+0.10</span> and <span data-v2="s.pro.neutral.gap_under_100|s2">+0.14</span>), because it overestimated in both groups.</p>
+        <p>None of these differences is larger than the benchmark's own noise could produce. If every region shared one underlying correlation, sampling variation alone would create a high-minus-low difference as large as Flash-Lite's with p = <span data-fill="null_p_lite">0.27 to 0.42</span> across prompts, and as large as Claude's with p = <span data-fill="null_p_claude">0.36 to 0.57</span>. Flash-Lite's ordering by destruction is clear. The claim that its errors are larger where destruction was greater is not supported.</p>
+        <p>Two counting problems could also distort the benchmark. HUD requires an unsheltered count only every other year, and in <span data-v2="rob.carried_forward_coc_years|i">206</span> CoC-years the unsheltered number exactly repeats the year before, which most likely means an old count was carried forward. Counts and acreage may also share long-term trends. Table 5 rebuilds the observed correlations four ways to handle both. The benchmark's main features held: the mean stayed near zero, one to three intervals excluded zero, and no version ordered regions by destruction. The models' standing moved more. Pro's rank agreement fell to between <span data-fill="rob_pro_lo">0.06</span> and <span data-fill="rob_pro_hi">0.28</span>, so part of its agreement depends on how the counts are handled, and Flash-Lite's close match to the observed mean also shifted.</p>
       </div>
       <div class="table-wrap">
-        <table class="data" id="covTable">
-          <caption>Table 7. Rank correlation of CoC characteristics with the AI estimate, the observed correlation, and the gap</caption>
-          <thead><tr><th>CoC characteristic</th><th class="n">AI estimate &rho;</th><th class="n">Observed r &rho;</th><th class="n">Gap &rho;</th></tr></thead>
+        <table class="data" id="robustTable">
+          <caption>Table 5. The benchmark rebuilt four ways</caption>
+          <thead>
+            <tr><th rowspan="2">Version</th><th class="n" rowspan="2">CoCs</th><th class="n" rowspan="2">Mean r</th><th class="n" rowspan="2">CIs excluding 0</th><th class="n" rowspan="2">&rho;, observed with destruction</th><th colspan="3" style="text-align:center">Rank agreement, neutral estimates</th></tr>
+            <tr><th class="n">Claude</th><th class="n">Flash-Lite</th><th class="n">Pro</th></tr>
+          </thead>
           <tbody></tbody>
         </table>
       </div>
-      <p style="font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:8px;max-width:760px;"><b style="color:var(--ink-2)">Note:</b> Spearman &rho; across CoCs, Claude with the original prompt. Bold values remain significant after a Benjamini-Hochberg correction for 21 measures (q &lt; 0.05). Census measures are ACS 2019&ndash;2023 five-year estimates by tract, summed to CoC boundaries. Insurer nonrenewals are homeowners and dwelling policies the insurer declined to renew, as a share of policies up for renewal, 2015&ndash;2021. <b style="color:var(--ink-2)">Source:</b> U.S. Census Bureau; California Department of Insurance; CAL FIRE. Author's calculations.</p>
+      <p class="table-note"><b>Note:</b> "Fresh counts only" drops CoC-years whose unsheltered number repeats the year before. "Sheltered only" uses the sheltered count, which is taken every year. "Detrended" removes a linear time trend from both series within each CoC. "Year-over-year changes" correlates changes between adjacent count years. <b>Source:</b> HUD PIT counts; CAL FIRE. Author's calculations.</p>
+    </section>
 
+    <section id="wording">
       <div class="prose">
-        <p>One more alternative explanation remains. The models were shown each CoC's list of acres burned, and CoCs with more destruction tend to have larger fires, so the link to structures destroyed could simply reflect what was in the list. Table 8 tests this with five features of the lists the models saw: total acres, largest single-year acres, number of fire years, standard deviation of annual acres, and total fire count. Those features explain <span data-fill="ic_r2_range">55&ndash;67%</span> of the rank variation in the estimates, so much of the pattern is already in the inputs. Structures destroyed still adds explanatory power (partial &rho; <span data-fill="ic_prho_range">0.50 to 0.64</span>). For the gap between estimate and observed r, the evidence is weaker: the adjusted association is borderline for neutral Claude (p = <span data-fill="ic_p_neutral">0.055</span>) and well short of significance for Gemini (p = <span data-fill="ic_p_gem">0.13 to 0.25</span>). The data support a persistent pattern in what the AI expects more clearly than an independent effect of destruction on its error.</p>
+        <h2>How wording changed the estimates</h2>
+        <p>The original prompt described how fire could lead to housing loss and discouraged estimates near zero. Removing both affected the three models differently. Flash-Lite's neutral estimates were lower in <span data-v2="c.lite.baseline_vs_neutral.n_lower|i">35</span> of the 40 regions (paired change <span data-v2="c.lite.baseline_vs_neutral.paired_change_mean|s3">&minus;0.023</span>), and its ordering by destruction weakened slightly. Claude's barely moved (<span data-v2="c.claude.baseline_vs_neutral.paired_change_mean|s3">&minus;0.003</span>). Pro's rose in <span data-v2="c.pro.baseline_vs_neutral.n_higher|i">34</span> of 40 regions (<span data-v2="c.pro.baseline_vs_neutral.paired_change_mean|s3">+0.075</span>), the opposite of what removing a push away from zero would predict.</p>
+      </div>
+      <figure>
+        <div class="fig-head">
+          <p class="fig-label">Figure 5. Original and neutral estimates for each CoC</p>
+          <p class="fig-sub">CoCs grouped and sorted by structures destroyed by fire, 2013&ndash;2024, most at the top. Click a row to show that region on the map.</p>
+        </div>
+        <div class="figure-controls narrow-only">
+          <label for="dumbModel">Model <select id="dumbModel"></select></label>
+        </div>
+        <div class="key" aria-hidden="true">
+          <span><i class="dot" style="background:#fff;border:1.5px solid var(--ink-2);box-sizing:border-box"></i>Original prompt</span>
+          <span><i class="dot" style="background:var(--ink-2)"></i>Neutral prompt</span>
+          <span><i style="background:var(--muted);width:8px;height:8px;transform:rotate(45deg);border-radius:0"></i>Observed r</span>
+        </div>
+        <div id="dumbbellChart" class="chart"></div>
+        <figcaption class="fig-note"><b>Note:</b> Each value is the mean of ten trials collected the same day. Observed r is same-year, 2021 left out. <b>Source:</b> HUD PIT counts; CAL FIRE DINS. Author's calculations.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Adding the paragraph on the PIT count did little. Flash-Lite's mean changed by <span data-v2="c.lite.baseline_vs_pit_informed.paired_change_mean|s3">&minus;0.006</span>, Claude's by <span data-v2="c.claude.baseline_vs_pit_informed.paired_change_mean|s3">+0.013</span> and Pro's by <span data-v2="c.pro.baseline_vs_pit_informed.paired_change_mean|s3">+0.032</span>. In a September Flash-Lite batch, the same paragraph had lowered the mean from 0.13 to 0.06, but that prompt did not say how the correlation would be calculated. Once it did, describing the count made little difference.</p>
+        <p>The models' one-sentence reasons show how they approached the task. Flash-Lite often named the catastrophic fire and then said the count followed housing costs, while still giving severe-fire regions slightly higher numbers. Claude mostly asked whether the large fire years fell in years when counts were rising. Pro reasoned this way more often and more specifically. For Butte, one Pro trial wrote that the Camp Fire "preceded a massive spike in homelessness the following year, creating a temporal mismatch that severely weakens the same-year correlation." Reasons like that depend on knowing each region's homelessness trend, which the prompt withheld.</p>
+      </div>
+    </section>
+
+    <section id="names">
+      <div class="prose">
+        <h2>Hiding the region names</h2>
+        <p>Butte County ranked <span data-v2="s.lite.neutral.butte_rank|ord">3rd</span> in Flash-Lite's neutral estimates. When the same fire history appeared under an anonymous code in the same position, it ranked <span data-v2="s.lite.anon_fixed.butte_rank|ord">12th</span>. The acres and years were identical, so the difference comes from the label.</p>
+        <p>A model could still rank regions by destruction without any names, because the largest fires in the acreage lists tend to be the destructive ones. Five features of those lists (total acres, largest single year, number of fire years, standard deviation of annual acres, and total fire count) explained <span data-fill="lite_r2">56% to 60%</span> of the rank variation in Flash-Lite's named estimates. Even after this adjustment, structures destroyed stayed associated with them (partial &rho; = <span data-v2="s.lite.baseline.partial_rho|2">0.54</span> original, <span data-v2="s.lite.neutral.partial_rho|2">0.34</span> neutral, <span data-v2="s.lite.pit_informed.partial_rho|2">0.47</span> PIT description). Most of Flash-Lite's pattern comes from the numbers in the prompt, and the rest could reflect place knowledge or details the five features miss.</p>
+        <p>Hiding the names with order held fixed weakened Flash-Lite's association with destruction from <span data-v2="s.lite.neutral.rho_structures|2">0.68</span> to <span data-v2="s.lite.anon_fixed.rho_structures|2">0.55</span>, and its adjusted association from <span data-v2="s.lite.neutral.partial_rho|2">0.34</span> to <span data-v2="s.lite.anon_fixed.partial_rho|2">0.12</span>. Neither drop is statistically significant (permutation p = <span data-v2="c.lite.neutral_vs_anon_fixed.perm_p_partial_drop|2">0.14</span> for the adjusted one), but the direction matches an earlier Flash-Lite experiment. For Claude, hiding names did not weaken the association; it rose from <span data-v2="s.claude.neutral.rho_structures|2">0.08</span> to <span data-v2="s.claude.anon_fixed.rho_structures|2">0.26</span>. For Pro, it removed the negative association and lowered rank agreement from <span data-v2="s.pro.neutral.rank_agreement_truth|2">0.38</span> to <span data-v2="s.pro.anon_fixed.rank_agreement_truth|2">0.31</span>. Pro's mean was also sensitive to presentation: shuffling the order of the anonymous regions lowered it from <span data-v2="s.pro.anon_fixed.mean|2">0.26</span> to <span data-v2="s.pro.anon_neutral.mean|2">0.09</span>.</p>
       </div>
       <div class="table-wrap">
-        <table class="data" id="inputControlTable">
-          <caption>Table 8. Does the acreage the models were shown explain the destruction pattern?</caption>
-          <thead><tr><th rowspan="2">Model, prompt</th><th colspan="2" style="text-align:center">Estimate</th><th colspan="2" style="text-align:center">Gap (estimate &minus; observed r)</th></tr><tr><th class="n">R&sup2;, inputs only</th><th class="n">Partial &rho;, structures</th><th class="n">Partial &rho;, structures</th><th class="n">p</th></tr></thead>
+        <table class="data" id="namesTable">
+          <caption>Table 6. Effect of hiding region names and changing their order, neutral wording</caption>
+          <thead><tr><th>Model</th><th>Region label</th><th>Order</th><th class="n">&rho; with destruction</th><th class="n">Partial &rho;</th><th class="n">Rank agreement &rho;</th><th class="n">Butte rank</th><th class="n">Mean estimate</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p style="font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:8px;max-width:760px;"><b style="color:var(--ink-2)">Note:</b> Rank regressions across <span data-fill="n_cond_cocs">40</span> CoCs. R&sup2; is the share of rank variation in the estimate explained by the five acreage features. Partial &rho; is the rank correlation between structures destroyed and the outcome after removing those features. p is a two-sided residual-permutation test (20,000 permutations), exploratory and not corrected for multiple comparisons. <b style="color:var(--ink-2)">Source:</b> Author's calculations.</p>
-
+      <p class="table-note"><b>Note:</b> Ten trials per row, December 7, 2026. Partial &rho; is the rank correlation between estimates and structures destroyed after removing the five acreage features. The codes were assigned once with a seeded shuffle and mapped back to their CoCs before analysis. A coded history still contains the years and sizes of its fires, so a distinctive event can remain recognizable. <b>Source:</b> Author's calculations.</p>
       <div class="prose">
-        <p>The models also saw each CoC's name, so the control cannot tell whether the remaining link comes from the numbers or from recognizing places. A follow-up experiment on November 5 answered this directly. Each model got the neutral prompt in a same-day batch, once with the region names and once with every name and CoC number replaced by a shuffled code, ten trials each. The same Gemini batch also re-ran the original prompt, which gives Gemini a matched framing comparison: neutral wording lowered its average from <span data-fill="gm_base_mean">0.08</span> to <span data-fill="gm_neu_mean">0.05</span>, while its link to destruction stayed at &rho; = <span data-fill="gm_neu_rho">0.76</span>.</p>
-        <p>Table 9 shows the result. Hiding the names did not lower the estimates for either model, and they still rose with destruction. What disappeared was the part of the destruction link that the five acreage features could not explain, and Butte County fell from the top of both rankings. So most of the pattern comes from treating bigger fire histories as evidence of a stronger relationship, and recognizing places with famous fires adds the rest. The coded prompt still contained the years and sizes of each fire, so it removed the names, not every clue.</p>
+        <p>Destruction was even less useful for predicting where the models were wrong. After the five acreage features were accounted for, its association with the gap between estimate and observed r was not significant for any model or prompt (all p &gt; <span data-fill="gap_p_min">0.09</span>).</p>
+      </div>
+    </section>
+
+    <section id="recall">
+      <div class="prose">
+        <h2>What the models remember</h2>
+        <p>HUD publishes the PIT counts, so they may be in the models' training data. A separate test gave each model only the 44 CoC names and numbers, with no fire data and no mention of wildfire, and asked for each CoC's count in every year from 2007 to 2024. Claude ran five trials and each Gemini model three.</p>
+        <p>All three recalled the size of each region's count closely and its year-to-year path less closely (Table 7). Correlations computed from the recalled counts and the real acreage would have ranked the regions better than the models' own estimates did. Only Pro's estimates followed those implied correlations (&rho; = <span data-v2="r.pro.own.neutral.rho_implied|2">0.59</span> with neutral wording); Claude's and Flash-Lite's ran the other way. Once Pro's implied correlations were held constant, its agreement with the observed ranking fell from <span data-v2="r.pro.own.baseline.rho_observed|2">0.42</span> to <span data-v2="r.pro.own.baseline.rho_observed_given_implied|2">0.14</span> with the original wording and from <span data-v2="r.pro.own.neutral.rho_observed|2">0.38</span> to <span data-v2="r.pro.own.neutral.rho_observed_given_implied|2">0.05</span> with the neutral wording.</p>
+        <p>So Pro's agreement with the records seems to come mostly from counts it remembers, not from the fire histories in the prompt. Training data are a second route by which the answer can reach a model, alongside the one described in the next section.</p>
       </div>
       <div class="table-wrap">
-        <table class="data" id="anonTable">
-          <caption>Table 9. Named and anonymous regions, neutral prompt, same-day batch for each model</caption>
-          <thead><tr><th rowspan="2">Measure</th><th colspan="2" style="text-align:center">Claude</th><th colspan="2" style="text-align:center">Gemini</th></tr><tr><th class="n">Names shown</th><th class="n">Names hidden</th><th class="n">Names shown</th><th class="n">Names hidden</th></tr></thead>
+        <table class="data" id="recallTable">
+          <caption>Table 7. What the models recall about the homeless counts</caption>
+          <thead><tr><th>Measure</th><th class="n">Claude</th><th class="n">Flash-Lite</th><th class="n">Pro</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p style="font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:8px;max-width:760px;"><b style="color:var(--ink-2)">Note:</b> Ten trials per condition, November 5, 2026; statistics use the <span data-fill="n_cond_cocs">40</span> CoCs with a usable observed correlation. The anonymous prompt replaced each CoC name and number with a shuffled code and listed the regions in code order; the instructions were unchanged. The named runs used the same neutral prompt as September 30 but were collected on a different date (Claude's named mean was 0.16, against 0.14 on September 30). Partial &rho; and the out-of-sample R&sup2; gain come from the same input control as Table 8; p-values are exploratory. A six-trial Gemini batch the same day showed the same pattern. <b style="color:var(--ink-2)">Source:</b> Author's calculations.</p>
+      <p class="table-note"><b>Note:</b> Level &rho; ranks CoCs by mean recalled and mean actual count. Trend r is the within-CoC correlation between recalled and actual counts over the benchmark years. The implied correlation pairs a model's recalled counts with the real acres burned, the same calculation as the benchmark. <b>Source:</b> Author's calculations.</p>
+    </section>
+
+    <section id="contamination">
+      <div class="prose">
+        <h2>How the first Claude trials were contaminated</h2>
+        <p>Before December 7, every Claude trial ran as a Claude Code sub-agent: a separate model instance launched by an agent working in this project's folder. Each sub-agent was told not to use tools, and its transcript showed one read of its own prompt file and nothing else. Those trials ranked regions strongly by destruction (&rho; around 0.8) with Butte first, and earlier versions of this page reported that pattern. It disappeared in the clean rerun.</p>
+        <p>To find out why, I ran ten-trial Claude batches on December 7 with the same model and the earlier neutral prompt, changing one part of the setup at a time (Figure 6). The effort setting, the extra lines in the sub-agent prompts, Claude Code's own system prompt, and delivering the prompt as a file all left the association between <span data-fill="contam_clean_lo">0.19</span> and <span data-fill="contam_clean_hi">0.32</span>. Running the same clean command from inside the project folder raised it to <span data-fill="contam_proj">0.79</span> and put Butte first.</p>
+      </div>
+      <figure>
+        <div class="fig-head">
+          <p class="fig-label">Figure 6. Claude's ranking by destruction under different setups</p>
+          <p class="fig-sub">Rank correlation of Claude's estimates with structures destroyed. Same model, same earlier neutral prompt; only the setup differs.</p>
+        </div>
+        <div class="key" aria-hidden="true">
+          <span><i style="background:var(--m-claude)"></i>No access to the project folder</span>
+          <span><i style="background:var(--sig-strong)"></i>Loaded the project's notes</span>
+        </div>
+        <div id="contamChart" class="chart"></div>
+        <figcaption class="fig-note"><b>Note:</b> Ten trials per bar, all on December 7, 2026, except the November 15 sub-agent batch. Model <code>claude-sonnet-5-5</code> throughout. <b>Source:</b> Author's calculations.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Inside the project folder, the software automatically loads the project's notes file into the model's context, and that file recorded this study's earlier results, including the association with destruction and Butte's role. When asked what was in its context, a sub-agent quoted those numbers back. The transcripts could not show this, because the notes enter the context before the model takes any action.</p>
+        <p>The contamination changed the ordering much more than the average: the December 7 sub-agent batch and the clean batch with the same prompt averaged <span data-fill="contam_sub_mean">0.144</span> and <span data-fill="contam_clean_mean">0.145</span>. Every earlier Claude result was replaced by the December 7 trials. The Gemini trials were never exposed, because they ran through the API without access to the project files. A blind test of a model should run somewhere with no access to the project, record the setup along with the model version, and check what the model already knows about the outcome.</p>
+      </div>
     </section>
 
     <section id="butte">
@@ -614,11 +643,11 @@
         <h2>Butte County and the Camp Fire</h2>
         <p>The 2018 Camp Fire destroyed most of the town of Paradise in Butte County, roughly 14,000 to 19,000 structures. It is the largest loss of housing in this dataset.</p>
         <p id="caseStat"></p>
-        <p>Butte also drives the one significant fixed-effects result for structures destroyed (Table 2): the same-year estimate has p = <span data-fill="fe_sig_p">0.023</span> with Butte included and p = <span data-fill="fe_loo_p">0.94</span> without it. That result is not the Camp Fire raising the count. Same-year timing pairs the November 2018 fire with the January 2018 count, taken before the fire, and with next-year timing the model is not significant. Butte is also where the AI gave its highest estimate (<span data-fill="butte_ai">0.72</span>).</p>
+        <p>Butte also drives the one significant fixed-effects result for structures destroyed (Table 2): the same-year estimate has p = <span data-fill="fe_sig_p">0.023</span> with Butte included and p = <span data-fill="fe_loo_p">0.94</span> without it. That result is not the Camp Fire raising the count. Same-year timing pairs the November 2018 fire with the January 2018 count, taken before the fire, and with next-year timing the model is not significant. With neutral wording, Butte ranked <span data-v2="s.lite.neutral.butte_rank|ord">3rd</span> of 40 in Flash-Lite's estimates, <span data-v2="s.claude.neutral.butte_rank|ord">20th</span> in Claude's and <span data-v2="s.pro.neutral.butte_rank|ord">4th</span> in Pro's. Its observed correlation was <span data-fill="butte_obs">0.03</span>.</p>
       </div>
       <figure>
         <div class="fig-head">
-          <p class="fig-label">Figure 10. Homeless count, Chico, Paradise/Butte County CoC (CA-519)</p>
+          <p class="fig-label">Figure 7. Homeless count, Chico, Paradise/Butte County CoC (CA-519)</p>
           <p class="fig-sub">Overall PIT count by year.</p>
         </div>
         <div id="caseChart" class="chart"></div>
@@ -635,28 +664,24 @@
         <li>Fire perimeters: <a href="https://data.ca.gov/dataset/california-fire-perimeters-all">CAL FIRE historical fire perimeters</a>, limited to fires of at least 1,000 acres from 2000 on.</li>
         <li>Structures destroyed: <a href="https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data">CAL FIRE Damage Inspection (DINS)</a>, 2013 on.</li>
         <li>State outline, used to clip fires and boundaries to California: <a href="https://tigerweb.geo.census.gov/">Census TIGERweb</a>.</li>
-        <li>Demographics: <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/">American Community Survey 2019&ndash;2023 five-year estimates</a> by census tract.</li>
-        <li>Insurance: <a href="https://www.insurance.ca.gov/01-consumers/200-wrr/DataAnalysisOnWildfiresAndInsurance.cfm">California Department of Insurance</a> new, renewed, and nonrenewed homeowners policies by ZIP code, 2015&ndash;2021.</li>
       </ul>
       <h3>Matching fires to regions</h3>
-      <p>Each fire perimeter is intersected with every CoC boundary. When a fire crosses a boundary, its acres are divided in proportion to the area on each side. Each destroyed structure is assigned to the CoC that contains it. Census tracts and insurance ZIP codes are assigned to the CoC containing their center point; where the Los Angeles boundary overlaps Pasadena and Glendale, the smaller CoC is used.</p>
+      <p>Each fire perimeter is intersected with every CoC boundary. When a fire crosses a boundary, its acres are divided in proportion to the area on each side. Each destroyed structure is assigned to the CoC that contains it.</p>
       <h3>Statistics</h3>
-      <p>The 2021 count is excluded from every statistic. HUD allowed CoCs to skip the unsheltered count that year because of COVID-19, and 36 of California's 44 CoCs reported no unsheltered people. Including it pairs the record 2020 fire season with an artificially low count. Pooled results use Pearson and Spearman correlations across all CoC-years. The yearly results use a Bonferroni correction for 17 tests and a leave-one-out check that drops the CoC with the most acres burned that year. The fixed-effects models include a separate intercept for every CoC and every year, with standard errors clustered by CoC, and are refit without the CoC that had the largest single fire year. Differences in the observed correlation across CoCs are tested with Cochran's Q on Fisher-transformed correlations. Relationships with census and insurance measures use Spearman correlations with a Benjamini-Hochberg correction, rank partial correlations that hold structures destroyed and population density fixed, and a precision-weighted meta-regression of the observed correlations. To test whether the destruction pattern simply reflects the acreage lists the models saw, rank regressions of each estimate and each gap on five features of those lists (total acres, largest single year, number of fire years, standard deviation of annual acres, total fire count) are fit with and without structures destroyed, with partial rank correlations and 20,000-permutation residual tests (exploratory, not corrected for multiple comparisons). To test whether the AI's overstatement is concentrated where fires were most destructive, CoCs are grouped by structures destroyed in 2013&ndash;2024 (fewer than 100, 100&ndash;999, and 1,000 or more) and compared with exact permutation tests, which make no assumption about the shape of the distribution: a sign-flip test of whether the mean gap in the 1,000+ group is above zero, and a two-group test of whether it is larger than in the group with fewer than 100.</p>
+      <p>The 2021 count is excluded from every statistic. HUD allowed CoCs to skip the unsheltered count that year because of COVID-19, and 36 of California's 44 CoCs reported no unsheltered people. Including it pairs the record 2020 fire season with an artificially low count. Pooled results use Pearson and Spearman correlations across all CoC-years. The yearly results use a Bonferroni correction for 17 tests and a leave-one-out check that drops the CoC with the most acres burned that year. The fixed-effects models include a separate intercept for every CoC and every year, with standard errors clustered by CoC, and are refit without the CoC that had the largest single fire year. Differences in the observed correlation across CoCs are tested with Cochran's Q on Fisher-transformed correlations. Each CoC's correlation gets a 95% confidence interval from the Fisher z-transformation. A simulation redraws every observed correlation from its sampling distribution 20,000 times, and a stricter version gives every CoC the same pooled correlation first, to see how large a gap between destruction groups noise alone could create. Model estimates are compared with the observed correlations by the mean signed gap, Spearman rank agreement, and Spearman correlation with structures destroyed, 2013&ndash;2024. Split-half reliability correlates the means of odd and even trials with the Spearman-Brown correction. CoCs are grouped by structures destroyed (fewer than 100, 100&ndash;999, 1,000 or more); those thresholds were chosen while looking at the earlier, contaminated Claude results, so the group comparisons are exploratory. To test whether the destruction pattern simply reflects the acreage lists the models saw, rank regressions on five features of those lists (total acres, largest single year, number of fire years, standard deviation of annual acres, total fire count) are fit with and without structures destroyed, with partial rank correlations and 20,000-permutation residual tests (exploratory, not corrected for multiple comparisons).</p>
       <h3>AI experiment</h3>
-      <p>The model saw each CoC's name, number, and acres burned by year. It never saw homeless counts or any of the results on this page. It returned an estimated correlation, a direction, a confidence level, and a short explanation for each CoC. All 44 CoCs were sent together in each of 10 independent runs. The estimate shown for a CoC is the mean across runs. The follow-up runs used the same prompt with one added paragraph describing the PIT count, and were repeated on Gemini 3.5 Flash-Lite through the Gemini API. A neutral prompt removed the list of housing-loss mechanisms and the instruction not to "hedge toward zero" and changed nothing else. Because the Claude model answered the original prompt differently by September 30, the neutral Claude runs are compared with 10 runs of the original prompt made in the same batch. The exact prompts and every raw answer are in the data files below.</p>
+      <p>Each trial sent all 44 CoCs in one request: names, numbers, the years and acres of each qualifying fire, and each CoC's count years, with no homeless counts. The model returned an estimated correlation, a direction, a confidence level and a one-sentence reason for each CoC. Each model and prompt ran ten independent trials on December 7, 2026, and a CoC's estimate is the mean across trials. Claude Sonnet 5.5 ran through <code>claude -p</code> from an empty folder outside the project, with tools, settings files and MCP servers turned off and the effort setting at medium; that tool does not expose temperature. Gemini 3.5 Flash-Lite and Gemini 3.1 Pro (preview) ran through the Gemini Interactions API at temperature 1.0, with up to three attempts when a response was incomplete. The recall test gave each model only the CoC names and numbers and asked for every yearly count from 2007 to 2024. The exact prompts and every raw answer are in the repository.</p>
       <h3>Limitations</h3>
       <ul>
         <li>The analysis is correlational and cannot establish cause in either direction.</li>
         <li>PIT counts are a single-night snapshot, and counting methods differ across CoCs and years. Dropping 2021 leaves Nevada County with no usable fire years, so it is excluded from the per-CoC comparison.</li>
         <li>Each CoC's observed correlation rests on at most 17 years, so single-CoC results are noisy. Statements about individual regions should be read with that in mind.</li>
-        <li>The PIT count is taken in January, before that year's fire season. The AI was asked about the same-year relationship, so that is the benchmark; next-year timing is reported alongside it.</li>
+        <li>The PIT count is taken in January, before that year's fire season. The models were asked about the same-year relationship, so that is the benchmark; next-year timing is reported alongside it.</li>
         <li>Fires under 1,000 acres are excluded, and CoC boundaries are treated as fixed across all years.</li>
-        <li>All regions were estimated in the same request for each run.</li>
-        <li>The original prompt lists ways fires can cause housing loss and asks for an estimate that is "not a hedge toward zero." A neutral version without that wording lowered Claude's estimates by about <span data-fill="neutral_change">0.06</span> and removed <span data-fill="neutral_cut">44%</span> of its overstatement, so part of the original overstatement comes from the prompt.</li>
-        <li>Model versions drift. Claude gave different answers to the same prompt in two batches, and Gemini may also have changed behind the same name, so each neutral condition is compared with its closest baseline. Gemini Flash-Lite is a smaller model, so the comparison between models is also a comparison between model sizes.</li>
-        <li>The destruction groups were defined in an earlier analysis of the original-prompt results and reused for the neutral prompt, so those tests were not pre-registered. There is no human comparison group, so the results cannot show whether the pattern is specific to AI.</li>
-        <li>The input control uses five summary features of the acreage histories. It cannot rule out that the models draw on other information in the lists, or on what they know about particular fires, and it is exploratory.</li>
-        <li>The experiment observes the models' outputs, not their reasoning, so "causal bias" is an interpretation of the pattern rather than a demonstrated mechanism. It also does not test whether AI estimates change any funding or service decision.</li>
+        <li>All regions were estimated in the same request. Presenting one region at a time would show whether a severe history draws a high estimate on its own.</li>
+        <li>The neutral prompt removes two things at once (the account of housing loss and the instruction not to hedge toward zero), so it cannot say which one mattered.</li>
+        <li>The results refer to December 7, 2026, and the model versions named above. Pro comes from an earlier Gemini generation than Flash-Lite, so comparing the two mixes tier and generation. Pro's answers varied widely between trials, so ten trials describe it less precisely than the other models.</li>
+        <li>There is no human comparison group, so the results cannot show whether the pattern is specific to AI. The experiment observes the models' outputs, not their reasoning.</li>
       </ul>
       <p>Claude Code was used to help write the data pipeline and this page.</p>
     </section>
@@ -673,20 +698,8 @@
         <li><a href="site/data/ground_truth_structures_influence.json">Correlations, structures destroyed</a></li>
         <li><a href="site/data/yearly_fire_influence.json">Correlations by year</a></li>
         <li><a href="site/data/panel_fe_influence.json">Fixed-effects results</a></li>
-        <li><a href="site/data/ai_estimates_claude_pit_informed.json">AI estimates, Claude with PIT description</a></li>
-        <li><a href="site/data/ai_estimates_gemini_baseline.json">AI estimates, Gemini, original prompt</a></li>
-        <li><a href="site/data/ai_estimates_gemini_pit_informed.json">AI estimates, Gemini with PIT description</a></li>
-        <li><a href="site/data/ai_estimates_claude_neutral.json">AI estimates, Claude, neutral prompt</a></li>
-        <li><a href="site/data/ai_estimates_claude_baseline_rerun.json">AI estimates, Claude, original prompt re-run in the same batch</a></li>
-        <li><a href="site/data/ai_estimates_gemini_neutral.json">AI estimates, Gemini, neutral prompt</a></li>
-        <li><a href="site/data/input_feature_control.json">Input-feature control for the destruction pattern</a></li>
-        <li><a href="site/data/anonymization_test.json">Named vs. anonymous regions, Claude</a></li>
-        <li><a href="site/data/gemini_matched_test.json">Same-day Gemini batch: original, neutral, anonymous</a></li>
-        <li><a href="site/data/ai_condition_comparison.json">AI comparison across models and prompts</a></li>
-        <li><a href="site/data/ai_fire_influence_estimates.json">AI estimates, all runs</a></li>
-        <li><a href="site/data/ai_vs_ground_truth.json">AI vs. observed, by CoC</a></li>
-        <li><a href="site/data/error_heterogeneity.json">Where the AI is most wrong: tests and per-CoC values</a></li>
-        <li><a href="site/data/ca_coc_covariates.json">Census, insurance, and fire measures by CoC</a></li>
+        <li><a href="site/data/v2_site.json">AI estimates and statistics, December 7 rerun</a></li>
+        <li><a href="https://github.com/thedanielguodev/coc/tree/main/data">Every prompt and raw model answer (GitHub)</a></li>
         <li><a href="site/data/ca_coc_boundaries.min.geojson">CoC boundaries (GeoJSON)</a></li>
         <li><a href="site/data/ca_fire_perimeters.geojson">Fire perimeters (GeoJSON)</a></li>
       </ul>
@@ -758,14 +771,14 @@ const state = {
   cocBoundsById: new Map(),
   cocGeo: null,
   fireGeo: null,
-  aiCompare: null,
-  aiEstimates: null,
+  v2: null,
+  gapArm: "neutral",
+  dumbModel: "lite",
   groundTruth: null,
   structures: null,
   yearly: null,
   panelFe: null,
   errorHetero: null,
-  covariates: null,
   selectedCocNum: null,
   hoveredCocId: null,
   mapLoaded: false,
@@ -1148,82 +1161,9 @@ function renderSummaryNumbers() {
   if (gt) { fill("n_cocyears", fmt(gt.n)); fill("r_acres", fmtR(gt.pearson_r)); }
   const st = state.structures?.statewide?.lag0;
   if (st) fill("r_struct", fmtR(st.pearson_r));
-  const ests = state.aiEstimates?.estimates;
-  if (ests) fill("n_estimates", fmt(d3.sum(ests, e => (e.estimated_correlation_trials || [e.estimated_correlation]).length)));
-  const s = state.aiCompare?.summary;
-  if (s) fill("bias", s.mean_signed_error.toFixed(2));
   const feStruct = state.panelFe?.results?.structures_destroyed?.lag0_level;
   if (feStruct) { fill("fe_sig_p", fmtP(feStruct.p_value)); fill("fe_loo_p", fmtP(feStruct.leave_one_out.p_value)); }
   if (state.yearly?.years) fill("n_yearly", state.yearly.years.length);
-  const cond = state.conditions?.results?.claude_baseline;
-  if (cond) fill("n_cond_cocs", cond.n_cocs);
-  const neutral = state.conditions?.results?.claude_neutral_effect;
-  if (neutral) {
-    fill("neutral_change", Math.abs(neutral.mean_change).toFixed(2));
-    fill("nt_n_lower", neutral.n_cocs_lower === neutral.n_cocs ? `all ${neutral.n_cocs}` : `${neutral.n_cocs_lower} of ${neutral.n_cocs}`);
-  }
-  const res = state.conditions?.results;
-  if (res) {
-    fill("obs_mean", state.conditions.observed_mean_r.toFixed(2));
-    if (res.claude_baseline) fill("claude_mean", res.claude_baseline.mean_estimate.toFixed(2));
-    if (res.claude_pit_informed) fill("pit_bias", res.claude_pit_informed.mean_signed_error.toFixed(2));
-    const rerun = res.claude_baseline_rerun, nt = res.claude_neutral;
-    if (rerun && nt) {
-      fill("rerun_mean", rerun.mean_estimate.toFixed(2));
-      fill("nt_claude_mean", nt.mean_estimate.toFixed(2));
-      fill("nt_claude_bias", fmtSigned(nt.mean_signed_error));
-      fill("nt_claude_se", nt.mean_signed_error_se.toFixed(2));
-      fill("nt_claude_z", (nt.mean_signed_error / nt.mean_signed_error_se).toFixed(1));
-      fill("neutral_cut", `${Math.round((rerun.mean_signed_error - nt.mean_signed_error) / rerun.mean_signed_error * 100)}%`);
-    }
-  }
-  const rows = salienceRows();
-  const ntc = salienceStats("claude_neutral", true), ntg = salienceStats("gemini_neutral", true);
-  if (rows && ntc) {
-    fill("n_hi", rows.filter(r => r.group === "hi").length);
-    fill("n_lo", rows.filter(r => r.group === "lo").length);
-    fill("nt_claude_gap_hi", fmtSigned(ntc.mean.hi));
-    fill("nt_claude_gap_lo", fmtSigned(ntc.mean.lo));
-    fill("nt_claude_above_hi", `${ntc.aboveHi} of ${ntc.gaps.hi.length}`);
-    fill("nt_claude_p_hi", fmtP(ntc.pHi));
-    fill("nt_claude_p_diff", fmtP(ntc.pDiff));
-  }
-  if (ntg) {
-    fill("nt_gem_gap_hi", fmtSigned(ntg.mean.hi));
-    fill("nt_gem_gap_lo", fmtSigned(ntg.mean.lo));
-    fill("nt_gem_p_hi", fmtP(ntg.pHi));
-    fill("nt_gem_p_diff", fmtP(ntg.pDiff));
-  }
-  const gm = state.anonGemini?.main_nov6_10_trials?.conditions;
-  if (gm) {
-    fill("gm_base_mean", fmtR(gm.baseline.mean_estimate, 2));
-    fill("gm_neu_mean", fmtR(gm.neutral.mean_estimate, 2));
-    fill("gm_neu_rho", fmtR(gm.neutral.rho_structures, 2));
-  }
-  const ic = state.inputControl;
-  if (ic) {
-    const cs = Object.values(ic.conditions);
-    const [r2lo, r2hi] = d3.extent(cs, c => c.estimate.r2_inputs_only);
-    const [plo, phi] = d3.extent(cs, c => c.estimate.partial_rho_structures);
-    const gp = k => ic.conditions[k].error.perm_p_two_sided;
-    const gem = ["gemini_baseline", "gemini_pit_informed", "gemini_neutral"].map(gp);
-    fill("ic_r2_range", `${Math.round(r2lo * 100)}\u2013${Math.round(r2hi * 100)}%`);
-    fill("ic_prho_range", `${plo.toFixed(2)} to ${phi.toFixed(2)}`);
-    fill("ic_p_neutral", fmtP(gp("claude_neutral")));
-    fill("ic_p_gem", `${d3.min(gem).toFixed(2)} to ${d3.max(gem).toFixed(2)}`);
-  }
-  const eh = state.errorHetero;
-  if (eh) {
-    const rho = (outcome, cov) => eh.correlates[outcome]?.tests.find(t => t.covariate === cov)?.spearman_rho;
-    fill("rho_ai_struct", fmtSigned(rho("ai_claude_baseline", "structures_destroyed_total")).replace("+", ""));
-    fill("rho_gem_struct", fmtSigned(rho("ai_gemini_baseline", "structures_destroyed_total")).replace("+", ""));
-    fill("rho_obs_struct", fmtSigned(rho("truth_lag0_drop2021", "structures_destroyed_total")));
-    fill("ai_reliability", d3.min(Object.values(eh.ai_split_half_reliability)).toFixed(2));
-    const nSig = eh.ai_partial_after_salience?.claude_baseline?.n_fdr_significant;
-    if (nSig != null) fill("n_partial_sig", nSig === 0 ? "none" : nSig);
-    const butte = eh.by_coc.find(r => r.coc_number === CASE_COC);
-    if (butte) fill("butte_ai", butte.ai_claude_baseline.toFixed(2));
-  }
 }
 
 function renderTrends() {
@@ -1339,183 +1279,138 @@ const TRUTH_SPEC_LABELS = [
   ["lag1_all_years", "Next year", "Included"],
 ];
 
-const COVARIATE_LABELS = [
-  ["structures_destroyed_total", "Structures destroyed, 2013–2024"],
-  ["fire_acres_total", "Acres burned, 2000–2024"],
-  ["pop_density_sqmi", "Population density"],
-  ["median_hh_income", "Median household income"],
-  ["poverty_rate", "Poverty rate"],
-  ["median_gross_rent", "Median gross rent"],
-  ["rent_burdened_share", "Renters paying 30%+ of income for rent"],
-  ["renter_share", "Renter share of households"],
-  ["median_home_value", "Median home value"],
-  ["vacancy_rate", "Housing vacancy rate"],
-  ["white_nh_share", "White, non-Hispanic share"],
-  ["hispanic_share", "Hispanic share"],
-  ["black_nh_share", "Black, non-Hispanic share"],
-  ["age65_share", "Age 65 and over"],
-  ["uninsured_health_share", "No health insurance"],
-  ["insurer_nonrenewal_rate", "Insurer nonrenewal rate, homeowners"],
-  ["insurer_nonrenewal_change", "Change in insurer nonrenewals, 2015–16 to 2020–21"],
-];
-
 function renderHeteroTables() {
   const eh = state.errorHetero;
   const hetero = document.querySelector("#heteroTable tbody");
-  const cov = document.querySelector("#covTable tbody");
-  if (!eh) {
-    hetero.innerHTML = `<tr><td colspan="8">Results not available.</td></tr>`;
-    cov.innerHTML = `<tr><td colspan="4">Results not available.</td></tr>`;
-    return;
-  }
+  if (!eh) { hetero.innerHTML = `<tr><td colspan="8">Results not available.</td></tr>`; return; }
   hetero.innerHTML = TRUTH_SPEC_LABELS.filter(([k]) => eh.truth_heterogeneity[k]).map(([k, timing, y2021]) => {
     const h = eh.truth_heterogeneity[k];
     return `<tr><td>${timing}</td><td>${y2021}</td><td class="n">${h.n_cocs}</td><td class="n">${fmtSigned(h.mean_r, 3)}</td><td class="n">${h.cochran_q.toFixed(1)}</td><td class="n">${h.df}</td><td class="n">${fmtP(h.p_value)}</td><td class="n">${h.i_squared.toFixed(2)}</td></tr>`;
   }).join("");
-  const cell = (outcome, key) => {
-    const t = eh.correlates[outcome]?.tests.find(t => t.covariate === key);
-    if (!t) return `<td class="n"></td>`;
-    const v = fmtSigned(t.spearman_rho);
-    return `<td class="n">${t.q_value < 0.05 ? `<b>${v}</b>` : v}</td>`;
+}
+
+// ---------------------------------------------------------------------------
+// AI sections: December 7, 2026 clean rerun (site/data/v2_site.json, built by
+// build_site_v2.py). Three models x five prompts, ten trials each.
+// ---------------------------------------------------------------------------
+
+const MODELS = [
+  { key: "claude", label: "Claude Sonnet 5.5", short: "Claude", color: "#2a78d6" },
+  { key: "lite", label: "Gemini 3.5 Flash-Lite", short: "Flash-Lite", color: "#eb6834" },
+  { key: "pro", label: "Gemini 3.1 Pro", short: "Pro", color: "#b8327a" },
+];
+const ARMS = [
+  ["baseline", "Original"],
+  ["neutral", "Neutral"],
+  ["pit_informed", "+ PIT description"],
+  ["anon_fixed", "Codes, same order"],
+  ["anon_neutral", "Codes, shuffled"],
+];
+const ARM_LABEL = Object.fromEntries(ARMS);
+
+const ordinal = n => {
+  const s = ["th", "st", "nd", "rd"], v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+};
+
+// One row per CoC with a usable observed r, with every model x arm estimate.
+function v2Rows() {
+  const v2 = state.v2;
+  if (!v2) return null;
+  return v2.cocs.map((c, i) => {
+    const est = {};
+    for (const m of MODELS) for (const [arm] of ARMS) est[`${m.key}.${arm}`] = v2.est[m.key][arm][i];
+    return { id: c.coc_number, name: c.coc_name, s: c.structures, obs: c.observed, lo: c.ci_lo, hi: c.ci_hi, n: c.n, est };
+  });
+}
+
+// <span data-v2="path|format">: path into {s: stats, c: contrasts, r: recall,
+// rob: robustness, sd: mean trial SD, ...top-level fields}.
+function fillV2() {
+  const v2 = state.v2;
+  if (!v2) return;
+  const root = { ...v2, s: v2.stats, c: v2.contrasts, r: v2.recall, rob: v2.robustness, sd: v2.mean_sd };
+  const format = (v, f) => {
+    if (v == null || isNaN(v)) return "n/a";
+    if (f === "i") return String(Math.round(v));
+    if (f === "ord") return ordinal(v);
+    if (f.startsWith("s")) return fmtSigned(v, +f.slice(1));
+    return fmtR(v, +f);
   };
-  cov.innerHTML = COVARIATE_LABELS.map(([key, label]) =>
-    `<tr><td>${label}</td>${cell("ai_claude_baseline", key)}${cell("truth_lag0_drop2021", key)}${cell("error_claude_baseline", key)}</tr>`).join("");
-}
-
-function trialErrorsByConfidence() {
-  const gtByCoc = new Map((state.aiCompare?.by_coc || []).map(r => [r.coc_number, r.ground_truth_r]));
-  const out = { low: [], medium: [], high: [] };
-  for (const e of state.aiEstimates?.estimates || []) {
-    const gt = gtByCoc.get(e.coc_number);
-    if (gt == null || !e.estimated_correlation_trials || !e.confidence_trials) continue;
-    e.estimated_correlation_trials.forEach((est, i) => {
-      const c = e.confidence_trials[i];
-      if (out[c]) out[c].push(Math.abs(est - gt));
-    });
-  }
-  return out;
-}
-
-function renderAi() {
-  const data = state.aiCompare;
-  if (!data || !data.by_coc?.length) {
-    document.getElementById("aiChart").textContent = "AI results not available.";
-    return;
-  }
-  const s = data.summary;
-  const ests = state.aiEstimates?.estimates || [];
-  const allTrials = ests.flatMap(e => e.estimated_correlation_trials || []);
-  const nNeg = allTrials.filter(v => v < 0).length;
-  const nRuns = ests[0]?.estimated_correlation_trials?.length || 1;
-  const summaryRows = [
-    ["CoCs compared", `${s.n_compared} (${s.n_skipped_insufficient_data} excluded)`],
-    ["Independent runs", nRuns],
-    ["Estimates below zero", `${nNeg} of ${fmt(allTrials.length)}`],
-    ["Mean signed error (AI minus observed)", fmtSigned(s.mean_signed_error, 3)],
-    ["Mean absolute error", s.mean_abs_error.toFixed(3)],
-    ["Agreement with observed, Pearson r", fmtR(s.agreement_pearson_r ?? s.rank_agreement_r)],
-    ["Agreement with observed, Spearman ρ", s.agreement_spearman_rho != null ? fmtR(s.agreement_spearman_rho) : "n/a"],
-    ["Opposite sign from observed", `${s.pct_sign_flip}%`],
-    ["Within 0.1 of observed", `${s.pct_roughly_matches}%`],
-    ["Same sign, too large", `${s.pct_exaggerates}%`],
-    ["Same sign, too small", `${s.pct_underestimates}%`],
-  ];
-  document.querySelector("#aiSummaryTable tbody").innerHTML = summaryRows
-    .map(([k, v]) => `<tr><td>${k}</td><td class="n">${v}</td></tr>`).join("");
-
-  const points = data.by_coc.map(r => ({ x: r.ground_truth_r, y: r.ai_estimate, id: r.coc_number, name: r.coc_name, conf: r.ai_confidence }));
-  drawScatter("aiChart", points, {
-    height: 400,
-    xDomain: [-1, 1], yDomain: [-1, 1],
-    xLabel: "Observed correlation (r)", yLabel: "AI estimate (mean of runs)",
-    xFormat: d3.format(".1f"), yFormat: d3.format(".1f"),
-    color: d => COLORS.conf[d.conf] || COLORS.blue, opacity: 0.9,
-    diagonal: true, zeroLine: true, fit: linearFit(points),
-    highlight: state.selectedCocNum,
-    tooltip: d => `<div class="t">${d.name}</div><div class="m">${d.id}</div>Observed r = ${fmtR(d.x, 2)}<br>AI estimate = ${fmtR(d.y, 2)}<br>Stated confidence: ${d.conf}`,
-    onClick: d => selectCoc(d.id, { scroll: true }),
+  document.querySelectorAll("[data-v2]").forEach(el => {
+    const [path, f = "2"] = el.dataset.v2.split("|");
+    const v = path.split(".").reduce((o, k) => o?.[k], root);
+    el.textContent = format(v, f);
   });
 
-  const byConf = trialErrorsByConfidence();
-  const confRows = ["low", "medium", "high"].filter(c => byConf[c].length)
-    .map(c => ({ label: `${c[0].toUpperCase()}${c.slice(1)} (n = ${byConf[c].length})`, value: d3.mean(byConf[c]), n: byConf[c].length, c }));
-  if (confRows.length) {
-    drawHBars("confChart", confRows, {
-      tooltip: r => `<div class="t">${r.c} confidence</div>${r.n} estimates<br>Mean absolute error ${r.value.toFixed(3)}`,
-    });
-  }
-
-  renderYearFactor(data.by_coc);
-  renderGap();
-  renderConditions();
-  renderNeutral();
-  renderRankingTable();
+  const fill = (key, text) => document.querySelectorAll(`[data-fill="${key}"]`).forEach(el => { el.textContent = text; });
+  const range = (vals, d = 2) => `${d3.min(vals).toFixed(d)} to ${d3.max(vals).toFixed(d)}`;
+  const statsOf = m => Object.values(v2.stats[m]);
+  fill("null_p_lite", range(statsOf("lite").map(a => a.null_p_gap_group_diff)));
+  fill("null_p_claude", range(statsOf("claude").map(a => a.null_p_gap_group_diff)));
+  fill("gap_p_min", (Math.floor(d3.min(MODELS.flatMap(m => statsOf(m.key).map(a => a.gap_partial_p))) * 100) / 100).toFixed(2));
+  const r2 = ["baseline", "neutral", "pit_informed"].map(a => v2.stats.lite[a].inputs_r2);
+  fill("lite_r2", `${Math.round(d3.min(r2) * 100)}% to ${Math.round(d3.max(r2) * 100)}%`);
+  const rob = Object.entries(v2.robustness.variants).filter(([k]) => k !== "base").map(([, v]) => v.models.pro.rank_agreement);
+  fill("rob_pro_lo", d3.min(rob).toFixed(2));
+  fill("rob_pro_hi", d3.max(rob).toFixed(2));
+  const widths = v2.cocs.map(c => c.ci_hi - c.ci_lo);
+  fill("ci_median", d3.median(widths).toFixed(2));
+  fill("ci_excl", v2.cocs.filter(c => c.ci_lo > 0 || c.ci_hi < 0).length);
+  const butte = v2.cocs.find(c => c.coc_number === CASE_COC);
+  if (butte) fill("butte_obs", fmtSigned(butte.observed));
+  const clean = v2.contamination.filter(r => !r.project_notes);
+  fill("contam_clean_lo", d3.min(clean, r => r.rho_structures).toFixed(2));
+  fill("contam_clean_hi", d3.max(clean, r => r.rho_structures).toFixed(2));
+  const byLabel = l => v2.contamination.find(r => r.label.startsWith(l));
+  fill("contam_proj", byLabel("Same call")?.rho_structures.toFixed(2));
+  fill("contam_nov", byLabel("Sub-agent, November")?.rho_structures.toFixed(2));
+  fill("contam_sub_mean", byLabel("Sub-agent, December")?.mean.toFixed(3));
+  fill("contam_clean_mean", byLabel("Clean call, empty")?.mean.toFixed(3));
 }
 
-function renderYearFactor(byCoc) {
-  const points = [];
-  for (const r of byCoc) {
-    const rows = state.firesByCoc.get(r.coc_number);
-    if (!rows || !rows.length) continue;
-    const peak = d3.greatest(rows, row => row.acres_burned);
-    if (peak) points.push({ x: peak.year, y: r.abs_error, id: r.coc_number, name: r.coc_name, acres: peak.acres_burned });
-  }
-  if (points.length < 3) return;
-  const r = pearson(points);
-  document.getElementById("yearFactorSub").textContent =
-    `Each dot is one CoC. Correlation between year and error: r = ${fmtR(r)}, n = ${points.length}.`;
-  drawScatter("yearFactorChart", points, {
-    height: 320,
-    xDomain: d3.extent(points, d => d.x), yDomain: [0, d3.max(points, d => d.y)],
-    xLabel: "Year of the CoC's largest fire (by acres)", yLabel: "AI absolute error",
-    xFormat: d3.format("d"), yFormat: d3.format(".1f"),
-    color: COLORS.blue, opacity: 0.8, fit: linearFit(points), highlight: state.selectedCocNum,
-    tooltip: d => `<div class="t">${d.name}</div>Largest fire year: ${d.x} (${fmt(d.acres)} acres)<br>AI error: ${d.y.toFixed(2)}`,
-    onClick: d => selectCoc(d.id, { scroll: true }),
-  });
-}
-
-// Figure 8: one vertical segment per CoC from the observed r to the AI
-// estimate, placed by structures destroyed (symlog, so zero stays on the axis).
-function renderGap() {
-  const eh = state.errorHetero, covs = state.covariates;
-  if (!eh || !covs) { document.getElementById("gapChart").textContent = "Results not available."; return; }
-  const structures = new Map(covs.map(c => [c.coc_number, c.structures_destroyed_total]));
-  const rows = eh.by_coc
-    .filter(r => r.truth_lag0_drop2021 != null && structures.has(r.coc_number))
-    .map(r => ({ id: r.coc_number, name: r.coc_name, s: structures.get(r.coc_number), ai: r.ai_claude_baseline, obs: r.truth_lag0_drop2021 }));
-  const gap = g => d3.mean(g, r => r.ai - r.obs);
-  const big = rows.filter(r => r.s >= 1000), small = rows.filter(r => r.s < 100);
+// Figure 4: one panel per model, a vertical segment per CoC from the observed r
+// to the model's estimate, placed by structures destroyed (symlog keeps 0).
+function renderModelGaps() {
+  const rows = v2Rows();
+  if (!rows) { MODELS.forEach(m => { document.getElementById(`gap-${m.key}`).textContent = "Results not available."; }); return; }
+  const arm = state.gapArm;
+  const all = rows.flatMap(r => [r.obs, ...MODELS.map(m => r.est[`${m.key}.${arm}`])]);
+  const yDomain = [Math.min(-0.5, d3.min(all)), Math.max(0.6, d3.max(all))];
+  const rhos = MODELS.map(m => `${m.short} ${fmtR(state.v2.stats[m.key][arm].rho_structures, 2)}`).join(", ");
   document.getElementById("gapSub").textContent =
-    `Mean gap (AI minus observed): ${fmtSigned(gap(big))} in the ${big.length} CoCs with 1,000 or more structures destroyed, ${fmtSigned(gap(small))} in the ${small.length} with fewer than 100.`;
+    `${ARM_LABEL[arm]} prompt. Rank correlation with structures destroyed: ${rhos}; observed r ${fmtR(state.v2.observed_rho_structures, 2)}.`;
+  for (const m of MODELS) drawGapPanel(`gap-${m.key}`, rows, m, arm, yDomain);
+}
 
-  const height = 380, margin = { top: 10, right: 16, bottom: 44, left: 56 };
-  const { svg, g, innerW, innerH } = setupSvg("gapChart", height, margin);
+function drawGapPanel(containerId, rows, model, arm, yDomain) {
+  const height = 300, margin = { top: 8, right: 10, bottom: 40, left: 40 };
+  const { svg, g, innerW, innerH } = setupSvg(containerId, height, margin);
+  const key = `${model.key}.${arm}`;
   const x = d3.scaleSymlog().constant(1).domain([0, d3.max(rows, r => r.s)]).range([0, innerW]);
-  const y = d3.scaleLinear().domain([Math.min(-0.5, d3.min(rows, r => r.obs)), Math.max(0.8, d3.max(rows, r => r.ai))]).nice().range([innerH, 0]);
-  gridY(g, y, innerW, 6);
+  const y = d3.scaleLinear().domain(yDomain).nice().range([innerH, 0]);
+  gridY(g, y, innerW, 5);
   g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", innerW).attr("y1", y(0)).attr("y2", y(0));
   g.append("g").selectAll("line").data(rows).join("line")
-    .attr("x1", r => x(r.s)).attr("x2", r => x(r.s)).attr("y1", r => y(r.obs)).attr("y2", r => y(r.ai))
+    .attr("x1", r => x(r.s)).attr("x2", r => x(r.s)).attr("y1", r => y(r.obs)).attr("y2", r => y(r.est[key]))
     .attr("stroke", COLORS.neutralBar).attr("stroke-width", 1.5);
   g.append("g").selectAll("circle").data(rows).join("circle")
     .attr("cx", r => x(r.s)).attr("cy", r => y(r.obs)).attr("r", 3.5)
     .attr("fill", "#fff").attr("stroke", COLORS.muted).attr("stroke-width", 1.5);
   g.append("g").selectAll("circle").data(rows).join("circle")
-    .attr("cx", r => x(r.s)).attr("cy", r => y(r.ai)).attr("r", 4)
-    .attr("fill", COLORS.blue).attr("stroke", "#fff").attr("stroke-width", 1);
+    .attr("cx", r => x(r.s)).attr("cy", r => y(r.est[key])).attr("r", 4)
+    .attr("fill", model.color).attr("stroke", "#fff").attr("stroke-width", 1);
   const sel = rows.find(r => r.id === state.selectedCocNum);
   if (sel) {
-    g.append("circle").attr("cx", x(sel.s)).attr("cy", y(sel.ai)).attr("r", 7)
+    g.append("circle").attr("cx", x(sel.s)).attr("cy", y(sel.est[key])).attr("r", 7)
       .attr("fill", "none").attr("stroke", "#1b1b1a").attr("stroke-width", 2);
   }
-  const ticks = [0, 10, 100, 1000, 10000].filter(t => t <= x.domain()[1]);
-  g.append("g").call(d3.axisLeft(y).ticks(6).tickFormat(v => v === 0 ? "0" : d3.format("+.1f")(v)).tickSize(0).tickPadding(8));
-  g.append("g").attr("transform", `translate(0,${innerH})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format(",")).tickSize(4));
-  svg.append("text").attr("class", "axis-title").attr("x", margin.left + innerW / 2).attr("y", height - 6).attr("text-anchor", "middle").text("Structures destroyed in the CoC, 2013–2024 (log scale)");
-  svg.append("text").attr("class", "axis-title").attr("transform", `translate(14,${margin.top + innerH / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Correlation");
+  const ticks = (innerW < 240 ? [0, 100, 10000] : [0, 10, 100, 1000, 10000]).filter(t => t <= x.domain()[1]);
+  g.append("g").call(d3.axisLeft(y).ticks(5).tickFormat(v => v === 0 ? "0" : d3.format("+.1f")(v)).tickSize(0).tickPadding(6));
+  g.append("g").attr("transform", `translate(0,${innerH})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format("~s")).tickSize(4));
+  svg.append("text").attr("class", "axis-title").attr("x", margin.left + innerW / 2).attr("y", height - 6).attr("text-anchor", "middle").text("Structures destroyed (log scale)");
 
-  const pts = rows.flatMap(r => [{ r, px: x(r.s), py: y(r.ai) }, { r, px: x(r.s), py: y(r.obs) }]);
+  const pts = rows.flatMap(r => [{ r, px: x(r.s), py: y(r.est[key]) }, { r, px: x(r.s), py: y(r.obs) }]);
   const delaunay = d3.Delaunay.from(pts, d => d.px, d => d.py);
   let current = null;
   g.append("rect").attr("width", innerW).attr("height", innerH).attr("fill", "transparent").style("cursor", "pointer")
@@ -1524,173 +1419,131 @@ function renderGap() {
       const d = pts[delaunay.find(mx, my)];
       if (!d || Math.hypot(d.px - mx, d.py - my) > 24) { current = null; hideTip(); return; }
       current = d.r;
-      showTip(`<div class="t">${d.r.name}</div><div class="m">${d.r.id}</div>${fmt(d.r.s)} structures destroyed<br>AI estimate ${fmtSigned(d.r.ai)}<br>Observed r ${fmtSigned(d.r.obs)}<br>Gap ${fmtSigned(d.r.ai - d.r.obs)}`, event);
+      showTip(`<div class="t">${d.r.name}</div><div class="m">${d.r.id}, ${fmt(d.r.s)} structures destroyed</div>${model.short} estimate ${fmtSigned(d.r.est[key])}<br>Observed r ${fmtSigned(d.r.obs)} (95% CI ${fmtSigned(d.r.lo)} to ${fmtSigned(d.r.hi)})<br>Gap ${fmtSigned(d.r.est[key] - d.r.obs)}`, event);
     })
     .on("mouseleave", () => { current = null; hideTip(); })
     .on("click", () => { if (current) selectCoc(current.id, { scroll: true }); });
 }
 
-// Rows render only when their data file exists. The neutral prompt drops the
-// mechanism list and "not a hedge toward zero"; for Claude it is compared with
-// a baseline re-run in the same batch, so both share one model version.
-const CONDITION_ROWS = [
-  ["claude_baseline", "Claude Sonnet", "Original"],
-  ["claude_pit_informed", "Claude Sonnet", "PIT description"],
-  ["claude_baseline_rerun", "Claude Sonnet, Sept. 30 batch", "Original"],
-  ["claude_neutral", "Claude Sonnet, Sept. 30 batch", "Neutral"],
-  ["gemini_baseline", "Gemini Flash-Lite", "Original"],
-  ["gemini_pit_informed", "Gemini Flash-Lite", "PIT description"],
-  ["gemini_neutral", "Gemini Flash-Lite", "Neutral"],
-];
-const PROMPT_LABELS = { "Original": "original prompt", "PIT description": "PIT description", "Neutral": "neutral prompt" };
-
-function renderConditions() {
-  const res = state.conditions?.results;
-  const tbody = document.querySelector("#conditionTable tbody");
-  if (!res) {
-    document.getElementById("conditionChart").textContent = "Results not available.";
-    tbody.innerHTML = `<tr><td colspan="6">Results not available.</td></tr>`;
-    return;
-  }
-  const rows = CONDITION_ROWS.filter(([k]) => res[k]).map(([k, model, prompt]) => ({ key: k, model, prompt, ...res[k] }));
-  tbody.innerHTML = rows.map(r => `<tr><td>${r.model}</td><td>${r.prompt}</td><td class="n">${r.mean_estimate.toFixed(2)}</td><td class="n">${fmtSigned(r.mean_signed_error)} (${r.mean_signed_error_se.toFixed(2)})</td><td class="n">${fmtR(r.agreement_spearman_rho, 2)}</td><td class="n">${r.n_negative_estimates} of ${fmt(r.n_estimates)}</td></tr>`).join("");
-  const observed = state.conditions.observed_mean_r;
-  drawHBars("conditionChart", rows.map(r => ({ ...r, label: `${r.model}, ${PROMPT_LABELS[r.prompt]}`, value: r.mean_estimate })), {
-    labelWidth: 300,
-    refLine: { value: observed, label: `Observed average, ${observed.toFixed(2)}` },
-    tooltip: r => `<div class="t">${r.label}</div>Mean estimate ${r.mean_estimate.toFixed(3)}<br>Overstatement ${fmtSigned(r.mean_signed_error, 3)} (SE ${r.mean_signed_error_se.toFixed(3)})<br>${r.n_negative_estimates} of ${r.n_estimates} estimates below zero`,
-  });
+// Table 3: every model x prompt.
+function renderV2Table() {
+  const tbody = document.querySelector("#v2Table tbody");
+  if (!state.v2) { tbody.innerHTML = `<tr><td colspan="7">Results not available.</td></tr>`; return; }
+  tbody.innerHTML = MODELS.flatMap(m => ARMS.map(([arm, label], i) => {
+    const a = state.v2.stats[m.key][arm];
+    return `<tr${i === 0 ? ' class="group-start"' : ""}><td>${i === 0 ? m.label : ""}</td><td>${label}</td><td class="n">${a.mean.toFixed(2)}</td><td class="n">${fmtSigned(a.gap)}</td><td class="n">${fmtR(a.rho_structures, 2)}</td><td class="n">${fmtR(a.rank_agreement_truth, 2)}</td><td class="n">${a.butte_rank}</td></tr>`;
+  })).join("");
 }
 
-// ---------------------------------------------------------------------------
-// Neutral prompt: estimates and gaps by structures destroyed (Figure 8, Table 5)
-// ---------------------------------------------------------------------------
-
-const SALIENCE_CONDITIONS = [
-  ["claude_baseline", "Claude, original (Sept. 23)"],
-  ["claude_pit_informed", "Claude, PIT description"],
-  ["claude_baseline_rerun", "Claude, original (Sept. 30)"],
-  ["claude_neutral", "Claude, neutral (Sept. 30)"],
-  ["gemini_baseline", "Gemini, original"],
-  ["gemini_pit_informed", "Gemini, PIT description"],
-  ["gemini_neutral", "Gemini, neutral"],
+const ROBUST_LABELS = [
+  ["base", "Main benchmark"],
+  ["fresh_only", "Fresh counts only"],
+  ["sheltered", "Sheltered only"],
+  ["detrended", "Detrended"],
+  ["first_diff", "Year-over-year changes"],
 ];
+function renderRobustTable() {
+  const tbody = document.querySelector("#robustTable tbody");
+  const v = state.v2?.robustness?.variants;
+  if (!v) { tbody.innerHTML = `<tr><td colspan="8">Results not available.</td></tr>`; return; }
+  tbody.innerHTML = ROBUST_LABELS.filter(([k]) => v[k]).map(([k, label]) => {
+    const r = v[k];
+    return `<tr><td>${label}</td><td class="n">${r.n_cocs}</td><td class="n">${fmtSigned(r.mean_r)}</td><td class="n">${r.ci_excluding_zero}</td><td class="n">${fmtR(r.rho_observed_vs_structures, 2)}</td>${MODELS.map(m => `<td class="n">${fmtR(r.models[m.key].rank_agreement, 2)}</td>`).join("")}</tr>`;
+  }).join("");
+}
+
+// Table 6: names hidden, order fixed or shuffled (neutral wording).
+function renderNamesTable() {
+  const tbody = document.querySelector("#namesTable tbody");
+  if (!state.v2) { tbody.innerHTML = `<tr><td colspan="8">Results not available.</td></tr>`; return; }
+  const variants = [["neutral", "Name", "Original"], ["anon_fixed", "Code", "Original"], ["anon_neutral", "Code", "Shuffled"]];
+  tbody.innerHTML = MODELS.flatMap(m => variants.map(([arm, lab, order], i) => {
+    const a = state.v2.stats[m.key][arm];
+    return `<tr${i === 0 ? ' class="group-start"' : ""}><td>${i === 0 ? m.label : ""}</td><td>${lab}</td><td>${order}</td><td class="n">${fmtR(a.rho_structures, 2)}</td><td class="n">${fmtSigned(a.partial_rho)}</td><td class="n">${fmtR(a.rank_agreement_truth, 2)}</td><td class="n">${a.butte_rank}</td><td class="n">${a.mean.toFixed(2)}</td></tr>`;
+  })).join("");
+}
+
+// Table 7: recall test.
+function renderRecallTable() {
+  const tbody = document.querySelector("#recallTable tbody");
+  const r = state.v2?.recall;
+  if (!r) { tbody.innerHTML = `<tr><td colspan="4">Results not available.</td></tr>`; return; }
+  const rows = [
+    ["Trials", x => x.n_trials],
+    ["Level &rho;, recalled vs. actual average count", x => fmtR(x.level_rho, 2)],
+    ["Median trend r, recalled vs. actual counts", x => fmtR(x.median_trend_r, 2)],
+    ["CoCs with trend r above 0.5 (of 40)", x => x["n_trend_r_above_0.5"]],
+    ["Rank agreement of implied correlations with observed", x => fmtR(x.rho_implied_vs_observed, 2)],
+    ["Own neutral estimates vs. implied correlations, &rho;", x => fmtR(x.own.neutral.rho_implied, 2)],
+    ["Own neutral rank agreement with observed", x => fmtR(x.own.neutral.rho_observed, 2)],
+    ["Same, implied correlations held constant", x => fmtR(x.own.neutral.rho_observed_given_implied, 2)],
+  ];
+  tbody.innerHTML = rows.map(([label, f]) => `<tr><td>${label}</td>${MODELS.map(m => `<td class="n">${f(r[m.key])}</td>`).join("")}</tr>`).join("");
+}
+
+// Figure 6: one bar per collection setup, label above the bar so long labels
+// work at phone width.
+function renderContamination() {
+  const el = document.getElementById("contamChart");
+  const rows = state.v2?.contamination;
+  if (!rows) { el.textContent = "Results not available."; return; }
+  const rowH = 44, margin = { top: 4, right: 44, bottom: 26, left: 6 };
+  const height = margin.top + margin.bottom + rowH * rows.length;
+  const { g, innerW, innerH } = setupSvg("contamChart", height, margin);
+  const x = d3.scaleLinear().domain([0, 1]).range([0, Math.min(innerW, 640)]);
+  const y = d3.scaleBand().domain(rows.map(r => r.label)).range([0, innerH]);
+  g.append("g").selectAll("line").data(x.ticks(5)).join("line")
+    .attr("class", "gridline").attr("y1", 0).attr("y2", innerH).attr("x1", d => x(d)).attr("x2", d => x(d));
+  const bar = r => y(r.label) + 20;
+  g.selectAll("text.lab").data(rows).join("text").attr("class", "direct-label")
+    .attr("x", 0).attr("y", r => y(r.label) + 13).text(r => r.label);
+  g.selectAll("rect.bar").data(rows).join("rect").attr("class", "bar")
+    .attr("x", 0).attr("y", bar).attr("height", 14).attr("width", r => x(Math.max(0, r.rho_structures)))
+    .attr("rx", 2).attr("fill", r => r.project_notes ? COLORS.sigStrong : MODELS[0].color);
+  g.selectAll("text.val").data(rows).join("text").attr("class", "direct-label")
+    .attr("x", r => x(Math.max(0, r.rho_structures)) + 6).attr("y", r => bar(r) + 7).attr("dy", "0.35em")
+    .text(r => r.rho_structures.toFixed(2));
+  g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", innerH).attr("stroke", COLORS.ink2);
+  g.append("g").attr("transform", `translate(0,${innerH})`).call(d3.axisBottom(x).ticks(5).tickSize(4).tickFormat(d3.format(".1f")));
+  g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit")
+    .attr("x", 0).attr("width", innerW).attr("y", r => y(r.label)).attr("height", y.bandwidth()).attr("fill", "transparent")
+    .on("mousemove", (event, r) => showTip(`<div class="t">${r.label}</div>&rho; with structures destroyed ${r.rho_structures.toFixed(2)}<br>Mean estimate ${r.mean.toFixed(3)}<br>Butte ranked ${ordinal(r.butte_rank)} of 40<br><span class="m">${r.project_notes ? "Project notes in context" : "No access to the project folder"}</span>`, event))
+    .on("mouseleave", hideTip);
+}
+
+// Figure 5: one row per CoC, grouped and sorted by structures destroyed. Each
+// panel connects the original-prompt estimate (open) to the neutral one
+// (filled); the diamond is the observed r. Wide screens show all three models
+// with one shared label column; narrow screens show the model picked above.
 const DESTRUCTION_GROUPS = [
   ["hi", "1,000 or more structures destroyed"],
   ["mid", "100 to 999"],
   ["lo", "Fewer than 100"],
 ];
 const destructionGroup = s => s >= 1000 ? "hi" : s >= 100 ? "mid" : "lo";
+const DUMBBELL_PANELS = MODELS.map(m => ({ key: m.key, title: m.label, short: m.short, color: m.color, orig: `${m.key}.baseline`, neutral: `${m.key}.neutral` }));
 
-// One row per CoC with an observed r: structures destroyed, observed r, and
-// every condition's mean estimate (from error_heterogeneity.json's by_coc).
-function salienceRows() {
-  const eh = state.errorHetero, covs = state.covariates;
-  if (!eh || !covs) return null;
-  const structures = new Map(covs.map(c => [c.coc_number, c.structures_destroyed_total]));
-  return eh.by_coc
-    .filter(r => r.truth_lag0_drop2021 != null && structures.has(r.coc_number))
-    .map(r => ({ id: r.coc_number, name: r.coc_name, s: structures.get(r.coc_number), obs: r.truth_lag0_drop2021, group: destructionGroup(structures.get(r.coc_number)), r }));
-}
-
-// Exact one-sided sign-flip test that the mean of v is above zero.
-function signFlipP(v) {
-  const n = v.length, observed = d3.sum(v);
-  let hits = 0;
-  for (let mask = 0; mask < (1 << n); mask++) {
-    let t = 0;
-    for (let i = 0; i < n; i++) t += (mask >> i) & 1 ? -v[i] : v[i];
-    if (t >= observed - 1e-12) hits++;
-  }
-  return hits / (1 << n);
-}
-
-// Exact one-sided two-group permutation test that mean(a) > mean(b). With the
-// pooled total fixed, the difference in means rises with sum(a), so it is
-// enough to count size-|a| subsets whose sum is at least sum(a).
-function twoGroupP(a, b) {
-  const pool = [...a, ...b], n = pool.length, k = a.length, target = d3.sum(a) - 1e-12;
-  let hits = 0, total = 0;
-  const walk = (start, left, sum) => {
-    if (left === 0) { total++; if (sum >= target) hits++; return; }
-    for (let i = start; i <= n - left; i++) walk(i + 1, left - 1, sum + pool[i]);
-  };
-  walk(0, k, 0);
-  return hits / total;
-}
-
-// Prefer the pipeline's stored rho (error_heterogeneity.json) so the page and
-// the manuscript agree to the last digit.
-const storedStructuresRho = outcome =>
-  state.errorHetero?.correlates?.[outcome]?.tests.find(t => t.covariate === "structures_destroyed_total")?.spearman_rho;
-
-// Per-condition statistics, cached because the two-group test enumerates
-// ~3 million subsets.
-const salienceCache = new Map();
-function salienceStats(key, withDiff = false) {
-  const rows = salienceRows();
-  if (!rows || rows[0].r[`ai_${key}`] == null) return null;
-  let st = salienceCache.get(key);
-  if (!st) {
-    const gaps = { lo: [], mid: [], hi: [] };
-    for (const row of rows) gaps[row.group].push(row.r[`ai_${key}`] - row.obs);
-    st = {
-      rho: storedStructuresRho(`ai_${key}`) ?? spearman(rows.map(row => ({ x: row.r[`ai_${key}`], y: row.s }))),
-      gaps, mean: Object.fromEntries(Object.entries(gaps).map(([g, v]) => [g, d3.mean(v)])),
-      pHi: signFlipP(gaps.hi), aboveHi: gaps.hi.filter(v => v > 0).length,
-    };
-    salienceCache.set(key, st);
-  }
-  if (withDiff && st.pDiff == null) st.pDiff = twoGroupP(st.gaps.hi, st.gaps.lo);
-  return st;
-}
-
-function renderSalienceTable() {
-  const tbody = document.querySelector("#salienceTable tbody");
-  const rows = salienceRows();
-  if (!rows) { tbody.innerHTML = `<tr><td colspan="6">Results not available.</td></tr>`; return; }
-  const out = SALIENCE_CONDITIONS.map(([key, label]) => [key, label, salienceStats(key)]).filter(([, , st]) => st)
-    .map(([, label, st]) => `<tr><td>${label}</td><td class="n">${fmtR(st.rho, 2)}</td><td class="n">${fmtSigned(st.mean.lo)}</td><td class="n">${fmtSigned(st.mean.mid)}</td><td class="n">${fmtSigned(st.mean.hi)}</td><td class="n">${fmtP(st.pHi)}</td></tr>`);
-  const obsRho = storedStructuresRho("truth_lag0_drop2021") ?? spearman(rows.map(row => ({ x: row.obs, y: row.s })));
-  out.push(`<tr><td>Observed correlation</td><td class="n">${fmtR(obsRho, 2)}</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr>`);
-  const n = g => rows.filter(row => row.group === g).length;
-  const head = document.querySelectorAll("#salienceTable thead tr:last-child th");
-  head[0].textContent = `<100 (${n("lo")})`;
-  head[1].textContent = `100–999 (${n("mid")})`;
-  head[2].textContent = `1,000+ (${n("hi")})`;
-  tbody.innerHTML = out.join("");
-}
-
-const DUMBBELL_PANELS = [
-  { title: "Claude Sonnet, Sept. 30 batch", orig: "ai_claude_baseline_rerun", neutral: "ai_claude_neutral" },
-  { title: "Gemini 3.5 Flash-Lite", orig: "ai_gemini_baseline", neutral: "ai_gemini_neutral" },
-];
-
-// Figure 8: one row per CoC, grouped and sorted by structures destroyed. Each
-// panel connects the original-prompt estimate (open) to the neutral one
-// (filled); the diamond is the observed r. Wide screens share one label
-// column across both panels; narrow screens stack the panels.
 function renderDumbbell() {
   const el = document.getElementById("dumbbellChart");
-  const rows = salienceRows();
-  if (!rows || rows[0].r.ai_claude_neutral == null) { el.textContent = "Results not available."; return; }
+  const rows = v2Rows();
+  if (!rows) { el.textContent = "Results not available."; return; }
   el.innerHTML = "";
   const items = [];
-  for (const [g, label] of DESTRUCTION_GROUPS) {
-    const members = rows.filter(row => row.group === g).sort((a, b) => b.s - a.s);
+  for (const [grp, label] of DESTRUCTION_GROUPS) {
+    const members = rows.filter(r => destructionGroup(r.s) === grp).sort((a, b) => b.s - a.s);
     items.push({ header: `${label} (${members.length} CoCs)` });
     items.push(...members);
   }
-  const values = rows.flatMap(row => [row.obs, ...DUMBBELL_PANELS.flatMap(p => [row.r[p.orig], row.r[p.neutral]])]);
+  const values = rows.flatMap(r => [r.obs, ...DUMBBELL_PANELS.flatMap(p => [r.est[p.orig], r.est[p.neutral]])]);
   const domain = [Math.min(-0.2, d3.min(values)), Math.max(0.2, d3.max(values))];
   const fullW = Math.max(300, el.clientWidth);
-  const wide = fullW >= 640;
-  const groups = wide ? [DUMBBELL_PANELS] : DUMBBELL_PANELS.map(p => [p]);
-  for (const panels of groups) drawDumbbellSvg(el, items, panels, domain, fullW, wide ? 210 : 120);
+  const wide = fullW >= 860;
+  const panels = wide ? DUMBBELL_PANELS : DUMBBELL_PANELS.filter(p => p.key === state.dumbModel);
+  drawDumbbellSvg(el, items, panels, domain, fullW, wide ? 200 : Math.min(150, fullW * 0.4));
 }
 
 function drawDumbbellSvg(el, items, panels, domain, width, labelW) {
-  const rowH = 15, headerH = 26, gap = 24;
+  const rowH = 15, headerH = 26, gap = 22;
   const margin = { top: 46, right: 12, bottom: 28, left: labelW };
   let yPos = 0;
   for (const it of items) { it.y = yPos + (it.header ? headerH - 8 : rowH / 2); yPos += it.header ? headerH : rowH; }
@@ -1722,26 +1575,27 @@ function drawDumbbellSvg(el, items, panels, domain, width, labelW) {
     const pg = g.append("g").attr("transform", `translate(${margin.left + i * (panelW + gap)},0)`);
     svg.append("text").attr("x", margin.left + i * (panelW + gap)).attr("y", 14)
       .attr("font-size", 13).attr("font-weight", 600).attr("fill", COLORS.ink2).text(p.title);
-    pg.append("g").selectAll("line").data(x.ticks(5)).join("line").attr("class", "gridline")
+    pg.append("g").selectAll("line").data(x.ticks(4)).join("line").attr("class", "gridline")
       .attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", 0).attr("y2", innerH);
     pg.append("line").attr("class", "baseline").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", innerH).attr("stroke", COLORS.ink2);
-    pg.append("g").attr("transform", "translate(0,-4)").call(d3.axisTop(x).ticks(5).tickFormat(v => v === 0 ? "0" : d3.format("+.1f")(v)).tickSize(3));
-    pg.append("g").attr("transform", `translate(0,${innerH + 4})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => v === 0 ? "0" : d3.format("+.1f")(v)).tickSize(3));
+    const axisFmt = v => v === 0 ? "0" : d3.format("+.1f")(v);
+    pg.append("g").attr("transform", "translate(0,-4)").call(d3.axisTop(x).ticks(4).tickFormat(axisFmt).tickSize(3));
+    pg.append("g").attr("transform", `translate(0,${innerH + 4})`).call(d3.axisBottom(x).ticks(4).tickFormat(axisFmt).tickSize(3));
     pg.selectAll("line.seg").data(cocs).join("line").attr("class", "seg")
-      .attr("x1", d => x(d.r[p.orig])).attr("x2", d => x(d.r[p.neutral])).attr("y1", d => d.y).attr("y2", d => d.y)
-      .attr("stroke", COLORS.blue).attr("stroke-opacity", 0.45).attr("stroke-width", 1.5);
+      .attr("x1", d => x(d.est[p.orig])).attr("x2", d => x(d.est[p.neutral])).attr("y1", d => d.y).attr("y2", d => d.y)
+      .attr("stroke", p.color).attr("stroke-opacity", 0.45).attr("stroke-width", 1.5);
     pg.selectAll("path.obs").data(cocs).join("path").attr("class", "obs")
       .attr("d", d3.symbol(d3.symbolDiamond, 26)).attr("transform", d => `translate(${x(d.obs)},${d.y})`)
       .attr("fill", COLORS.muted).attr("fill-opacity", 0.8);
     pg.selectAll("circle.orig").data(cocs).join("circle").attr("class", "orig")
-      .attr("cx", d => x(d.r[p.orig])).attr("cy", d => d.y).attr("r", 3.5)
-      .attr("fill", "#fff").attr("stroke", COLORS.blue).attr("stroke-width", 1.5);
+      .attr("cx", d => x(d.est[p.orig])).attr("cy", d => d.y).attr("r", 3.5)
+      .attr("fill", "#fff").attr("stroke", p.color).attr("stroke-width", 1.5);
     pg.selectAll("circle.neutral").data(cocs).join("circle").attr("class", "neutral")
-      .attr("cx", d => x(d.r[p.neutral])).attr("cy", d => d.y).attr("r", 3.5).attr("fill", COLORS.blue);
+      .attr("cx", d => x(d.est[p.neutral])).attr("cy", d => d.y).attr("r", 3.5).attr("fill", p.color);
   });
 
   const tipHtml = d => `<div class="t">${d.name}</div><div class="m">${d.id}, ${fmt(d.s)} structures destroyed</div>Observed r ${fmtSigned(d.obs)}<br>` +
-    DUMBBELL_PANELS.map(p => `${p.title.split(",")[0]}: ${fmtSigned(d.r[p.orig])} original, ${fmtSigned(d.r[p.neutral])} neutral`).join("<br>");
+    DUMBBELL_PANELS.map(p => `${p.short}: ${fmtSigned(d.est[p.orig])} original, ${fmtSigned(d.est[p.neutral])} neutral`).join("<br>");
   g.selectAll("rect.hit").data(cocs).join("rect").attr("class", "hit")
     .attr("x", 0).attr("width", width).attr("y", d => d.y - rowH / 2).attr("height", rowH)
     .attr("fill", "transparent").style("cursor", "pointer")
@@ -1750,66 +1604,43 @@ function drawDumbbellSvg(el, items, panels, domain, width, labelW) {
     .on("click", (event, d) => selectCoc(d.id, { scroll: true }));
 }
 
-function renderInputControlTable() {
-  const tbody = document.querySelector("#inputControlTable tbody");
-  const ic = state.inputControl;
-  if (!ic) { tbody.innerHTML = `<tr><td colspan="5">Results not available.</td></tr>`; return; }
-  tbody.innerHTML = SALIENCE_CONDITIONS.filter(([key]) => ic.conditions[key]).map(([key, label]) => {
-    const { estimate: e, error: g } = ic.conditions[key];
-    return `<tr><td>${label}</td><td class="n">${fmtR(e.r2_inputs_only, 2)}</td><td class="n">${fmtR(e.partial_rho_structures, 2)}</td><td class="n">${fmtR(g.partial_rho_structures, 2)}</td><td class="n">${fmtP(g.perm_p_two_sided)}</td></tr>`;
-  }).join("");
-}
-
-function renderAnonTable() {
-  const tbody = document.querySelector("#anonTable tbody");
-  const c = state.anonClaude?.conditions, g = state.anonGemini?.main_nov6_10_trials?.conditions;
-  if (!c || !g) { tbody.innerHTML = `<tr><td colspan="5">Results not available.</td></tr>`; return; }
-  const cols = [c.named, c.anon, g.neutral, g.anon_neutral];
-  const ic = x => x.input_control_estimate || { partial_rho_structures: x.partial_rho_structures, perm_p_two_sided: x.partial_p, loo_delta_r2_structures: x.loo_r2_gain };
-  const rows = [
-    ["Mean estimate", x => fmtR(x.mean_estimate, 2)],
-    ["Mean signed gap", x => fmtSigned(x.bias)],
-    ["\u03c1 with structures destroyed", x => fmtR(x.rho_structures, 2)],
-    ["Gap, 1,000+ structures", x => fmtSigned(x.gap_by_group.hi)],
-    ["Partial \u03c1 after acreage features", x => `${fmtSigned(ic(x).partial_rho_structures)} (p ${ic(x).perm_p_two_sided < 0.0001 ? "< 0.0001" : "= " + fmtP(ic(x).perm_p_two_sided)})`],
-    ["Out-of-sample R\u00b2 gain from structures", x => fmtR(ic(x).loo_delta_r2_structures, 2)],
-    ["Split-half reliability", x => fmtR(x.split_half_reliability, 2)],
-  ];
-  let html = rows.map(([label, f]) => `<tr><td>${label}</td>${cols.map(x => `<td class="n">${f(x)}</td>`).join("")}</tr>`).join("");
-  const a = state.anonClaude.anon_minus_named;
-  html += `<tr><td>Butte County estimate (rank of 40)</td><td class="n">${fmtR(a.butte_named, 2)} (${a.butte_rank_named})</td><td class="n">${fmtR(a.butte_anon, 2)} (${a.butte_rank_anon})</td><td class="n">${fmtR(g.neutral.butte, 2)} (${g.neutral.butte_rank})</td><td class="n">${fmtR(g.anon_neutral.butte, 2)} (${g.anon_neutral.butte_rank})</td></tr>`;
-  tbody.innerHTML = html;
-}
-
-function renderNeutral() {
-  renderDumbbell();
-  renderSalienceTable();
-  renderInputControlTable();
-  renderAnonTable();
-}
-
-let rankingSort = { key: "abs_error", dir: -1 };
-function renderRankingTable() {
-  const byCoc = state.aiCompare?.by_coc;
-  if (!byCoc) return;
-  const tbody = document.getElementById("aiRankingBody");
-  const rows = byCoc.slice().sort((a, b) => {
-    const av = a[rankingSort.key], bv = b[rankingSort.key];
-    return (typeof av === "string" ? av.localeCompare(bv) : av - bv) * rankingSort.dir;
+// Per-CoC table (neutral estimates), sortable.
+let cocSort = { key: "s", dir: -1 };
+function renderCocTable() {
+  const rows = v2Rows();
+  if (!rows) return;
+  const val = (r, k) => k === "name" ? r.name : k === "s" ? r.s : k === "obs" ? r.obs : r.est[`${k}.neutral`];
+  const sorted = rows.slice().sort((a, b) => {
+    const av = val(a, cocSort.key), bv = val(b, cocSort.key);
+    return (typeof av === "string" ? av.localeCompare(bv) : av - bv) * cocSort.dir;
   });
-  tbody.innerHTML = rows.map(r => `
-    <tr data-coc="${r.coc_number}" class="${r.coc_number === state.selectedCocNum ? "selected" : ""}">
-      <td>${r.coc_name} <span style="color:var(--muted)">${r.coc_number}</span></td>
-      <td class="n">${fmtSigned(r.ground_truth_r)}</td>
-      <td class="n">${fmtSigned(r.ai_estimate)}</td>
-      <td class="n">${r.abs_error.toFixed(2)}</td>
-      <td>${r.ai_confidence}</td>
+  document.getElementById("cocTableBody").innerHTML = sorted.map(r => `
+    <tr data-coc="${r.id}" class="${r.id === state.selectedCocNum ? "selected" : ""}">
+      <td>${r.name} <span style="color:var(--muted)">${r.id}</span></td>
+      <td class="n">${fmt(r.s)}</td>
+      <td class="n">${fmtSigned(r.obs)}</td>
+      <td class="n">${fmtSigned(r.lo)} to ${fmtSigned(r.hi)}</td>
+      ${MODELS.map(m => `<td class="n">${fmtSigned(r.est[`${m.key}.neutral`])}</td>`).join("")}
     </tr>`).join("");
-  document.querySelectorAll("#aiRankingTable thead th").forEach(th => {
+  document.querySelectorAll("#cocTable thead th[data-sort]").forEach(th => {
     th.querySelector(".dir")?.remove();
-    th.setAttribute("aria-sort", th.dataset.sort === rankingSort.key ? (rankingSort.dir === 1 ? "ascending" : "descending") : "none");
-    if (th.dataset.sort === rankingSort.key) th.insertAdjacentHTML("beforeend", `<span class="dir">${rankingSort.dir === 1 ? "▲" : "▼"}</span>`);
+    th.setAttribute("aria-sort", th.dataset.sort === cocSort.key ? (cocSort.dir === 1 ? "ascending" : "descending") : "none");
+    if (th.dataset.sort === cocSort.key) th.insertAdjacentHTML("beforeend", `<span class="dir">${cocSort.dir === 1 ? "▲" : "▼"}</span>`);
   });
+}
+
+function renderAiTables() {
+  renderV2Table();
+  renderRobustTable();
+  renderNamesTable();
+  renderRecallTable();
+  renderCocTable();
+}
+
+function renderAiCharts() {
+  renderModelGaps();
+  renderDumbbell();
+  renderContamination();
 }
 
 function renderCaseStudy() {
@@ -1839,7 +1670,7 @@ function renderRegionPanel() {
   const name = feature.properties.COCNAME || cocNum;
   const hic = (state.hicByCoc.get(cocNum) || []);
   const hicRow = hic.find(r => r.year === state.year) || hic[hic.length - 1];
-  const ai = state.aiCompare?.by_coc?.find(r => r.coc_number === cocNum);
+  const ai = v2Rows()?.find(r => r.id === cocNum);
   const acres = getFireAcres(cocNum, state.year);
   panel.innerHTML = `
     <h3>${name}</h3>
@@ -1848,7 +1679,7 @@ function renderRegionPanel() {
       <dt>${metricLabel(state.metric)}, ${state.year}</dt><dd>${fmt(getMetricValue(cocNum, state.year, state.metric))}</dd>
       <dt>Acres burned, ${state.year}</dt><dd>${fmt(acres)}</dd>
       ${hicRow ? `<dt>Year-round shelter beds, ${hicRow.year}</dt><dd>${fmt(hicRow["Total Year-Round Beds (ES, TH, SH)"])}</dd>` : ""}
-      ${ai ? `<dt>Observed r, fire and count</dt><dd>${fmtSigned(ai.ground_truth_r)}</dd><dt>AI estimate</dt><dd>${fmtSigned(ai.ai_estimate)}</dd>` : ""}
+      ${ai ? `<dt>Observed r, fire and count</dt><dd>${fmtSigned(ai.obs)}</dd>${MODELS.map(m => `<dt>${m.short} estimate, neutral</dt><dd>${fmtSigned(ai.est[`${m.key}.neutral`])}</dd>`).join("")}` : ""}
     </dl>
     <p class="mini-title">${metricLabel(state.metric)} by year</p>
     <div id="regionTrend" class="chart"></div>
@@ -1864,8 +1695,8 @@ function selectCoc(cocNum, opts = {}) {
   state.selectedCocNum = cocNum;
   renderRegionPanel();
   refreshMapStyle();
-  document.querySelectorAll("#aiRankingBody tr").forEach(tr => tr.classList.toggle("selected", tr.dataset.coc === cocNum));
-  if (state.aiCompare) { renderAi(); }
+  document.querySelectorAll("#cocTableBody tr").forEach(tr => tr.classList.toggle("selected", tr.dataset.coc === cocNum));
+  if (state.v2) renderAiCharts();
   if (opts.scroll) document.getElementById("map-section").scrollIntoView({ behavior: "smooth" });
   if (map && opts.fly !== false) {
     const b = state.cocBoundsById.get(cocNum);
@@ -2009,7 +1840,7 @@ function renderAllCharts() {
   renderTrends();
   renderCorrelation();
   renderYearly();
-  renderAi();
+  renderAiCharts();
   renderCaseStudy();
   if (state.selectedCocNum) renderRegionPanel();
 }
@@ -2028,21 +1859,15 @@ async function init() {
     loadJSON("site/data/ca_fire_perimeters.geojson"),
     loadJSON("site/data/ca_state_outline.geojson"),
   ]);
-  const [aiCompare, aiEstimates, groundTruth, structures, yearly, panelFe, conditions, errorHetero, covariates, inputControl, anonClaude, anonGemini] = await Promise.all([
-    loadOptional("site/data/ai_vs_ground_truth.json"),
-    loadOptional("site/data/ai_fire_influence_estimates.json"),
+  const [v2, groundTruth, structures, yearly, panelFe, errorHetero] = await Promise.all([
+    loadOptional("site/data/v2_site.json"),
     loadOptional("site/data/ground_truth_fire_influence.json"),
     loadOptional("site/data/ground_truth_structures_influence.json"),
     loadOptional("site/data/yearly_fire_influence.json"),
     loadOptional("site/data/panel_fe_influence.json"),
-    loadOptional("site/data/ai_condition_comparison.json"),
     loadOptional("site/data/error_heterogeneity.json"),
-    loadOptional("site/data/ca_coc_covariates.json"),
-    loadOptional("site/data/input_feature_control.json"),
-    loadOptional("site/data/anonymization_test.json"),
-    loadOptional("site/data/gemini_matched_test.json"),
   ]);
-  Object.assign(state, { aiCompare, aiEstimates, groundTruth, structures, yearly, panelFe, conditions, errorHetero, covariates, inputControl, anonClaude, anonGemini });
+  Object.assign(state, { v2, groundTruth, structures, yearly, panelFe, errorHetero });
   state.pitByCoc = indexByCoc(pit);
   state.hicByCoc = indexByCoc(hic);
   state.firesByYear = fireYear;
@@ -2059,7 +1884,9 @@ async function init() {
   metricSelect.value = state.metric;
 
   renderSummaryNumbers();
+  fillV2();
   renderTables();
+  renderAiTables();
   renderAllCharts();
   wireControls();
 
@@ -2149,20 +1976,28 @@ function wireControls() {
   document.getElementById("corrLag").addEventListener("change", e => { state.corrLag = +e.target.value; renderCorrelation(); });
   document.getElementById("corrExcludeZero").addEventListener("change", renderCorrelation);
 
-  document.querySelectorAll("#aiRankingTable thead th").forEach(th => {
+  document.querySelectorAll("#cocTable thead th[data-sort]").forEach(th => {
     const sort = () => {
       const key = th.dataset.sort;
-      rankingSort.dir = rankingSort.key === key ? -rankingSort.dir : (key === "coc_name" || key === "ai_confidence" ? 1 : -1);
-      rankingSort.key = key;
-      renderRankingTable();
+      cocSort.dir = cocSort.key === key ? -cocSort.dir : (key === "name" ? 1 : -1);
+      cocSort.key = key;
+      renderCocTable();
     };
     th.addEventListener("click", sort);
     th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
   });
-  document.getElementById("aiRankingBody").addEventListener("click", e => {
+  document.getElementById("cocTableBody").addEventListener("click", e => {
     const tr = e.target.closest("tr");
     if (tr) selectCoc(tr.dataset.coc, { scroll: true });
   });
+  const armSelect = document.getElementById("gapArm");
+  armSelect.innerHTML = ARMS.map(([k, label]) => `<option value="${k}">${label}</option>`).join("");
+  armSelect.value = state.gapArm;
+  armSelect.addEventListener("change", e => { state.gapArm = e.target.value; renderModelGaps(); });
+  const modelSelect = document.getElementById("dumbModel");
+  modelSelect.innerHTML = MODELS.map(m => `<option value="${m.key}">${m.label}</option>`).join("");
+  modelSelect.value = state.dumbModel;
+  modelSelect.addEventListener("change", e => { state.dumbModel = e.target.value; renderDumbbell(); });
 
   // Region search over the 44 loaded CoCs.
   const index = [...state.geoFeaturesById.values()]
